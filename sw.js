@@ -1,5 +1,5 @@
 /* المعلّم — service worker: يخلي التطبيق يفتح أوفلاين، وأي نسخة جديدة توصل على طول */
-const BUILD = '2e9c7c52df';
+const BUILD = 'd7ecba6b27';
 const CACHE = 'almoallem-' + BUILD;
 const SHELL = ['./', './index.html', './manifest.webmanifest'];
 const ICONS = ['./icon-192.png', './icon-512.png', './icon-maskable-512.png'];
