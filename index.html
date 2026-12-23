@@ -2271,8 +2271,8 @@ window.SUBJECTS = [
     note: 'كتاب الأدب العربي وتاريخه ونصوصه جاهز كله: **الوحدة الأولى «الأدب العربي في العصر العباسي»** (٨ دروس، ص ٨–٦٧)، و**الوحدة الثانية «الأدب العربي في العصر المملوكي»** (٧ دروس، ص ٧٠–١٢٣)، و**الوحدة الثالثة «الأدب العربي في الأندلس»** (٧ دروس، ص ١٢٤–١٨٢) — ٢٢ درسًا بالشرح والتدريب والامتحان، والنصوص بنصّ الكتاب. **الكتاب مافيهوش مفتاح إجابة**، فالإجابات مكتوبة من شرح الكتاب وجنبها الصفحة، وأي سؤال نصّ الكتاب ما بيدعمه بيتسجّل في «مشروح من الكتاب» بدل ما يتخمّن. وفيه كمان **النموذج الاسترشادي الرسمي بتاع قطاع المعاهد الأزهرية** (ص ١٨٤–١٨٥): ١٩ بندًا و٦٠ درجة، أسئلته بنصّها وإجاباته من الكتاب ومن كتاب المطالعة ومن درس «في الاستعطاف».' },
   { id: 'mutalaa', group: 'ar', name: 'المطالعة والإنشاء', icon: '✎', ready: true, state: 'outline', examKey: 'mutalaa', img: '', tracks: ['sci', 'art'], split: true,
     note: 'كتاب المطالعة والإنشاء وصل، وبدأنا فيه: **الموضوع الأول «بلاغة القرآن الكريم»** (ص ٧–١٢) — مقال للإمام محمد الخضر حسين: أوجه الإعجاز، ومعنى الفصاحة والبلاغة، واختيار المفردة (الذكر والحذف والإبدال)، وإحكام النظم، ثم تدريبات الموضوع كلها. **الكتاب مافيهوش مفتاح إجابة**، فالإجابات مكتوبة من نصّ الموضوع وجنبها الصفحة، وأي سؤال الكتاب ما بيدعمه بيتسجّل في «مشروح من الكتاب» بدل ما يتخمّن. الجاي: بقية موضوعات المطالعة (٢- نصيحة أي حازم… ص ١٣) ثم فن الإنشاء ص ٩٣.' },
-  { id: 'english', group: 'other', name: 'الإنجليزية', icon: 'A', ready: true, state: 'await', examKey: 'english', img: '', tracks: ['sci', 'art'],
-    note: 'محتاج كتاب الإنجليزية بتاعك عشان الدروس والتدريبات تتنقل من الكتاب.' },
+  { id: 'english', group: 'other', name: 'الإنجليزية', icon: 'A', ready: true, state: 'outline', examKey: 'english', img: '', tracks: ['sci', 'art'],
+    note: 'كتاب **A Glimpse of Revelation II** وصل، والترم الأول = **وحدات ١–٣** (بقرار الأب؛ الوحدة ٤ Al-Azhar مستبعدة). بدأنا بالوحدة الأولى: **Lesson 1 «The Sole Creator and Sustainer»** (ص ٢–٧) — أركان الإيمان الستة والإيمان بالله ركنها، وآية الطور ٣٥–٣٦ بترجمتها، ودلائل التوازن على وحدانية الخالق، ثم «Knowing Allah»، وتدريبات A–F كلها بنصّها. **الكتاب مافيهوش مفتاح إجابة**، فالأجوبة مكتوبة من نصّ الدرس وجنبها الصفحة، والأضداد (تدريب B) بالسوابق القياسية ومكتوب في التعليل إنها مش منقولة من مفتاح. الجاي: بقية الوحدة الأولى (ص ٨ و١٤)، ثم الوحدة الثانية بسبعة دروس، ثم الثالثة بدرسين.' },
   { id: 'history', group: 'other', name: 'التاريخ', icon: '⌛', ready: true, state: 'full', examKey: 'history', img: '', tracks: ['sci'],
     note: 'كتاب «مصر والحضارة الإسلامية»: **الوحدة الأولى كاملة** — ٤ دروس (ص ٩–٤٤): حضارات شبه الجزيرة، ظهور الإسلام، دعائم بناء الدولة، الأخطار التي واجهت الدولة في المدينة. ٤٨ شرح + ٤١ تدريب + ٤٦ امتحان من كتاب الأنشطة والتقييمات الأسبوعية الرسمية والأوراق. الجاي: الوحدة الثانية (الفتوحات) ص ٤٥.' }
 ];
@@ -9630,6 +9630,1346 @@ window.CHAPTERS = (window.CHAPTERS || []).concat([
   });
 })();
 
+/* ==== data-english.js ==== */
+/* الإنجليزية — A Glimpse of Revelation II، الصف الثاني الثانوي الأزهري، ترم أول (وحدات ١–٣) */
+window.CHAPTERS = (window.CHAPTERS || []).concat([
+  {
+    "id": "en1",
+    "subject": "english",
+    "no": 1,
+    "pages": "١–٢٤ (PDF ١١–٣٤)",
+    "title": "Unit 1 — The Fairest Names of Allah",
+    "intro": "الوحدة الأولى من كتاب الإنجليزية «A Glimpse of Revelation II»: الله (GBTH) الخالق والرازق الوحيد — أركان الإيمان الستة وأن الإيمان بالله ركنها الأول، وآية ﴿أم خلقوا من غير شيء﴾ [الطور ٣٥–٣٦] بالترجمة الإنجليزية، ودلائل التوازن في الكون على وحدانية الخالق، ثم «Knowing Allah» وأن المعرفة الصحيحة بالله أساس الإسلام (ص ١–٢٤).",
+    "lessons": [
+      {
+        "id": "en1l1",
+        "title": "Lesson 1 — The Sole Creator and Sustainer",
+        "mins": 45,
+        "pages": "٢–٧ (PDF ١٢–١٧)",
+        "src": "A Glimpse of Revelation II — Unit 1, Lesson 1 (ص ٢–٧)",
+        "ex": "Activities A–F ص ٤–٧: اختيار من متعدد، أضداد، صح/خطأ، توصيل، أسئلة مقال، ترجمة",
+        "xl": "الدرس بنصّه الإنجليزي: أهداف الدرس، وأسئلة ما قبل القراءة، ثم «The Cornerstone of Faith» (أركان الإيمان الستة والإيمان بالله ركنها)، ثم «Allah: the Sole Creator and Sustainer» بآية الطور ٣٥–٣٦ وترجمتها، والاستنتاجين (التوازن دليل على علم الخالق وقدرته، ولا يكون خالقان)، ثم «Knowing Allah» وأن المعرفة الصحيحة أساس الإسلام. والتدريبات A–F منقولة بنصّها مع رقم كل سؤال.",
+        "explain": [
+          {
+            "h": "أهداف الدرس وأسئلة ما قبل القراءة",
+            "f": "٢",
+            "p": "«By the end of this lesson, students should be able to: • Realize the greatness of Allah (GBTH), the sole creator and sustainer. • Identify the cornerstone of faith. • Cite some Quranic verses about Allah (GBTH), the sole creator and sustainer. • Demonstrate what is meant by knowing Allah (GBTH). • Translate some sentences about Allah (GBTH), the sole creator and sustainer using proper jargon vocabulary.» ثم أسئلة ما قبل القراءة: «Pre-reading Questions: 1 What is the cornerstone of faith? 2 What do you think this balanced and unified universe indicates?»"
+          },
+          {
+            "h": "The Cornerstone of Faith",
+            "f": "٢",
+            "p": "«Muslims believe in Allah (GBTH), His angels, His books, His messengers, the Day of Judgment, and fate or divine decree, whether good or bad. Belief in Allah (GBTH) is the cornerstone of the entire faith of Islam. To believe in Allah (GBTH) is to believe in His Oneness, His Names, and His Attributes.» — فأركان الإيمان ستة، والإيمان بالله أولها وأساسها، ومعناه الإيمان بوحدانيته وأسمائه وصفاته."
+          },
+          {
+            "h": "Allah: the Sole Creator and Sustainer — الآية وترجمتها",
+            "f": "٣",
+            "p": "«Allah (GBTH) says: ﴿أَمْ خُلِقُوا مِنْ غَيْرِ شَيْءٍ أَمْ هُمُ الْخَالِقُونَ ۞ أَمْ خَلَقُوا السَّمَاوَاتِ وَالْأَرْضَ ۚ بَلْ لَا يُوقِنُونَ﴾ [الطور: ٣٥–٣٦]» ثم الترجمة كما في الكتاب: «\"Were they created by nothing or were they themselves the creators? Or did they create the heavens and the earth?\" In fact, they have no faith. (Qur'ān, 52:35-36).»"
+          },
+          {
+            "h": "دليلان من الكون على الخالق الواحد",
+            "f": "٣–٤",
+            "p": "«Humans, obviously, did not come to life by means of nothing, nor did they create themselves. Hence, they are the result of the act of a creator, Allah (GBTH). The different organs of the human body work together in harmony. This is a testament to the matchless magnificence of our Creator. The beauty and balance that exist throughout the universe is undeniable. The order is so precise that it is sometimes referred to as 'the delicate balance of the universe'.» ثم الاستنتاجان: «First, the harmony between the various elements of the universe is one sign of being under the control and guidance of the Creator. He has both full knowledge and complete power to sustain and guide every thing in the universe. Without such power and knowledge, chaos would be rationally expected. Second, there cannot be more than one Creator of this balanced and unified universe. If there were more than one creator, each having a will and power, this unity and balance could have never existed. Hence the universe would have been spoiled.»"
+          },
+          {
+            "h": "Knowing Allah",
+            "f": "٤",
+            "p": "«We would never be able to get the truth unless we know the right path which relies on the correct knowledge of Allah (GBTH). Any incorrect method of understanding about Allah (GBTH) will bear an absolute consequence of preventing people from belief in Him. Thus, the foundation upon which Islam rests is accurate knowledge of Allah (GBTH).» — فالمعرفة الصحيحة بالله هي الأساس، والطريق الخطأ في فهمه يمنع من الإيمان به."
+          }
+        ],
+        "practice": [
+          {
+            "q": "A/1 — All Muslims ......... in the Oneness of Allah (GBTH), His Names, and His Attributes. (ص ٤)",
+            "o": [
+              "believe",
+              "relief",
+              "thank",
+              "think"
+            ],
+            "a": 0,
+            "w": "«To believe in Allah (GBTH) is to believe in His Oneness, His Names, and His Attributes» (ص ٢)."
+          },
+          {
+            "q": "A/2 — The human body, which is a ......... in itself, is a testament to the magnificence of the Creator. (ص ٥)",
+            "o": [
+              "machine",
+              "wander",
+              "marvel",
+              "creation"
+            ],
+            "a": 2,
+            "w": "الكتاب يسمّي الجسم البشري معجزة تدل على عظمة الخالق، والاسم marvel يعني المعجزة/العجب."
+          },
+          {
+            "q": "A/3 — This balanced universe is under the control and guidance of ......... . (ص ٥)",
+            "o": [
+              "Allah (GBTH)",
+              "human",
+              "nature",
+              "artificial intelligence"
+            ],
+            "a": 0,
+            "w": "«the harmony between the various elements of the universe is one sign of being under the control and guidance of the Creator» (ص ٤)."
+          },
+          {
+            "q": "A/4 — The fabulous ......... of the universe is a certain proof of the Oneness of the Creator. (ص ٥)",
+            "o": [
+              "balance",
+              "chaos",
+              "things",
+              "trees"
+            ],
+            "a": 0,
+            "w": "«The beauty and balance that exist throughout the universe is undeniable» و«there cannot be more than one Creator of this balanced and unified universe» (ص ٣–٤)."
+          },
+          {
+            "q": "A/5 — The correct knowledge of Allah (GBTH) is the right path to reach at our ......... . (ص ٥)",
+            "o": [
+              "desires",
+              "destination",
+              "fate",
+              "estimation"
+            ],
+            "a": 1,
+            "w": "«We would never be able to get the truth unless we know the right path which relies on the correct knowledge of Allah (GBTH)» (ص ٤) — فالغاية تُدرك بالمعرفة الصحيحة."
+          },
+          {
+            "q": "B — What is the antonym of «immeasurable»? (ص ٥)",
+            "o": [
+              "measurable",
+              "immense",
+              "endless",
+              "boundless"
+            ],
+            "a": 0,
+            "w": "الكتاب ما بيديش مفتاح للأضداد؛ والضد القياسي لـ immeasurable هو measurable بإزالة السابقة السالبة im-."
+          },
+          {
+            "q": "B — What is the antonym of «balance»? (ص ٥)",
+            "o": [
+              "imbalance",
+              "harmony",
+              "order",
+              "stability"
+            ],
+            "a": 0,
+            "w": "الضد القياسي لـ balance هو imbalance؛ والباقي مترادفات أو قريب منها."
+          },
+          {
+            "q": "B — What is the antonym of «precise»? (ص ٥)",
+            "o": [
+              "imprecise",
+              "exact",
+              "accurate",
+              "delicate"
+            ],
+            "a": 0,
+            "w": "الضد القياسي لـ precise هو imprecise بإضافة السابقة السالبة im-."
+          },
+          {
+            "q": "B — What is the antonym of «rationally»? (ص ٥)",
+            "o": [
+              "irrationally",
+              "logically",
+              "reasonably",
+              "sensibly"
+            ],
+            "a": 0,
+            "w": "الضد القياسي لـ rationally هو irrationally بإضافة السابقة السالبة ir-."
+          },
+          {
+            "q": "B — What is the antonym of «accurate»? (ص ٥)",
+            "o": [
+              "inaccurate",
+              "correct",
+              "precise",
+              "exact"
+            ],
+            "a": 0,
+            "w": "الضد القياسي لـ accurate هو inaccurate بإضافة السابقة السالبة in-."
+          },
+          {
+            "q": "C/1 — Man created himself magnificently. (ص ٦)",
+            "o": [
+              "True",
+              "False"
+            ],
+            "a": 1,
+            "w": "False — «Humans, obviously, did not come to life by means of nothing, nor did they create themselves» (ص ٣)."
+          },
+          {
+            "q": "C/2 — The delicate balance of nature is a testament that the Creator has perfect knowledge and power. (ص ٦)",
+            "o": [
+              "True",
+              "False"
+            ],
+            "a": 0,
+            "w": "True — «He has both full knowledge and complete power to sustain and guide every thing in the universe» (ص ٤)."
+          },
+          {
+            "q": "C/3 — Humans are natural result of the nature. (ص ٦)",
+            "o": [
+              "True",
+              "False"
+            ],
+            "a": 1,
+            "w": "False — «they are the result of the act of a creator, Allah (GBTH)» (ص ٣)، لا نتيجة للطبيعة."
+          },
+          {
+            "q": "C/4 — The elements of the universe are not under control of any kind. (ص ٦)",
+            "o": [
+              "True",
+              "False"
+            ],
+            "a": 1,
+            "w": "False — الكون «under the control and guidance of the Creator» (ص ٤)."
+          },
+          {
+            "q": "C/5 — The unity and balance of the universe can never exist unless there is only one creator. (ص ٦)",
+            "o": [
+              "True",
+              "False"
+            ],
+            "a": 0,
+            "w": "True — «If there were more than one creator … this unity and balance could have never existed» (ص ٤)."
+          },
+          {
+            "q": "D/1 — Match: «harmony» (ص ٦)",
+            "o": [
+              "a state of peaceful existence and agreement",
+              "a wonderful and surprising person or thing",
+              "to make something continue for some time",
+              "a state of complete confusion and lack of order"
+            ],
+            "a": 0,
+            "w": "harmony = «a state of peaceful existence and agreement» (Ⓒ في جدول التوصيل ص ٦)."
+          },
+          {
+            "q": "D/2 — Match: «marvel» (ص ٦)",
+            "o": [
+              "a wonderful and surprising person or thing",
+              "a state of peaceful existence and agreement",
+              "a way of proving that a statement is true",
+              "to make something continue for some time"
+            ],
+            "a": 0,
+            "w": "marvel = «a wonderful and surprising person or thing» (Ⓐ ص ٦)."
+          },
+          {
+            "q": "D/3 — Match: «sustain» (ص ٦)",
+            "o": [
+              "to make something continue for some time without being affected",
+              "a state of complete confusion and lack of order",
+              "a way of proving that a statement is true",
+              "a wonderful and surprising person or thing"
+            ],
+            "a": 0,
+            "w": "sustain = «to make something continue for some time without being affected» (Ⓑ ص ٦)."
+          },
+          {
+            "q": "D/4 — Match: «chaos» (ص ٦)",
+            "o": [
+              "a state of complete confusion and lack of order",
+              "a state of peaceful existence and agreement",
+              "a way of proving that a statement is true",
+              "to make something continue for some time"
+            ],
+            "a": 0,
+            "w": "chaos = «a state of complete confusion and lack of order» (Ⓔ ص ٦)، والكتاب يقول إنه لولا قدرة الخالق وعلمه «chaos would be rationally expected» (ص ٤)."
+          },
+          {
+            "q": "D/5 — Match: «proof» (ص ٦)",
+            "o": [
+              "a way of proving that a statement is true or that what you have calculated is correct",
+              "a wonderful and surprising person or thing",
+              "a state of peaceful existence and agreement",
+              "to make something continue for some time"
+            ],
+            "a": 0,
+            "w": "proof = «a way of proving that a statement is true or that what you have calculated is correct» (Ⓓ ص ٦)."
+          }
+        ],
+        "exam": [
+          {
+            "type": "write",
+            "f": "٧",
+            "q": "E/1 — What must Muslims believe in?",
+            "ans": "Muslims must believe in Allah (GBTH), His angels, His books, His messengers, the Day of Judgment, and fate or divine decree, whether good or bad (ص ٢)."
+          },
+          {
+            "type": "write",
+            "f": "٧",
+            "q": "E/2 — What does it mean to believe in Allah (GBTH)?",
+            "ans": "It means to believe in His Oneness, His Names, and His Attributes; and belief in Him is the cornerstone of the entire faith of Islam (ص ٢)."
+          },
+          {
+            "type": "write",
+            "f": "٧",
+            "q": "E/3 — How do you think that the human body can be a physical verse that refers to the Almighty Creator?",
+            "ans": "Because its different organs work together in harmony, and this harmony is a testament to the matchless magnificence of our Creator: a body that came from nothing and did not create itself must be the act of a creator, Allah (GBTH) (ص ٣)."
+          },
+          {
+            "type": "write",
+            "f": "٧",
+            "q": "E/4 — What would happen if there were more than one Creator of this universe?",
+            "ans": "If there were more than one creator, each having a will and power, this unity and balance could have never existed, and the universe would have been spoiled; chaos would be rationally expected (ص ٤)."
+          },
+          {
+            "type": "write",
+            "f": "٧",
+            "q": "E/5 — What does the correct knowledge of Allah (GBTH) lead to?",
+            "ans": "It is the right path that leads us to get the truth, and it is the foundation upon which Islam rests; on the contrary, any incorrect method of understanding about Allah (GBTH) prevents people from belief in Him (ص ٤)."
+          },
+          {
+            "type": "write",
+            "f": "٧",
+            "q": "F/1 — Translate into Arabic: \"We would never be able to get the truth unless we know the right path which relies on the correct knowledge of Allah (GBTH).\"",
+            "ans": "«لن نستطيع أبدًا أن نصل إلى الحق إلا إذا عرفنا الطريق الصحيح الذي يقوم على المعرفة الصحيحة بالله (GBTH)» — والمعنى: لا يُدرك الحق إلا بمعرفة صحيحة بالله، وهي الطريق المستقيم (ص ٤)."
+          },
+          {
+            "type": "write",
+            "f": "٧",
+            "q": "F/2 — Translate into English: «الإيمان بالله يقتضي الإيمان بأسمائه الحسنى وصفاته العلى.»",
+            "ans": "Belief in Allah requires belief in His Most Beautiful Names and His Most High Attributes. (ومعناه في الدرس: «To believe in Allah (GBTH) is to believe in His Oneness, His Names, and His Attributes» ص ٢)."
+          },
+          {
+            "type": "write",
+            "f": "٦",
+            "q": "C/3 — «Humans are natural result of the nature.» Is this statement true or false? Correct it.",
+            "ans": "False. Humans are not a natural result of nature; they are the result of the act of a creator, Allah (GBTH): they did not come to life by means of nothing, nor did they create themselves (ص ٣)."
+          }
+        ],
+        "skip": [
+          "ص ٥: تدريب B يطلب الأضداد الخمسة والكتاب لا يضع مفتاحًا للإجابات (ولا توجد إجابات نموذجية في آخر الكتاب)؛ فالأضداد المذكورة في التدريب مصوغة بالسوابق السالبة القياسية (im-/ir-/in-) ومكتوب في تعليل كل سؤال أنها ليست منقولة من مفتاح.",
+          "ص ٤–٧: التدريبان A وB وC وD منقولة بنصّها وأسئلتها؛ أما A/2 فقد وردت في طبقة النصّ مبتورة («The human body, which is a ………… in itself is a testament to the magnificence of the Creator») فاستُكملت من صورة الصفحة نفسها.",
+          "ص ٣: الآية في الكتاب مرسومة برسم مصحفي وطبقة النصّ فيها رموز جليفية؛ أُثبتت الآية من صورة الصفحة، والترجمة الإنجليزية نُقلت بنصّ الكتاب مع مرجعها (Qur'ān, 52:35-36).",
+          "ص ٣: في المطبوع «work together in harmony., This is a testament» بعلامة ترقيم زائدة؛ نُقلت الجملة في الشرح مستقيمة ولم يُبنَ عليها سؤال ترقيم."
+        ]
+      },
+      {
+        "id": "en1l2",
+        "title": "Lesson 2 — Attributes of Allah (GBTH)",
+        "mins": 45,
+        "pages": "٨–١٣ (PDF ١٨–٢٣)",
+        "src": "A Glimpse of Revelation II — Unit 1, Lesson 2 (ص ٨–١٣)",
+        "ex": "Activities A–F ص ١١–١٣: اختيار من متعدد، مترادفات، صح/خطأ، توصيل، أسئلة مقال، ترجمة",
+        "xl": "الدرس بنصّه الإنجليزي: معنى اسم «Allah» وأنه العلم على الله وحده المستحق للعبادة، والأرقام في القرآن (٢٥٠٠ آية في الأسماء و٢٧٠٠ مرة لاسم الله)، وآيات طه ٨ والإسراء ١١٠ والأعراف ١٨٠ بترجماتها، وحديث «تسعة وتسعين اسمًا»، وأن الأسماء لا تُحصى وبعضها في السنة، وأثر معرفتها في الإيمان، ثم «The First Name Is Allah» وأنه جامع للصفات كلها.",
+        "explain": [
+          {
+            "h": "أهداف الدرس وأسئلة ما قبل القراءة",
+            "f": "٨",
+            "p": "«By the end of this lesson, students should be able to: • Recognize the attributes of Allah (GBTH). • Cite some Quranic verses addressing the attributes of Allah (GBTH). • Illustrate what is meant by Allah's (GBTH) first name \"Allah\". • Translate some sentences about the Attributers of Allah using proper jargon vocabulary.» وأسئلة ما قبل القراءة: «Pre-reading Questions: 1 What does the name Allah indicate? 2 Why do you think Allah has revealed His names?»"
+          },
+          {
+            "h": "معنى اسم «Allah» وأرقام القرآن",
+            "f": "٨",
+            "p": "«\"Allah,\" which is the proper name of God, denotes that He is the only God who deserves worship; all other beings worship Him and turn to Him alone in difficult times. Muslims believe in Allah, His Fairest Names and Majestic Attributes. In the Noble Qur'ān, Allah mentions His Fairest Names and characteristics in nearly 2,500 different verses; His name \"Allah\" is mentioned more than 2,700 times. Allah has revealed His names so that we can truly know Who He is. A good knowledge of the Names of Allah guides us to the proper meaning of faith, real love, fear, and trust.»"
+          },
+          {
+            "h": "آيات في الأسماء الحسنى",
+            "f": "٨–٩",
+            "p": "«Allah Says in the Qur'ān: ﴿اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ ۖ لَهُ الْأَسْمَاءُ الْحُسْنَى﴾ [طه: ٨]» — «Allah: there is no god except Him. To Him belong the Fairest Names. (Qur'ān, 20:8).» ثم ﴿قُلِ ادْعُوا اللَّهَ أَوِ ادْعُوا الرَّحْمَٰنَ ۖ أَيًّا مَا تَدْعُوا فَلَهُ الْأَسْمَاءُ الْحُسْنَى﴾ [الإسراء: ١١٠] — «Say, \"Invoke Allah or invoke the All Merciful! Whoever you call, to Him belong the Fairest Names.\" (Qur'ān, 17:110).» ثم ﴿وَلِلَّهِ الْأَسْمَاءُ الْحُسْنَى فَادْعُوهُ بِهَا﴾ [الأعراف: ١٨٠] — «To Allah belong the Fairest Names, so call on Him by them. (Qur'ān, 7:180).»"
+          },
+          {
+            "h": "الحديث: تسعة وتسعون اسمًا",
+            "f": "٩",
+            "p": "«The Prophet (BPUH) said: \"There are ninety-nine names, one hundred minus one, of Allah; whoever learns them will enter Paradise.\" (Bukhari) According to this hadīth, a Muslim who memorizes and acts upon the ninety-nine Names of Allah will enter Paradise. Thus, one should be familiar with the meanings and implications of these Names. We should bear in mind that the Names of Allah are basically countless.» — فالحفظ والعمل هو المقصود، لا مجرد العدّ، والأسماء في أصلها لا تُحصى."
+          },
+          {
+            "h": "الأسماء من القرآن والسنة، وأثرها في الإيمان",
+            "f": "٩",
+            "p": "«While most of Allah's names are revealed in the Qur'ān, some are known through the hadīth. The Fairest Names of Allah, which serve as a reminder to the believers of His mercy, uniqueness, and sovereignty, are a part of faith. They inspire us to adore and worship Him alone. They reassure us that Allah is constantly watching. The proper knowledge of the Names and Attributes of Allah strengthens our relationship with Him.»"
+          },
+          {
+            "h": "الاسم الأول «Allah»",
+            "f": "١٠",
+            "p": "«The proper noun 'Allah' solely belongs to the Almighty God. Any other name of Allah clarifies a certain attribute. It combines all His Attributes. All the other Names and Attributes of Allah attain recognition when added to the Exalted name \"Allah\". The name \"Allah\" is not given to anyone other than Him, and must never be used for anyone besides Him.»"
+          }
+        ],
+        "practice": [
+          {
+            "q": "A/1 — Believe people cannot help you if you do not ......... them. They are reliable. (ص ١١)",
+            "o": [
+              "interest",
+              "trust",
+              "burst",
+              "resist"
+            ],
+            "a": 1,
+            "w": "trust = تثق بهم؛ و«They are reliable» دليل على الثقة، ومعنى الجملة: لا يقدر الناس أن يعينوك إن لم تثق بهم."
+          },
+          {
+            "q": "A/2 — Believing in Allah, His Names and Attributes has a lot of positive ......... on life. (ص ١١)",
+            "o": [
+              "implications",
+              "supplication",
+              "application",
+              "position"
+            ],
+            "a": 0,
+            "w": "implications = الآثار/التبعات؛ والكتاب يتكلم عن «the meanings and implications of these Names» (ص ٩)، أي آثارها في حياة المؤمن."
+          },
+          {
+            "q": "A/3 — Muslims adore Allah alone. 'Adore' means ......... . (ص ١١)",
+            "o": [
+              "disobey",
+              "fear",
+              "worship",
+              "respect"
+            ],
+            "a": 2,
+            "w": "adore = «to love or worship» (جدول التوصيل D ص ١٢)، والكتاب: «They inspire us to adore and worship Him alone» (ص ٩)."
+          },
+          {
+            "q": "A/5 — Knowing Allah's Names helps believers understand His ......... . (ص ١١)",
+            "o": [
+              "Uniqueness",
+              "Limitations",
+              "Creation",
+              "History"
+            ],
+            "a": 0,
+            "w": "الكتاب: الأسماء الحسنى «a reminder to the believers of His mercy, uniqueness, and sovereignty» (ص ٩)."
+          },
+          {
+            "q": "B — Choose the synonym of «trust» (ص ١١)",
+            "o": [
+              "rely on",
+              "doubt",
+              "suspect",
+              "refuse"
+            ],
+            "a": 0,
+            "w": "trust ≈ rely on / have confidence in. الكتاب ما بيديش مفتاح للمترادفات، فالمعنى مأخوذ من سياق A/1 ص ١١."
+          },
+          {
+            "q": "B — Choose the synonym of «violate» (ص ١١)",
+            "o": [
+              "break",
+              "obey",
+              "respect",
+              "protect"
+            ],
+            "a": 0,
+            "w": "violate ≈ break / disturb؛ وفي جدول D ص ١٢ «to disturb or not respect somebody's peace»."
+          },
+          {
+            "q": "B — Choose the synonym of «uniqueness» (ص ١١)",
+            "o": [
+              "oneness",
+              "similarity",
+              "equality",
+              "commonness"
+            ],
+            "a": 0,
+            "w": "uniqueness ≈ oneness / being one of a kind؛ ومنه توحيد الله، وفي D «the quality of being very special or unusual»."
+          },
+          {
+            "q": "B — Choose the synonym of «adversity» (ص ١١)",
+            "o": [
+              "hardship",
+              "comfort",
+              "pleasure",
+              "success"
+            ],
+            "a": 0,
+            "w": "adversity ≈ hardship / misfortune، وهو ضد الرخاء والنعمة."
+          },
+          {
+            "q": "B — Choose the synonym of «recognition» (ص ١١)",
+            "o": [
+              "acknowledgement",
+              "ignorance",
+              "denial",
+              "refusal"
+            ],
+            "a": 0,
+            "w": "recognition ≈ acknowledgement / knowing again؛ والكتاب: «All the other Names and Attributes of Allah attain recognition when added to the Exalted name \"Allah\"» (ص ١٠)."
+          },
+          {
+            "q": "C/1 — Allah is the only one who deserves worship, love, fear and trust. (ص ١٢)",
+            "o": [
+              "True",
+              "False"
+            ],
+            "a": 0,
+            "w": "True — «He is the only God who deserves worship; all other beings worship Him and turn to Him alone in difficult times» (ص ٨)."
+          },
+          {
+            "q": "C/2 — The Names of Allah are limited in number. (ص ١٢)",
+            "o": [
+              "True",
+              "False"
+            ],
+            "a": 1,
+            "w": "False — «We should bear in mind that the Names of Allah are basically countless» (ص ٩)، والتسعة والتسعون المذكورة في الحديث ليست حصرًا."
+          },
+          {
+            "q": "C/3 — All the Names of Allah are revealed in the Qur'ān. (ص ١٢)",
+            "o": [
+              "True",
+              "False"
+            ],
+            "a": 1,
+            "w": "False — «While most of Allah's names are revealed in the Qur'ān, some are known through the hadīth» (ص ٩)."
+          },
+          {
+            "q": "C/4 — The proper knowledge of the Names and Attributes of Allah strengthens our relationship with Him. (ص ١٢)",
+            "o": [
+              "True",
+              "False"
+            ],
+            "a": 0,
+            "w": "True — «The proper knowledge of the Names and Attributes of Allah strengthens our relationship with Him» (ص ٩)."
+          },
+          {
+            "q": "C/5 — The proper noun 'Allah' belongs to the creation. (ص ١٢)",
+            "o": [
+              "True",
+              "False"
+            ],
+            "a": 1,
+            "w": "False — «The proper noun 'Allah' solely belongs to the Almighty God … The name \"Allah\" is not given to anyone other than Him» (ص ١٠)."
+          },
+          {
+            "q": "D/1 — Match: «violate» (ص ١٢)",
+            "o": [
+              "to disturb or not respect somebody's peace",
+              "a possible effect or result of an action",
+              "the quality of being very special or unusual",
+              "a complete power to govern a country"
+            ],
+            "a": 0,
+            "w": "violate = «to disturb or not respect somebody's peace» (Ⓑ ص ١٢)."
+          },
+          {
+            "q": "D/2 — Match: «implications» (ص ١٢)",
+            "o": [
+              "a possible effect or result of an action or a decision",
+              "to love or worship",
+              "the quality of being very special or unusual",
+              "a complete power to govern a country"
+            ],
+            "a": 0,
+            "w": "implications = «a possible effect or result of an action or a decision» (Ⓒ ص ١٢)."
+          },
+          {
+            "q": "D/3 — Match: «uniqueness» (ص ١٢)",
+            "o": [
+              "the quality of being very special or unusual",
+              "to disturb or not respect somebody's peace",
+              "a complete power to govern a country",
+              "to love or worship"
+            ],
+            "a": 0,
+            "w": "uniqueness = «the quality of being very special or unusual» (Ⓐ ص ١٢)."
+          },
+          {
+            "q": "D/4 — Match: «sovereignty» (ص ١٢)",
+            "o": [
+              "a complete power to govern a country",
+              "a possible effect or result of an action",
+              "to love or worship",
+              "the quality of being very special or unusual"
+            ],
+            "a": 0,
+            "w": "sovereignty = «a complete power to govern a country» (Ⓔ ص ١٢)، والكتاب يذكرها مع الرحمة والتفرّد في الأسماء الحسنى (ص ٩)."
+          },
+          {
+            "q": "D/5 — Match: «adore» (ص ١٢)",
+            "o": [
+              "to love or worship",
+              "to disturb or not respect somebody's peace",
+              "a possible effect or result of an action",
+              "a complete power to govern a country"
+            ],
+            "a": 0,
+            "w": "adore = «to love or worship» (Ⓓ ص ١٢)."
+          },
+          {
+            "q": "E/1 — What does the knowledge of Allah and His Names lead to? (ص ١٢)",
+            "o": [],
+            "a": "It guides us to the proper meaning of faith, real love, fear, and trust, and it strengthens our relationship with Allah (ص ٨–٩).",
+            "w": "سؤال مقالي — الإجابة من نصّ الدرس."
+          },
+          {
+            "q": "E/5 — What combines all the Attributes of Allah? (ص ١٣)",
+            "o": [],
+            "a": "The name \"Allah\" combines all His Attributes; all the other Names and Attributes attain recognition when added to the Exalted name \"Allah\" (ص ١٠).",
+            "w": "سؤال مقالي — الإجابة من نصّ الدرس."
+          }
+        ],
+        "exam": [
+          {
+            "type": "write",
+            "f": "١٢",
+            "q": "E/1 — What does the knowledge of Allah and His Names lead to?",
+            "ans": "It guides us to the proper meaning of faith, real love, fear, and trust; and the proper knowledge of the Names and Attributes of Allah strengthens our relationship with Him (ص ٨–٩)."
+          },
+          {
+            "type": "write",
+            "f": "١٢",
+            "q": "E/2 — What does the proper knowledge of Allah's Names and Attributes strengthen?",
+            "ans": "It strengthens our relationship with Allah (GBTH) (ص ٩)."
+          },
+          {
+            "type": "write",
+            "f": "١٣",
+            "q": "E/3 — What is the reward for those who understand the meanings and implications of the Names of Allah?",
+            "ans": "The Prophet (BPUH) said: \"There are ninety-nine names, one hundred minus one, of Allah; whoever learns them will enter Paradise.\" (Bukhari) — فجزاء من يحفظها ويعمل بها ويفهم معانيها ودلالاتها دخول الجنة (ص ٩)."
+          },
+          {
+            "type": "write",
+            "f": "١٣",
+            "q": "E/4 — What do the Names of Allah remind believers of?",
+            "ans": "They remind believers of His mercy, uniqueness, and sovereignty; they inspire them to adore and worship Him alone, and reassure them that Allah is constantly watching (ص ٩)."
+          },
+          {
+            "type": "write",
+            "f": "١٣",
+            "q": "E/5 — What combines all the Attributes of Allah?",
+            "ans": "The Exalted name \"Allah\" combines all His Attributes; every other name clarifies a certain attribute, and all the other Names attain recognition when added to the name \"Allah\" (ص ١٠)."
+          },
+          {
+            "type": "write",
+            "f": "١٣",
+            "q": "F/1 — Translate into Arabic: \"As Muslims, we believe in Allah, His Fairest Names and majestic attributes. Belief in Allah is the cornerstone of the Islamic faith.\"",
+            "ans": "«نحن المسلمون نؤمن بالله، وبأسمائه الحسنى وصفاته الجليلة، والإيمان بالله هو حجر الأساس في العقيدة الإسلامية» — والمعنى في الكتاب: «Belief in Allah (GBTH) is the cornerstone of the entire faith of Islam» (ص ٢)."
+          },
+          {
+            "type": "write",
+            "f": "١٣",
+            "q": "F/2 — Translate into English: «نحن نؤمن بأن أسماء الله لا حصر لها، وأن ما جاء منها في القرآن والسنة تسعة وتسعين اسمًا.»",
+            "ans": "We believe that the Names of Allah are countless, and that those mentioned in the Qur'ān and the Sunnah are ninety-nine names. (ويدعمه الدرس: «We should bear in mind that the Names of Allah are basically countless» ص ٩)."
+          },
+          {
+            "type": "write",
+            "f": "١٢",
+            "q": "C/2 — «The Names of Allah are limited in number.» Is this statement true or false? Correct it.",
+            "ans": "False. The Names of Allah are basically countless; the ninety-nine names mentioned in the hadīth are not a limit but the ones that \"whoever learns them will enter Paradise\" (ص ٩)."
+          }
+        ],
+        "skip": [
+          "ص ١١: تدريب A/4 («When Muslims have a deep belief in Allah, they can overcome … so easily») فيه اختياران يقبلان المعنى (challenges وadversities) والكتاب لا يضع مفتاحًا، فلم يُبنَ عليه سؤال بدل الترجيح بلا دليل.",
+          "ص ١١: تدريب B يطلب المترادفات الخمسة والكتاب لا يضع مفتاحًا؛ فالمترادفات في التدريب مأخوذة من سياق الدرس نفسه ومن جدول التوصيل D ص ١٢، ومكتوب ذلك في تعليل كل سؤال.",
+          "ص ٩: في ترجمة آية الأعراف وردت في المطبوع «TTo Allah belong the Fairest Names, so call on Him [and call Him] by them,.» بحرف زائد وعلامات ترقيم مكررة؛ نُقلت الترجمة مستقيمة ولم يُبنَ عليها سؤال ترقيم.",
+          "ص ٨: في أهداف الدرس وردت «the Attributers of Allah» والصواب «Attributes»، فنُقلت كما هي في الاقتباس ولم يُبنَ عليها سؤال.",
+          "ص ٨–٩: الآيات الثلاث مرسومة برسم مصحفي وطبقة النصّ فيها رموز جليفية؛ أُثبتت الآيات من صور الصفحات، والترجمات الإنجليزية نُقلت بنصّ الكتاب مع مراجعها (20:8، 17:110، 7:180)."
+        ]
+      },
+      {
+        "id": "en1l3",
+        "title": "Lesson 3 — Enriching Section: The Fairest Names of Allah (99 names)",
+        "mins": 45,
+        "pages": "١٤–٢٤ (PDF ٢٤–٣٤)",
+        "src": "A Glimpse of Revelation II — Unit 1, Lesson 3: Enriching Section (ص ١٤–٢٤)",
+        "ex": "لا تدريبات مطبوعة بعد الجدول؛ التدريب مصوغ من الجدول نفسه",
+        "xl": "جدول الأسماء الحسنى التسعة والتسعين في ثلاثة أجزاء (Part 1: ١–٣٤، Part 2: ٣٥–٦٧، Part 3: ٦٨–٩٩): الاسم بالعربية، ونقله اللاتيني، ومعناه الإنجليزي بنصّ الكتاب، مع الترجمة العربية للمعنى في شرح كل مجموعة.",
+        "explain": [
+          {
+            "h": "الدرس الثالث: قسم الإثراء — جدول الأسماء الحسنى (٣ أجزاء)",
+            "f": "١٤",
+            "p": "«Lesson 3: Enriching Section — The Fairest Names of Allah (Part 1)». وأهداف الدرس: «By the end of this lesson, students should be able to: • Identify the 99 names of Allah (GBTH). • Verify the meanings of the 99 names of Allah (GBTH). • Highlight synonyms of the 99 names of Allah (GBTH).» والجدول ثلاثة أجزاء: Part 1 ص ١٤–١٧ (الأسماء ١–٣٤)، Part 2 ص ١٨–٢٠ (٣٥–٦٧)، Part 3 ص ٢١–٢٤ (٦٨–٩٩)، وفي كل صفّ: الاسم بالعربية، ونقله بالحروف اللاتينية، ومعناه بالإنجليزية."
+          },
+          {
+            "h": "Part 1 — الأسماء ١–٨",
+            "f": "١٤",
+            "p": "١. الله Allah — «Allah is the Arabic Name of God.» ٢. الرحمن Al-Rahmaan — «The beneficent who wills goodness and mercy for all his creatures.» ٣. الرحيم Al-Raheem — «The merciful who acts with extreme kindness.» ٤. المليك Al-Malik — «The king, the sovereign lord, the one whose complete dominion is clear from imperfection.» ٥. القدوس Al-Quddus — «The most sacred, the one who is pure from any imperfection and with no adversaries.» ٦. السلام Al-Salam — «The source of peace, the flawless, the one who is free from every imperfection.» ٧. المؤمن Al-Mu'min — «The infuser of faith. The one who witnesses for himself that no one is god but him. And he witnesses for his believers that they are truthful in their belief that no one is god but him.» ٨. المهيمن Al-muhaymin — «The preserver of safety, the one who witnesses the saying and deeds of his creatures.»"
+          },
+          {
+            "h": "Part 1 — الأسماء ٩–١٨",
+            "f": "١٥",
+            "p": "٩. العزيز Al-Aziz — «The almighty, the strong, the defeater who is not defeated.» ١٠. الجبار Al-Jabbar — «The compeller, the restorer: the one that nothing happens in his dominion except what he willed.» ١١. المتكبر Al-Mutakabbir — «The supreme, the majestic: the one who is clear from the attributes of the creatures and from resembling them.» ١٢. الخالق Al-Khaaliq — «The creator, the maker, the one who brings everything from non-existence to existence.» ١٣. البارئ Al-Baari — «The maker, the creator who has the power to create the entities.» ١٤. المصور Al-Musawwir — «The one who forms his creatures in different images.» ١٥. الغفار Al-Ghaffar — «The great forgiver, the one who forgives the sins of his slaves time and time again.» ١٦. القهار Al-Qahhar — «The all-prevailing one, the dominant, the one who has the perfect power over everything.» ١٧. الوهاب Al-Wahhaab — «The supreme, bestower: the one who is generous in giving plenty without any return. He is everything that benefits.» ١٨. الرزاق Al-Razzaaq — «The provider, the sustainer.»"
+          },
+          {
+            "h": "Part 1 — الأسماء ١٩–٢٨",
+            "f": "١٦",
+            "p": "١٩. الفتاح Al-Fattaah — «The supreme solver, the opener, the reliever, the judge. The one who opens for his slaves the closed worldly and religious matters.» ٢٠. العليم Al-'Aleem — «The all-knowing, the knowledgeable; nothing escapes his knowledge.» ٢١. القابض Al-Qaabid — «The withholder, the constrictor. The one who constricts the sustenance by his wisdom.» ٢٢. الباسط Al-Baasit — «The extender, the enlarger, the one who expands and widens the sustenance with his generosity and mercy.» ٢٣. الخافض Al-Khaafidh — «The reducer, the abaser, the one who lowers whomever he wills by his destruction.» ٢٤. الرافع Al-Raafi' — «The exalter, the elevator, the one who raises whomever he willed by his endowment.» ٢٥. المعز Al-Mu'izz — «The honorer, the bestower: he gives esteem to whomever he willed, hence there is no one to degrade him.» ٢٦. المذل Al-Muzil — «The dishonourer, the humiliator, he degrades whomever he willed, hence there is no one to give him esteem.» ٢٧. السميع As-Samee' — «The all-hearing, the hearer, the one who hears all things by his eternal hearing.» ٢٨. البصير Al-Baseer — «The all-seeing, the all-noticing, the one who sees all things by his eternal seeing.»"
+          },
+          {
+            "h": "Part 1 — الأسماء ٢٩–٣٤",
+            "f": "١٧",
+            "p": "٢٩. الحكم Al-Hakam — «The impartial judge, the judge, he is the ruler and his judgment is his word.» ٣٠. العدل Al-'Adl — «The utterly just, the just, the one who is entitled to do what he does.» ٣١. اللطيف Al-Lateef — «The most gentle, the subtle one, the gracious, the one who is kind to his slaves and endows upon them.» ٣٢. الخبير Al-Khabeer — «The all-aware, the one who knows the truth of things.» ٣٣. الحليم Al-Haleem — «The most forbearing, the one who delays the punishment for those who deserve it, and then he might forgive them.» ٣٤. العظيم Al-'Azeem — «The magnificent, the supreme, the great one, the mighty, the one deserving the attributes of exaltment, glory, extolement, and purity from all imperfection.» — وبكده ينتهي Part 1 بأربعة وثلاثين اسمًا (ص ١٤–١٧)."
+          },
+          {
+            "h": "Part 2 — الأسماء ٣٥–٤٣",
+            "f": "١٨",
+            "p": "٣٥. الغفور Al-Ghafoor — «The great forgiver, the all-forgiving, the forgiving, the one who forgives a lot.» ٣٦. الشكور Al-Shakoor — «The acknowledging one, the most appreciative, the grateful, the appreciative, the one who gives a lot of reward for a little obedience.» ٣٧. العلي Al-'Alee — «The sublime one, the exalted, the most high, the one whose attributes are not similar to the attributes of the creatures.» ٣٨. الكبير Al-Kabeer — «The most great, the great, the one who is greater than everything.» ٣٩. الحفيظ Al-Hafeedh — «The guarding one, the preserver, the protector, the one who protects whatever and whomever he wills to protect.» ٤٠. المقيت Al-Muqeet — «The maintainer: the guardian, the feeder, the one who sets the time for all things.» ٤١. الحسيب Al-Haseeb — «The reckoner, the one who gives satisfaction.» ٤٢. الجليل Al-Jaleel — «The majestic, the sublime one, the beneficent, the one who is attributed with great power and glory of status.» ٤٣. الكريم Al-Kareem — «The bountiful one, the most generous, the most esteemed, the gracious, the one who is attributed with great generosity.»"
+          },
+          {
+            "h": "Part 2 — الأسماء ٤٤–٥٣",
+            "f": "١٩",
+            "p": "٤٤. الرقيب Al-Raqeeb — «The watchful, the watcher, the one that nothing is absent from. Hence the meaning is related to the attribute of knowledge.» ٤٥. المجيب Al-Mujeeb — «The responsive, the hearkener, the one who answers those in need if they ask him and rescues the yearner if he calls upon him.» ٤٦. الواسع Al-Waasi' — «The all-pervading, the all-encompassing, the boundless the vast, the all-embracing.» ٤٧. الحكيم Al-Hakeem — «The all-wise, the judge of judges, the one who is correct in his doings.» ٤٨. الودود Al-Wadud — «The most loving, the one who loves his believing slaves and his believing slaves love him.» ٤٩. المجيد Al-Majeed — «The most honorable, the most glorious one, the one who is with perfect power, high status, compassion, generosity and kindness.» ٥٠. الباعث Al-Ba'ith — «The infuser of new life, the resurrector, the one who resurrects his slaves after death for reward and/or punishment.» ٥١. الشهيد Ash-Shaheed — «The all observing, the witness, the one who nothing is absent from him.» ٥٢. الحق Al-Haqq — «The embodiment of truth, the absolute truth, the truth, the true, the one who truly exists.» ٥٣. الوكيل Al-Wakeel — «The trustee, the disposer of affairs, the one who gives satisfaction and is relied upon.»"
+          },
+          {
+            "h": "Part 2 — الأسماء ٥٤–٦٧",
+            "f": "٢٠",
+            "p": "٥٤. القوي Al-Qawiyy — «The all-strong, the strong, the one with the complete power.» ٥٥. المتين Al-Mateen — «The firm, the steadfast, the one with extreme power which is uninterrupted and does not get tired.» ٥٦. الولي Al-Waliyy — «The protecting associate, the protecting friend, the supporter.» ٥٧. الحميد Al-Hameed — «The sole-laudable one, the praiseworthy, the praised one who deserves to be praised.» ٥٨. المحصي Al-Muhsee — «The all-enumerating, the counter, the reckoner, the one who knows the count of everything.» ٥٩. المبدئ Al-Mubdi — «The originator, the initiator, the one who started the human being. He created everything.» ٦٠. المعيد Al-Mueed — «The restorer, the reinstater, the reproducer, the one who brings back the creatures after death.» ٦١. المحيي Al-Muhyi — «The maintainer of life, the giver of life, the one who takes out a living human from semen that does not have a soul. He gives life by giving the souls back to the worn out bodies on the resurrection day. He makes the hearts alive by the light of knowledge.» ٦٢. المميت Al-Mumeet — «The inflictor of death, the creator of death, the destroyer, the one who renders the living dead.» ٦٣. الحي Al-Hayy — «The eternally living, the ever-living, the one attributed with a life that is unlike our life.» ٦٤. القيوم Al-Qayyoom — «The self-subsisting, the sustainer, the one who remains and does not end.» ٦٥. الواجد Al-Waajid — «The pointing, the perceiver, the finder, the rich who is never poor.» ٦٦. الماجد Al-Maajid — «The all-noble one, the illustrious, the magnificent the glorious, he who is most glorious.» ٦٧. الواحد Al-Waahid — «The only one, the one without a partner.» — وبكده ينتهي Part 2 بسبعة وستين اسمًا (ص ١٨–٢٠)."
+          },
+          {
+            "h": "Part 3 — الأسماء ٦٨–٧٨",
+            "f": "٢١–٢٢",
+            "p": "٦٨. الصمد Al-Samad — «The supreme provider, the eternal, satisfier of needs, the independent, the master who is relied upon in matters and reverted to in needs.» ٦٩. القادر Al-Qadeer — «The omnipotent one, the able, the capable, the one attributed with power.» ٧٠. المقتدر Al-Muqtadir — «The all authoritative one, the powerful, the dominant, the one with the perfect power that nothing is withheld from him.» ٧١. المقدم Al-Muqaddim — «The one who puts things in their right places. He makes ahead what he wills.» ٧٢. المؤخر Al-Mu'akher — «The delayer, the retarder, the one who puts things in their right places. He delays what he wills.» ٧٣. الأول Al-Awwal — «The first, the one whose existence is without a beginning.» ٧٤. الآخر Al-Aakhir — «The last, the one whose existence is without an end.» ٧٥. الظاهر Al-Zaahir — «The perceptible, the manifest, the one that nothing is above, hence he exists without a place. He, the exalted, his existence is obvious by proofs.» ٧٦. الباطن Al-Baatin — «The imperceptible, knower of the hidden, the one that nothing is underneath.» ٧٧. الوالي Al-Waali — «The holder of supreme authority, the sole governor, the one who owns things and manages them.» ٧٨. المتعالي Al-Muta'ali — «The (most) exalted, the high exalted, the one who is clear from the attributes of the creation.»"
+          },
+          {
+            "h": "Part 3 — الأسماء ٧٩–٨٩",
+            "f": "٢٢–٢٣",
+            "p": "٧٩. البر Al-Barr — «The fountain-head of truth, the source of all goodness, the righteous, the one who is kind to his creatures, covers them with his sustenance and specifies whomever he wills among them by his support, protection, and special mercy.» ٨٠. التواب Al-Tawwab — «The ever-acceptor of repentance, the ever-pardoning, the relenting. The one who grants repentance to whomever he wills and accepts it.» ٨١. المنتقم Al-Muntaqim — «The retaliator, the avenger. The one who punishes his enemies for their sins.» ٨٢. العفو Al-'Afuww — «The supreme pardoner, the forgiver, the one with wide forgiveness.» ٨٣. الرؤوف Al-Ra'oof — «The compassionate, the most kind, the benign one, the one with extreme mercy.» ٨٤. مالك الملك Maalik-Ul-Mulk — «The eternal possessor of sovereignty, master of the kingdom; owner of the dominion who controls it and gives it to whomever he wills.» ٨٥. ذو الجلال والإكرام Dhul-Jalaali Wal-Ikraam — «The possessor of majesty and honour, lord of glory and honour, the lord of majesty and bounty, the one who deserves to be exalted and not denied.» ٨٦. المقسط Al-Muqsit — «The just one, the equitable, the one who is just in his judgment.» ٨٧. الجامع Al-Jaami' — «The assembler of scattered creations, the gatherer, the one who gathers the creatures everywhere and every time in the world and in the hereafter.» ٨٨. الغني Al-Ghaniyy — «The self-sufficient, the wealthy, the one who does not need the creatures.» ٨٩. المغني Al-Mughni — «The bestower of sufficiency, the enricher, the one who satisfies the necessities of the creatures.»"
+          },
+          {
+            "h": "Part 3 — الأسماء ٩٠–٩٩",
+            "f": "٢٣–٢٤",
+            "p": "٩٠. المانع Al-Mani' — «The preventer, the withholder.» ٩١. الضار Al-Dharr — «The distressor, the one who makes harm reach to whomever he willed.» ٩٢. النافع Al-Nafi' — «The bestower of benefits, the propitious, the benefactor, and the one who makes benefit reach to whomever he willed.» ٩٣. النور Al-Nur — «The prime light, the light, the illuminator.» ٩٤. الهادي Al-Haadi — «The provider of guidance, the one who guides his believers, and creatures.» ٩٥. البديع Al-Badee' — «The unique one, the incomparable originator, the one who created the creation and formed it without any preceding example.» ٩٦. الباقي Al-Baaqi — «The ever surviving one, the everlasting, the one that the state of non-existence is impossible for him.» ٩٧. الوارث Al-Waarith — «The eternal inheritor, the inheritor, the heir, the one whose existence remains.» ٩٨. الرشيد Al-Rasheed — «The guide to path of rectitude, the guide to the right path, the infallible.» ٩٩. الصبور Al-Saboor — «The extensively enduring one, the patient, the one who does not quickly punish the sinners.» — وبكذا يتم الجدول: ٩٩ اسمًا في ثلاثة أجزاء (ص ١٤–٢٤)."
+          }
+        ],
+        "practice": [
+          {
+            "q": "Which name means «The beneficent who wills goodness and mercy for all his creatures»? (ص ١٤)",
+            "o": [
+              "Al-Rahmaan",
+              "Al-Raheem",
+              "Al-Salam",
+              "Al-Quddus"
+            ],
+            "a": 0,
+            "w": "Al-Rahmaan (الرحمن) = «The beneficent who wills goodness and mercy for all his creatures» (ص ١٤)."
+          },
+          {
+            "q": "Which name means «The merciful who acts with extreme kindness»? (ص ١٤)",
+            "o": [
+              "Al-Raheem",
+              "Al-Rahmaan",
+              "Al-Mu'min",
+              "Al-Muhaymin"
+            ],
+            "a": 0,
+            "w": "Al-Raheem (الرحيم) = «The merciful who acts with extreme kindness» (ص ١٤)."
+          },
+          {
+            "q": "Which name means «The creator, the maker, the one who brings everything from non-existence to existence»? (ص ١٥)",
+            "o": [
+              "Al-Khaaliq",
+              "Al-Baari",
+              "Al-Musawwir",
+              "Al-Ghaffar"
+            ],
+            "a": 0,
+            "w": "Al-Khaaliq (الخالق) = «The creator, the maker, the one who brings everything from non-existence to existence» (ص ١٥)."
+          },
+          {
+            "q": "Which name means «The one who forms his creatures in different images»? (ص ١٥)",
+            "o": [
+              "Al-Musawwir",
+              "Al-Khaaliq",
+              "Al-Baari",
+              "Al-Qahhar"
+            ],
+            "a": 0,
+            "w": "Al-Musawwir (المصور) = «The one who forms his creatures in different images» (ص ١٥)."
+          },
+          {
+            "q": "Which name means «The all-knowing, the knowledgeable; nothing escapes his knowledge»? (ص ١٦)",
+            "o": [
+              "Al-'Aleem",
+              "Al-Khabeer",
+              "Al-Hakeem",
+              "Al-Haseeb"
+            ],
+            "a": 0,
+            "w": "Al-'Aleem (العليم) = «The all-knowing, the knowledgeable; nothing escapes his knowledge» (ص ١٦)."
+          },
+          {
+            "q": "Which name means «The all-hearing … the one who hears all things by his eternal hearing»? (ص ١٦)",
+            "o": [
+              "As-Samee'",
+              "Al-Baseer",
+              "Al-Raqeeb",
+              "Ash-Shaheed"
+            ],
+            "a": 0,
+            "w": "As-Samee' (السميع) = «The all-hearing, the hearer, the one who hears all things by his eternal hearing» (ص ١٦)."
+          },
+          {
+            "q": "Which name means «The all-seeing, the all-noticing, the one who sees all things by his eternal seeing»? (ص ١٦)",
+            "o": [
+              "Al-Baseer",
+              "As-Samee'",
+              "Al-Khabeer",
+              "Al-Hafeedh"
+            ],
+            "a": 0,
+            "w": "Al-Baseer (البصير) = «The all-seeing, the all-noticing…» (ص ١٦)."
+          },
+          {
+            "q": "Which name means «The utterly just, the just, the one who is entitled to do what he does»? (ص ١٧)",
+            "o": [
+              "Al-'Adl",
+              "Al-Hakam",
+              "Al-Muqsit",
+              "Al-Haqq"
+            ],
+            "a": 0,
+            "w": "Al-'Adl (العدل) = «The utterly just, the just, the one who is entitled to do what he does» (ص ١٧)."
+          },
+          {
+            "q": "Which name means «The one who gives a lot of reward for a little obedience»? (ص ١٨)",
+            "o": [
+              "Al-Shakoor",
+              "Al-Ghafoor",
+              "Al-Kareem",
+              "Al-Wahhaab"
+            ],
+            "a": 0,
+            "w": "Al-Shakoor (الشكور) = «… the one who gives a lot of reward for a little obedience» (ص ١٨)."
+          },
+          {
+            "q": "Which name means «The one who answers those in need if they ask him and rescues the yearner if he calls upon him»? (ص ١٩)",
+            "o": [
+              "Al-Mujeeb",
+              "Al-Muqeet",
+              "Al-Wakeel",
+              "Al-Fattaah"
+            ],
+            "a": 0,
+            "w": "Al-Mujeeb (المجيب) = «The responsive, the hearkener, the one who answers those in need…» (ص ١٩)."
+          },
+          {
+            "q": "Which name means «The infuser of new life, the resurrector, the one who resurrects his slaves after death»? (ص ١٩)",
+            "o": [
+              "Al-Ba'ith",
+              "Al-Muhyi",
+              "Al-Mueed",
+              "Al-Mumeet"
+            ],
+            "a": 0,
+            "w": "Al-Ba'ith (الباعث) = «The infuser of new life, the resurrector…» (ص ١٩)، ويقابله Al-Mumeet (المميت) «the inflictor of death» (ص ٢٠)."
+          },
+          {
+            "q": "Which name means «The first, the one whose existence is without a beginning»? (ص ٢٢)",
+            "o": [
+              "Al-Awwal",
+              "Al-Aakhir",
+              "Al-Zaahir",
+              "Al-Baatin"
+            ],
+            "a": 0,
+            "w": "Al-Awwal (الأول) = «The first, the one whose existence is without a beginning» (ص ٢٢)، ويقابله Al-Aakhir (الآخر) «The last… without an end»."
+          },
+          {
+            "q": "Which name means «The self-sufficient, the wealthy, the one who does not need the creatures»? (ص ٢٣)",
+            "o": [
+              "Al-Ghaniyy",
+              "Al-Mughni",
+              "Al-Kareem",
+              "Al-Maalik"
+            ],
+            "a": 0,
+            "w": "Al-Ghaniyy (الغني) = «The self-sufficient, the wealthy, the one who does not need the creatures» (ص ٢٣)، ويقابله Al-Mughni (المغني) «the enricher»."
+          },
+          {
+            "q": "Which name means «The guide to path of rectitude, the guide to the right path, the infallible»? (ص ٢٤)",
+            "o": [
+              "Al-Rasheed",
+              "Al-Haadi",
+              "Al-Hakeem",
+              "Al-Badee'"
+            ],
+            "a": 0,
+            "w": "Al-Rasheed (الرشيد) = «The guide to path of rectitude, the guide to the right path, the infallible» (ص ٢٤)، وAl-Haadi (الهادي) «The provider of guidance»."
+          },
+          {
+            "q": "Which name means «The extensively enduring one, the patient, the one who does not quickly punish the sinners»? (ص ٢٤)",
+            "o": [
+              "Al-Saboor",
+              "Al-Haleem",
+              "Al-'Afuww",
+              "Al-Ghafoor"
+            ],
+            "a": 0,
+            "w": "Al-Saboor (الصبور) = «The extensively enduring one, the patient…» (ص ٢٤)."
+          },
+          {
+            "q": "How many names are listed in this Enriching Section, and in how many parts? (ص ١٤–٢٤)",
+            "o": [
+              "99 names in 3 parts",
+              "40 names in 2 parts",
+              "99 names in 2 parts",
+              "70 names in 3 parts"
+            ],
+            "a": 0,
+            "w": "الجدول ثلاثة أجزاء (Part 1 و2 و3) وفي آخره الاسم ٩٩ Al-Saboor (ص ١٤–٢٤)، والحديث في الدرس السابق: «There are ninety-nine names, one hundred minus one» (ص ٩)."
+          },
+          {
+            "q": "What is the meaning of the name «Allah» itself, according to the table? (ص ١٤)",
+            "o": [
+              "Allah is the Arabic Name of God",
+              "The most merciful",
+              "The creator of the worlds",
+              "The judge of judges"
+            ],
+            "a": 0,
+            "w": "«1. Allah — Allah is the Arabic Name of God» (ص ١٤)، والدرس السابق: «The proper noun 'Allah' solely belongs to the Almighty God» (ص ١٠)."
+          },
+          {
+            "q": "Choose the pair of names that are opposites in meaning. (ص ٢٠–٢٢)",
+            "o": [
+              "Al-Muhyi (giver of life) and Al-Mumeet (inflictor of death)",
+              "Al-Ghafoor and Al-Ghaffar",
+              "As-Samee' and Al-Baseer",
+              "Al-Awwal and Al-Baatin"
+            ],
+            "a": 0,
+            "w": "Al-Muhyi «The maintainer of life, the giver of life» وAl-Mumeet «The inflictor of death… the one who renders the living dead» (ص ٢٠)، وهما متقابلان."
+          }
+        ],
+        "exam": [
+          {
+            "type": "write",
+            "f": "١٤",
+            "q": "How many names of Allah are listed in this Enriching Section? Mention the three parts and the page of each.",
+            "ans": "Ninety-nine names in three parts: Part 1 (names 1–34) pages 14–17, Part 2 (names 35–67) pages 18–20, and Part 3 (names 68–99) pages 21–24; the last name is Al-Saboor (99) on page 24."
+          },
+          {
+            "type": "write",
+            "f": "١٤",
+            "q": "Give the meaning of: Al-Rahmaan, Al-Raheem, Al-Malik, Al-Quddus.",
+            "ans": "Al-Rahmaan: the beneficent who wills goodness and mercy for all his creatures. Al-Raheem: the merciful who acts with extreme kindness. Al-Malik: the king, the sovereign lord, the one whose complete dominion is clear from imperfection. Al-Quddus: the most sacred, the one who is pure from any imperfection and with no adversaries (ص ١٤)."
+          },
+          {
+            "type": "write",
+            "f": "١٥",
+            "q": "Give the meaning of: Al-Khaaliq, Al-Baari, Al-Musawwir, Al-Ghaffar.",
+            "ans": "Al-Khaaliq: the creator, the maker, the one who brings everything from non-existence to existence. Al-Baari: the maker, the creator who has the power to create the entities. Al-Musawwir: the one who forms his creatures in different images. Al-Ghaffar: the great forgiver, the one who forgives the sins of his slaves time and time again (ص ١٥)."
+          },
+          {
+            "type": "write",
+            "f": "١٦",
+            "q": "Give the meaning of: Al-'Aleem, As-Samee', Al-Baseer, Al-Khabeer.",
+            "ans": "Al-'Aleem: the all-knowing, the knowledgeable; nothing escapes his knowledge. As-Samee': the all-hearing, the hearer, the one who hears all things by his eternal hearing. Al-Baseer: the all-seeing, the all-noticing, the one who sees all things by his eternal seeing. Al-Khabeer: the all-aware, the one who knows the truth of things (ص ١٦–١٧)."
+          },
+          {
+            "type": "write",
+            "f": "١٨",
+            "q": "Which names express forgiveness, and which express the giving of reward? Mention three of each with their meanings.",
+            "ans": "Forgiveness: Al-Ghaffar (the great forgiver … time and time again, ص ١٥), Al-Ghafoor (the great forgiver, the all-forgiving … who forgives a lot, ص ١٨), Al-'Afuww (the supreme pardoner, the forgiver, the one with wide forgiveness, ص ٢٣), and Al-Tawwab (the ever-acceptor of repentance, ص ٢٢). Reward: Al-Shakoor (the one who gives a lot of reward for a little obedience, ص ١٨), Al-Wahhaab (generous in giving plenty without any return, ص ١٥), and Al-Kareem (the bountiful one, the most generous, ص ١٨)."
+          },
+          {
+            "type": "write",
+            "f": "٢٠–٢٢",
+            "q": "Mention four pairs of names that are opposite in meaning, with the meaning of each.",
+            "ans": "Al-Muhyi (the giver of life) / Al-Mumeet (the inflictor of death) ص ٢٠. Al-Awwal (the first, whose existence is without a beginning) / Al-Aakhir (the last, whose existence is without an end) ص ٢٢. Al-Zaahir (the manifest, nothing is above him) / Al-Baatin (the imperceptible, nothing is underneath) ص ٢٢. Al-Qaabid (the withholder, who constricts sustenance) / Al-Baasit (the extender, who widens sustenance) ص ١٦. Al-Mu'izz (the honorer) / Al-Muzil (the dishonourer) ص ١٦. Al-Ghaniyy (the self-sufficient) / Al-Mughni (the enricher of the creatures) ص ٢٣."
+          },
+          {
+            "type": "write",
+            "f": "٢٤",
+            "q": "What is the meaning of the last three names: Al-Waarith, Al-Rasheed, Al-Saboor?",
+            "ans": "Al-Waarith: the eternal inheritor, the heir, the one whose existence remains. Al-Rasheed: the guide to the path of rectitude, the guide to the right path, the infallible. Al-Saboor: the extensively enduring one, the patient, the one who does not quickly punish the sinners (ص ٢٤)."
+          },
+          {
+            "type": "write",
+            "f": "١٤",
+            "q": "Why does the lesson ask you to «Highlight synonyms of the 99 names»? Give an example.",
+            "ans": "لأن كثيرًا من الأسماء تتقارب معانيها فتصلح مترادفاتٍ في الدرس؛ فمن الغفران: Al-Ghaffar وAl-Ghafoor وAl-'Afuww، ومن العلم: Al-'Aleem وAl-Khabeer، ومن العزة والقوة: Al-Aziz وAl-Qawiyy وAl-Mateen وAl-Muqtadir (ص ١٥–٢٠)، فيُجمع بينها في المراجعة بمعناها المشترك مع تمييز الفارق الدقيق."
+          }
+        ],
+        "skip": [
+          "ص ١٤–٢٤: هذا الدرس جدول الأسماء التسعة والتسعين فقط، وليس بعده تدريبات مطبوعة في الكتاب (ينتهي بالاسم ٩٩ ثم تبدأ الوحدة الثانية ص ٢٥)؛ فأسئلة الشرح والتدريب والامتحان مصوغة من الجدول نفسه (المعنى والرقم والصفحة)، ولم يُضف اسم أو معنى من خارج الكتاب.",
+          "ص ١٤–٢٤: عمود الاسم العربي في الـPDF مشوّش في طبقة النصّ (الحروف مقلوبة والحركات في غير موضعها)، فاستُخرجت الأسماء العربية من صور الصفحات نفسها (٢٤–٣٤) بالعين، ونُقل المعنى الإنجليزي والنقل اللاتيني بنصّ الكتاب حرفيًا.",
+          "ص ١٤: الاسم الرابع مطبوع في الكتاب «المليك» (لا «الملك») بنقله Al-Malik، فنُقل كما في المطبوع ولم يُصحّح.",
+          "ص ١٩: في معنى Al-Waasi' ورد في المطبوع «the boundless the vast» بغير فاصلة، وفي Al-Ba'ith «for reward and/or punishment» — نُقلت كما هي.",
+          "ص ٢٣: في معنى Al-Muhsee ورد «The pointing» في Al-Waajid (٦٥) وهي على غير المعنى المتوقع؛ نُقلت كما في المطبوع ولم يُبنَ عليها سؤال مفردات."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "en2",
+    "subject": "english",
+    "no": 2,
+    "pages": "٢٥–٦٨ (PDF ٣٥–٧٨)",
+    "title": "Unit 2 — Prophet Muhammad",
+    "intro": "الوحدة الثانية من كتاب الإنجليزية: سيرة النبي ﷺ — مولده في عام الفيل، وكفالة جده وعمه، وعمله راعيًا وتاجرًا، وأمانته، وأحوال جزيرة العرب (قبائل بدوية مشركة ومكة مركز تجارة و pilgrimage)، ثم زواجه بخديجة رضي الله عنها وأولادهما (ص ٢٥–٦٨).",
+    "lessons": [
+      {
+        "id": "en2l1",
+        "title": "Lesson 1 — The Prophet's Birth and Adulthood",
+        "mins": 45,
+        "pages": "٢٦–٣١ (PDF ٣٦–٤١)",
+        "src": "A Glimpse of Revelation II — Unit 2, Lesson 1 (ص ٢٦–٣١)",
+        "ex": "Activities A–G ص ٢٩–٣١: اختيار من متعدد، مترادفات، صح/خطأ، توصيل، إكمال بالكلمات، أسئلة مقال، ترجمة",
+        "xl": "الدرس بنصّه الإنجليزي: مولده ﷺ عام ٥٧٠م عام الفيل ونجاة مكة من هجوم أبرهة، ووفاة أبيه قبل مولده وإرضاعه عند حليمة السعدية، ثم وفاة أمه وعمره ست وكفالة جده عبد المطلب ثم عمه أبي طالب، ثم شبابه راعيًا وتاجرًا وأمانته، وأحوال القبائل العربية، ومكة مركزًا تجاريًّا، ثم زواجه بخديجة رضي الله عنها (٤٠ سنة وهو ٢٥) وأولادهما الستة.",
+        "explain": [
+          {
+            "h": "أهداف الدرس وأسئلة ما قبل القراءة",
+            "f": "٢٦",
+            "p": "«By the end of this lesson, students should be able to: • Realize the hardships that the Prophet (BPUH) encountered in his childhood. • Depict the social conditions in which the Prophet (BPUH) lived during his childhood. • Highlight the Prophet's (BPUH) marriage to lady Khadija (APWH). • Translate some sentences about Prophet Muhammad (BPUH) using proper jargon vocabulary.» وأسئلة ما قبل القراءة: «1 When did the Prophet's (BPUH) father and mother die? 2 Why did the Prophet's mother entrust him to a wet nurse – Halima Al-Saediyya? 3 When did the Prophet (BPUH) get married?»"
+          },
+          {
+            "h": "Birth and Childhood — الميلاد والطفولة",
+            "f": "٢٦",
+            "p": "«Prophet Muhammad (BPUH) was born in Mecca in 570 CE, the year known as the Year of the Elephant, in which Mecca was miraculously saved from the assault of Abraha, who targeted the Ka'ba and wanted to destroy it. The Prophet's father died before he was born. His mother, as was accustomed in Mecca at that time, entrusted him to a wet nurse, Halima Al-Saediyya, with whom he grew up.» — فمولده ﷺ في مكة عام ٥٧٠م، عام الفيل، وأبوه توفي قبل مولده، وأمه أرضعته عند حليمة السعدية كما كانت عادة مكة."
+          },
+          {
+            "h": "وفاة الأم والجد والكفالة",
+            "f": "٢٧",
+            "p": "«Prophet Muhammad's (BPUH) mother died when he was six. He was raised first by his grandfather Abdul-Muttalib who died when the Prophet (BPUH) was eight. He was then taken care of by his paternal uncle Abu Talib.» — فأمه توفيت وعمره ست سنوات، ثم كفله جده عبد المطلب وتوفي وعمره ثمان، ثم عمه أبو طالب."
+          },
+          {
+            "h": "Adulthood — الشباب والعمل",
+            "f": "٢٧",
+            "p": "«The family of Prophet Muhammad (BPUH) belonged to the respectable Quraysh tribe, Bani Hashim. In his early teens, Muhammad (BPUH) worked as a shepherd and sometimes accompanied his uncle Abu Talib on trading trips. Working for his uncle, he gained experience in commercial trade. He earned a reputation as being truthful and honest. Many of the tribes living in the Arabian Peninsula at that time were nomadic, trading goods as they crisscrossed the desert. Most of the tribes were polytheistic and pantheistic worshipping their own set of idols. The city of Mecca was an important trading center, a regional pilgrimage site and commercial crossroads.»"
+          },
+          {
+            "h": "Marriage — الزواج بخديجة رضي الله عنها",
+            "f": "٢٨",
+            "p": "«In his early 20s, Prophet Muhammad (BPUH) began trading for a wealthy merchant woman in Mecca named Khadija, who was his distant cousin. She admired his skills, honesty and integrity and later proposed, through a friend of her, to marry him. Khadija (APWH), 40 years old, wed the Prophet (BPUH), who was then twenty-five years old. Together, they became parents to six children: four daughters and two sons.»"
+          }
+        ],
+        "practice": [
+          {
+            "q": "A/1 — Mecca was ......... saved from the assault of Abraha. (ص ٢٩)",
+            "o": [
+              "miraculously",
+              "hardly",
+              "scarcely",
+              "rarely"
+            ],
+            "a": 0,
+            "w": "«Mecca was miraculously saved from the assault of Abraha» (ص ٢٦)."
+          },
+          {
+            "q": "A/2 — People in Mecca used to ......... their babies to wet nurses. (ص ٢٩)",
+            "o": [
+              "trust",
+              "forbid",
+              "disallow",
+              "entrust"
+            ],
+            "a": 3,
+            "w": "«His mother, as was accustomed in Mecca at that time, entrusted him to a wet nurse» (ص ٢٦)."
+          },
+          {
+            "q": "A/3 — The ......... is someone who takes care of the sheep. (ص ٢٩)",
+            "o": [
+              "shepherd",
+              "shepherdess",
+              "cowherd",
+              "goatherd"
+            ],
+            "a": 0,
+            "w": "«In his early teens, Muhammad (BPUH) worked as a shepherd» (ص ٢٧) — راعي الغنم shepherd."
+          },
+          {
+            "q": "A/4 — The Prophet (BPUH) was ......... by his grandfather (Abd al-Muttalib), then his uncle Abu Talib. (ص ٢٩)",
+            "o": [
+              "brought",
+              "raised",
+              "educated",
+              "grown"
+            ],
+            "a": 1,
+            "w": "«He was raised first by his grandfather Abdul-Muttalib … He was then taken care of by his paternal uncle Abu Talib» (ص ٢٧)."
+          },
+          {
+            "q": "A/5 — The Prophet (BPUH) ......... experience in commercial trade. (ص ٢٩)",
+            "o": [
+              "won",
+              "took",
+              "gained",
+              "clinched"
+            ],
+            "a": 2,
+            "w": "«Working for his uncle, he gained experience in commercial trade» (ص ٢٧)."
+          },
+          {
+            "q": "B/1 — Choose the synonym of «miraculously» (ص ٢٩)",
+            "o": [
+              "wonderfully",
+              "normally",
+              "usually",
+              "commonly"
+            ],
+            "a": 0,
+            "w": "miraculously ≈ wonderfully / by a miracle؛ والكتاب: «Mecca was miraculously saved» (ص ٢٦). الكتاب ما بيديش مفتاح للمترادفات."
+          },
+          {
+            "q": "B/2 — Choose the synonym of «assault» (ص ٢٩)",
+            "o": [
+              "attack",
+              "peace",
+              "shelter",
+              "gift"
+            ],
+            "a": 0,
+            "w": "assault ≈ attack؛ «saved from the assault of Abraha» (ص ٢٦)."
+          },
+          {
+            "q": "B/3 — Choose the synonym of «raise» (ص ٢٩)",
+            "o": [
+              "bring up",
+              "lower",
+              "drop",
+              "leave"
+            ],
+            "a": 0,
+            "w": "raise (a child) ≈ bring up؛ «He was raised first by his grandfather» (ص ٢٧)."
+          },
+          {
+            "q": "B/4 — Choose the synonym of «polytheistic» (ص ٢٩)",
+            "o": [
+              "worshipping many gods",
+              "worshipping one God",
+              "denying God",
+              "worshipping no one"
+            ],
+            "a": 0,
+            "w": "polytheistic = believing in many gods؛ «polytheistic and pantheistic worshipping their own set of idols» (ص ٢٧)."
+          },
+          {
+            "q": "B/5 — Choose the synonym of «reputation» (ص ٢٩)",
+            "o": [
+              "fame",
+              "silence",
+              "weakness",
+              "poverty"
+            ],
+            "a": 0,
+            "w": "reputation ≈ fame / the opinion people have of someone؛ «He earned a reputation as being truthful and honest» (ص ٢٧)."
+          },
+          {
+            "q": "C/1 — Prophet Muhammad (BPUH) was born in Mecca. (ص ٣٠)",
+            "o": [
+              "True",
+              "False"
+            ],
+            "a": 0,
+            "w": "True — «Prophet Muhammad (BPUH) was born in Mecca in 570 CE» (ص ٢٦)."
+          },
+          {
+            "q": "C/2 — Abraha targeted the Ka'bah and wanted to destroy it. (ص ٣٠)",
+            "o": [
+              "True",
+              "False"
+            ],
+            "a": 0,
+            "w": "True — «Abraha, who targeted the Ka'ba and wanted to destroy it» (ص ٢٦)."
+          },
+          {
+            "q": "C/3 — Prophet Muhammad (BPUH) earned a reputation as being truthful and honest. (ص ٣٠)",
+            "o": [
+              "True",
+              "False"
+            ],
+            "a": 0,
+            "w": "True — «He earned a reputation as being truthful and honest» (ص ٢٧)."
+          },
+          {
+            "q": "C/4 — Many of the tribes living in the Arabian Peninsula were nomadic. (ص ٣٠)",
+            "o": [
+              "True",
+              "False"
+            ],
+            "a": 0,
+            "w": "True — «Many of the tribes living in the Arabian Peninsula at that time were nomadic» (ص ٢٧)."
+          },
+          {
+            "q": "C/5 — Prophet Muhammad (BPUH) got married when he was 40 years old. (ص ٣٠)",
+            "o": [
+              "True",
+              "False"
+            ],
+            "a": 1,
+            "w": "False — تزوج وعمره خمس وعشرون سنة، وخديجة رضي الله عنها كانت في الأربعين: «Khadija (APWH), 40 years old, wed the Prophet (BPUH), who was then twenty-five years old» (ص ٢٨)."
+          },
+          {
+            "q": "D/1 — Match: «crisscross» (ص ٣٠)",
+            "o": [
+              "to move or exist in a pattern of lines crossing something or each other",
+              "of or like a father",
+              "familiar with something",
+              "considered to be socially acceptable"
+            ],
+            "a": 0,
+            "w": "crisscross = «to move or exist in a pattern of lines crossing something or each other» (Ⓒ ص ٣٠)."
+          },
+          {
+            "q": "D/2 — Match: «respectable» (ص ٣٠)",
+            "o": [
+              "considered to be socially acceptable because of your good character",
+              "of or like a father",
+              "to give someone a duty for which they are responsible",
+              "familiar with something"
+            ],
+            "a": 0,
+            "w": "respectable = «considered to be socially acceptable because of your good character» (Ⓐ ص ٣٠)."
+          },
+          {
+            "q": "D/3 — Match: «paternal» (ص ٣٠)",
+            "o": [
+              "of or like a father",
+              "of or like a mother",
+              "familiar with something",
+              "socially acceptable"
+            ],
+            "a": 0,
+            "w": "paternal = «of or like a father» (Ⓑ ص ٣٠)، و«paternal uncle» = العم."
+          },
+          {
+            "q": "D/4 — Match: «entrusted» (ص ٣٠)",
+            "o": [
+              "to give someone a duty for which they are responsible",
+              "to take something by force",
+              "to be familiar with something",
+              "to move in crossing lines"
+            ],
+            "a": 0,
+            "w": "entrusted = «to give someone a duty for which they are responsible» (Ⓔ ص ٣٠)، ومنه «entrusted him to a wet nurse» (ص ٢٦)."
+          },
+          {
+            "q": "D/5 — Match: «accustomed» (ص ٣٠)",
+            "o": [
+              "familiar with something",
+              "of or like a father",
+              "socially acceptable",
+              "responsible for a duty"
+            ],
+            "a": 0,
+            "w": "accustomed = «familiar with something» (Ⓓ ص ٣٠)، ومنه «as was accustomed in Mecca at that time» (ص ٢٦)."
+          },
+          {
+            "q": "E/1 — Complete with a word from the box: Mecca was miraculously saved from the ......... of Abraha. (ص ٣٠)",
+            "o": [
+              "assault",
+              "grew up",
+              "raised",
+              "respectable"
+            ],
+            "a": 0,
+            "w": "assault — «saved from the assault of Abraha» (ص ٢٦)."
+          },
+          {
+            "q": "E/2 — Complete: Prophet Mohammed (BPUH) ......... with Halima and her family. (ص ٣٠)",
+            "o": [
+              "grew up",
+              "assault",
+              "polytheistic",
+              "raised"
+            ],
+            "a": 0,
+            "w": "grew up — «entrusted him to a wet nurse, Halima Al-Saediyya, with whom he grew up» (ص ٢٦)."
+          },
+          {
+            "q": "E/3 — Complete: He was ......... first by his grandfather. (ص ٣١)",
+            "o": [
+              "raised",
+              "grew up",
+              "assault",
+              "respectable"
+            ],
+            "a": 0,
+            "w": "raised — «He was raised first by his grandfather Abdul-Muttalib» (ص ٢٧)."
+          },
+          {
+            "q": "E/4 — Complete: The family of Prophet Muhammad (BPUH) belonged to the ......... Quraysh tribe. (ص ٣١)",
+            "o": [
+              "respectable",
+              "raised",
+              "polytheistic",
+              "assault"
+            ],
+            "a": 0,
+            "w": "respectable — «belonged to the respectable Quraysh tribe, Bani Hashim» (ص ٢٧)."
+          },
+          {
+            "q": "E/5 — Complete: Most of the tribes were ........., worshipping their own set of gods. (ص ٣١)",
+            "o": [
+              "polytheistic",
+              "respectable",
+              "raised",
+              "grew up"
+            ],
+            "a": 0,
+            "w": "polytheistic — «Most of the tribes were polytheistic and pantheistic worshipping their own set of idols» (ص ٢٧)."
+          },
+          {
+            "q": "F/1 — Who brought up the Prophet (BPUH) when his mother died? (ص ٣١)",
+            "o": [],
+            "a": "His grandfather Abdul-Muttalib raised him first, and when he died (the Prophet was eight) his paternal uncle Abu Talib took care of him (ص ٢٧).",
+            "w": "سؤال مقالي — الإجابة من نصّ الدرس."
+          },
+          {
+            "q": "F/5 — Why did lady Khadija propose to marry the Prophet (BPUH)? (ص ٣١)",
+            "o": [],
+            "a": "Because she admired his skills, honesty and integrity (ص ٢٨).",
+            "w": "سؤال مقالي — الإجابة من نصّ الدرس."
+          }
+        ],
+        "exam": [
+          {
+            "type": "write",
+            "f": "٣١",
+            "q": "F/1 — Who brought up the Prophet (BPUH) when his mother died?",
+            "ans": "His grandfather Abdul-Muttalib raised him first; when he died, the Prophet (BPUH) was eight, so his paternal uncle Abu Talib took care of him (ص ٢٧)."
+          },
+          {
+            "type": "write",
+            "f": "٣١",
+            "q": "F/2 — Where did the Prophet (BPUH) spend his childhood?",
+            "ans": "In Mecca, where he was born in 570 CE (the Year of the Elephant); and he grew up with his wet nurse Halima Al-Saediyya and her family, as was the custom of Mecca at that time (ص ٢٦)."
+          },
+          {
+            "type": "write",
+            "f": "٣١",
+            "q": "F/3 — What reputation did the Prophet (BPUH) gain?",
+            "ans": "He earned a reputation as being truthful and honest (ص ٢٧)."
+          },
+          {
+            "type": "write",
+            "f": "٣١",
+            "q": "F/4 — What did the people in Mecca worship?",
+            "ans": "Most of the tribes were polytheistic and pantheistic, worshipping their own set of idols (ص ٢٧)."
+          },
+          {
+            "type": "write",
+            "f": "٣١",
+            "q": "F/5 — Why did lady Khadija propose to marry the Prophet (BPUH)?",
+            "ans": "Because she admired his skills, honesty and integrity; she proposed to him through a friend of hers (ص ٢٨)."
+          },
+          {
+            "type": "write",
+            "f": "٣١",
+            "q": "G/1 — Translate into Arabic: \"Most of the tribes were polytheistic, worshipping their own set of gods.\"",
+            "ans": "«كان معظم القبائل مشركين (يعبدون آلهة متعددة)، يعبدون آلهتهم الخاصة» (ص ٢٧)."
+          },
+          {
+            "type": "write",
+            "f": "٣١",
+            "q": "G/2 — Translate into English: «لُقِّب النبي صلى الله عليه وسلم بالصادق الأمين لصدقه وأمانته.»",
+            "ans": "The Prophet (BPUH) was nicknamed \"the Truthful, the Trustworthy\" because of his truthfulness and honesty. (ويدعمه الدرس: «He earned a reputation as being truthful and honest» ص ٢٧)."
+          },
+          {
+            "type": "write",
+            "f": "٢٨",
+            "q": "How old were the Prophet (BPUH) and Khadija (APWH) when they married, and how many children did they have?",
+            "ans": "Khadija (APWH) was 40 years old and the Prophet (BPUH) was twenty-five; together they became parents to six children: four daughters and two sons (ص ٢٨)."
+          },
+          {
+            "type": "write",
+            "f": "٢٦–٢٧",
+            "q": "Arrange in order the persons who took care of the Prophet (BPUH) in his childhood, with the age of the Prophet at each stage.",
+            "ans": "His mother (who entrusted him to Halima Al-Saediyya, with whom he grew up) — his mother died when he was six — his grandfather Abdul-Muttalib, who died when the Prophet was eight — then his paternal uncle Abu Talib (ص ٢٦–٢٧). وأبوه توفي قبل مولده."
+          }
+        ],
+        "skip": [
+          "ص ٢٩: تدريب B يطلب مترادفات خمس كلمات والكتاب لا يضع مفتاحًا؛ فالمترادفات مصوغة من سياق الدرس نفسه ومكتوب ذلك في تعليل كل سؤال.",
+          "ص ٢٨: عنوان «Marrige» في المطبوع مكتوب هكذا (والصواب Marriage)، واسم «Khadija» يُكتب في موضع «Kadijah» — نُقلت كما هي ولم يُبنَ عليها سؤال إملاء.",
+          "ص ٣١: جملة الترجمة العربية في طبقة النصّ مشوّشة الترتيب؛ أُثبتت من سياقها ومن ترجمة الدرس «truthful and honest» (ص ٢٧) لأنها عبارة مستقيمة المعنى، ولم يُبنَ عليها سؤال ضبط.",
+          "ص ٢٦: عبارة «Abdul-Muttalib» في المتن و«Abd al-Muttalib» في التدريب A/4 — الرسمان في الكتاب، ونُقلا كما هما."
+        ]
+      }
+    ]
+  }
+]);
+
 /* ==== data-adab-exams.js ==== */
 /* الأدب والنصوص — نماذج امتحانات من ورق حقيقي */
 (function () {
@@ -15857,7 +17197,7 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
       qs = shuffle(qs).slice(0, 12);
     }
     X = null; stopTick();
-    P = { lessonId: lessonId, mode: mode || 'practice', qs: qs, i: 0, chosen: null, answered: false, correct: 0, done: false };
+    P = { lessonId: lessonId, mode: mode || 'practice', qs: qs, i: 0, chosen: null, answered: false, self: null, correct: 0, done: false };
   }
 
   function startBookEx(cid, kind) {
@@ -16237,8 +17577,25 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
     }
 
     var q = P.qs[P.i];
+    var isMcq = typeof q.a === 'number';
     h += '<div class="card">';
     h += '<div class="qbox">' + mth(q.q) + '</div>';
+    if (!isMcq) {
+      if (!P.answered) {
+        h += '<button class="btn" id="reveal">اعرض الإجابة النموذجية</button>';
+      } else {
+        h += '<div class="fb ok">' + mth(q.a) + '</div>';
+        if (q.w) h += '<div class="tiny" style="margin-top:8px">' + mth(q.w) + '</div>';
+        if (P.self == null) {
+          h += '<div class="btnrow" style="margin-top:14px"><button class="btn" data-self="1">✔ جبتها</button><button class="btn ghost" data-self="0">✘ فاتتني</button></div>';
+        } else {
+          h += '<div class="fb ' + (P.self ? 'ok' : 'no') + '">' + (P.self ? '✔ تمام، كمّل.' : '✘ راجعها في الشرح قبل الامتحان.') + '</div>';
+          h += '<button class="btn" id="next">' + (P.i + 1 >= P.qs.length ? 'خلص التدريب' : 'السؤال اللي بعده ›') + '</button>';
+        }
+      }
+      h += '</div></div>';
+      return { html: h, active: P.mode === 'mistakes' ? 'scores' : 'chapters' };
+    }
     q.options.forEach(function (o, i) {
       var cls = 'opt';
       if (P.answered) {
@@ -16557,10 +17914,26 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
         }
       });
     });
+    var rv = document.getElementById('reveal');
+    if (rv) rv.addEventListener('click', function () { if (P && !P.done) { P.answered = true; render(); } });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-self]'), function (b) {
+      b.addEventListener('click', function () {
+        if (!P || P.done) return;
+        var okv = b.getAttribute('data-self') === '1';
+        P.self = okv;
+        var qid = P.qs[P.i].id;
+        if (okv) { P.correct++; delete S.mistakes[qid]; }
+        else {
+          var prev = S.mistakes[qid] || { misses: 0 };
+          S.mistakes[qid] = { id: qid, lessonId: QL[qid] || P.lessonId, ts: Date.now(), misses: prev.misses + 1 };
+        }
+        save(); render();
+      });
+    });
     var nx = document.getElementById('next');
     if (nx) nx.addEventListener('click', function () {
       if (P && P.mode !== undefined) {
-        P.answered = false; P.chosen = null;
+        P.answered = false; P.chosen = null; P.self = null;
         if (P.i + 1 >= P.qs.length) {
           P.done = true;
           if (P.mode === 'practice' && P.qs.length) {
