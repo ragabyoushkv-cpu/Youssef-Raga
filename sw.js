@@ -1,7 +1,7 @@
 /* المعلّم — service worker: يخلي التطبيق يفتح أوفلاين، وأي نسخة جديدة توصل في الفتحة اللي بعدها */
-const BUILD = '32ec6d3fbc';
+const BUILD = 'b9a6a8e13b';
 const CACHE = 'almoallem-' + BUILD;
-const SHELL = ['./', './index.html', './manifest.webmanifest'];
+const SHELL = ['./', './index.html', './game.html', './manifest.webmanifest'];
 const ICONS = ['./icon-192.png', './icon-512.png', './icon-maskable-512.png', './icon.svg', './favicon-32.png', './favicon-48.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
@@ -29,13 +29,18 @@ self.addEventListener('fetch', (e) => {
   try { url = new URL(req.url); } catch (err) { return; }
   if (url.origin !== location.origin) return;
 
-  const isDoc = req.mode === 'navigate' || /(^|\/)index\.html$/.test(url.pathname) || url.pathname.endsWith('/');
+  const isDoc = req.mode === 'navigate' || /(^|\/)(index|game)\.html$/.test(url.pathname) || url.pathname.endsWith('/');
   const isManifest = url.pathname.endsWith('manifest.webmanifest');
 
   // الصفحة والمانيفست: stale-while-revalidate — المحفوظ يخدم فورًا، والتحديث ينزل في الخلفية
   // ويظهر في الفتحة اللي بعدها. (بدل network-first اللي كان بينزّل الملف كله كل فتحة.)
   if (isDoc || isManifest) {
-    const key = isDoc ? './index.html' : req;
+    // مفتاح كل صفحة من مسارها هي (index.html أو game.html أو './')، عشان صفحة ما تكتبش فوق التانية
+    let key = req;
+    if (isDoc) {
+      const last = url.pathname.split('/').pop();
+      key = last && /\.html$/.test(last) ? './' + last : './index.html';
+    }
     const bg = (async () => {
       try {
         const res = await fetch(req, { cache: 'no-cache' });
