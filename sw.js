@@ -38,7 +38,7 @@ self.addEventListener('fetch', (e) => {
     const key = isDoc ? './index.html' : req;
     const bg = (async () => {
       try {
-        const res = await fetch(req, { cache: 'no-store' });
+        const res = await fetch(req, { cache: 'no-cache' });
         if (res && res.ok) { const c = await caches.open(CACHE); await c.put(key, res.clone()); }
       } catch (err) { /* مفيش نت؟ المحفوظ كفاية */ }
     })();
