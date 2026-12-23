@@ -1,5 +1,5 @@
-/* المعلّم — service worker: يخلي التطبيق يفتح أوفلاين، وأي نسخة جديدة توصل على طول */
-const BUILD = '905b1a4078';
+/* المعلّم — service worker: يخلي التطبيق يفتح أوفلاين، وأي نسخة جديدة توصل في الفتحة اللي بعدها */
+const BUILD = '5b45777992';
 const CACHE = 'almoallem-' + BUILD;
 const SHELL = ['./', './index.html', './manifest.webmanifest'];
 const ICONS = ['./icon-192.png', './icon-512.png', './icon-maskable-512.png'];
@@ -32,22 +32,23 @@ self.addEventListener('fetch', (e) => {
   const isDoc = req.mode === 'navigate' || /(^|\/)index\.html$/.test(url.pathname) || url.pathname.endsWith('/');
   const isManifest = url.pathname.endsWith('manifest.webmanifest');
 
-  // كل حاجة بتتغير (الصفحة والمانيفست): من الشبكة الأول، والكاش احتياطي بس لو مفيش نت.
+  // الصفحة والمانيفست: stale-while-revalidate — المحفوظ يخدم فورًا، والتحديث ينزل في الخلفية
+  // ويظهر في الفتحة اللي بعدها. (بدل network-first اللي كان بينزّل الملف كله كل فتحة.)
   if (isDoc || isManifest) {
-    e.respondWith((async () => {
+    const key = isDoc ? './index.html' : req;
+    const bg = (async () => {
       try {
         const res = await fetch(req, { cache: 'no-store' });
-        if (res && res.ok) {
-          const c = await caches.open(CACHE);
-          if (isDoc) c.put('./index.html', res.clone());
-          else c.put(req, res.clone());
-        }
-        return res;
-      } catch (err) {
-        const c = await caches.open(CACHE);
-        if (isDoc) return (await c.match('./index.html')) || (await c.match('./')) || Response.error();
-        return (await c.match(req)) || Response.error();
-      }
+        if (res && res.ok) { const c = await caches.open(CACHE); await c.put(key, res.clone()); }
+      } catch (err) { /* مفيش نت؟ المحفوظ كفاية */ }
+    })();
+    e.waitUntil(bg);
+    e.respondWith((async () => {
+      const c = await caches.open(CACHE);
+      const hit = await c.match(key);
+      if (hit) return hit;
+      await bg;
+      return (await c.match(key)) || (await c.match('./')) || Response.error();
     })());
     return;
   }
