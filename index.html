@@ -303,6 +303,38 @@ sup{font-size:.8em;vertical-align:super;line-height:0;padding:0 1.5px;letter-spa
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .chip{font-size:11.5px;padding:3px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--gold2);line-height:1.6}
 
+/* ---------- 🎮 اللعب ---------- */
+.pg-cta{display:flex;align-items:center;gap:12px;margin-bottom:14px;border-color:var(--line2);
+  background:linear-gradient(135deg,rgba(38,161,121,.18),rgba(217,180,91,.12))}
+.pg-cta-ic{font-size:26px;line-height:1}
+.pg-cta b{display:block;font-size:17px}
+.pg-cta .tiny{display:block;line-height:1.6}
+.pg-cta-go{margin-inline-start:auto;font-size:22px;color:var(--gold)}
+.pg-track{height:8px;border-radius:99px;background:rgba(217,180,91,.16);overflow:hidden}
+.pg-bar{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--em2),var(--gold2));transition:width .12s linear}
+.pg-bar.low{background:linear-gradient(90deg,#e2685f,#f0a06a)}
+.pg-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;padding:10px 6px 4px}
+.pg-stats>div{display:flex;flex-direction:column;gap:2px}
+.pg-stats b{font-size:17px;color:var(--gold2)}
+.pg-stats span{font-size:11px;color:var(--muted)}
+.pg-lvl{display:flex;gap:8px;margin-top:8px}
+.pg-lvl button{flex:1;display:flex;flex-direction:column;gap:2px;align-items:center;padding:10px 6px;
+  border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--text);font-family:inherit;cursor:pointer}
+.pg-lvl button b{font-size:15px}
+.pg-lvl button span{font-size:10px;color:var(--muted);line-height:1.5;text-align:center}
+.pg-lvl button.on{border-color:var(--gold);background:rgba(217,180,91,.12)}
+.pg-lvl button.on b{color:var(--gold2)}
+.pg-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pg-chip{padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--text);font-family:inherit;font-size:13px;cursor:pointer}
+.pg-chip.on{border-color:var(--gold);background:rgba(217,180,91,.14);color:var(--gold2)}
+.pg-opts{display:grid;gap:10px;margin-top:12px}
+.pg-in{flex:1;padding:11px 12px;border-radius:14px;border:1px solid var(--line2);background:var(--card);color:var(--text);font-family:inherit;font-size:15px}
+.pg-board{display:flex;flex-direction:column;gap:6px}
+.pg-row{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.pg-row.me{border-color:var(--gold);background:rgba(217,180,91,.1)}
+.pg-rk{width:22px;text-align:center;color:var(--gold);font-variant-numeric:tabular-nums}
+.pg-nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
 </style>
 </head>
 <body>
@@ -19210,8 +19242,295 @@ window.CHAPTERS.push({
       "id": "sf4l7",
       "title": "اسم الآلة",
       "pages": "114–120",
-      "ex": "",
-      "stub": true
+      "ex": "114–120",
+      "src": "الصرف الميسر للصف الثاني الثانوي — ص ١١٤–١٢٠ (اسم الآلة: الأمثلة والتوضيح والتنبيهات والقاعدة، وجدول تذكّرن، وتدريبات الباب وأنشطته)",
+      "xl": "آخر دروس الصرف: اسم الآلة ص ١١٤–١٢٠: الأهداف والأمثلة (سلاح الجندي والطبيب والطالب والفلاح والقصّاب والنجّار)، والتوضيح بمجموعتين: المشتق القياسي (مِنْشَار - مِشْرَط - مِسْطَرة) والجامد السماعي (إِبْرة - رُمْح - سَيْف)، والتنبيهات: أوزان أقرَّها مجمع اللغة العربية (فَعَّال، فاعِلة، فاعُول، فَعَّالة) واشتراك (مِفْعَال) بين اسم الآلة وصيغ المبالغة، والقاعدة: التعريف والأوزان الثلاثة القياسية والأوزان السماعية؛ وجدول تذكّرن ص ١١٦ بسبعة أسماء آلة؛ والتدريبات ص ١١٧–١١٨: س١ تخيير في ستة بنود، وس٢ صح/خطأ مع التصويب في ثمانية، وس٣ ثلاث صور تتحد فيها المشتقات. وفي `skip[]`: س١/ج وس١/و.",
+      "explain": [
+        {
+          "h": "أهداف الدرس وأمثلته (ص ١١٤)",
+          "f": "١١٤",
+          "p": "«أهداف الدرس: بعد دراسة هذا الموضوع يتوقع أن يكون الطالب قادرًا على أن: يتعرَّف معنى اسم الآلة. يعدِّد اسم الآلة أوزان. يذكر صيغة اسم الآلة القياسية. يفرِّق بين اسم الآلة وصيغة المبالغة. يصوغ اسم آلة من مصدر ثلاثي. يبرهن بالأمثلة لأسماء آلة جامدة. يناقش أوزان اسم الآلة التي أقرّها مجمع اللغة العربية». والأمثلة: «لكل واحدٍ في هذه الدنيا سلاحُه وعُدَّته، فسلاحُ الجندي: المِدْفَع، والدَّبَّابة، والطَّارُوح، وقديمًا كان السَّيْف، والدِّرْع، وسلاحُ الطبيب الجرَّاح: المِبْضَع، والمِقَصّ، والإبرة، وسلاحُ الطالب: القَلَم والمِحْبَرة والمِسْطَرة، وسلاحُ الفلَّاح: الفَأْس، والمِحْرَاث، والسَّاقِية، وسلاحُ القصَّاب (الجزَّار): السِّكِّين، والسَّاطُور، وسلاحُ النجَّار: المِنْشَار، والمِثْقَب، والقَدُوم، وسلاحُ العالم: القَلَم»."
+        },
+        {
+          "h": "التوضيح: المجموعتان (ص ١١٤–١١٥)",
+          "f": "١١٤–١١٥",
+          "p": "«بالنظر إلى الكلمات التي تحتها خطٌّ في العبارة السابقة يتَّضح أنَّ كلًّا منها اسم آلة يدل على الأداء التي استُخدمت في إيجاد معنى المصدر (الحدث)، وتنقسم هذه الكلمات إلى مجموعتين: المجموعة الأولى: أسماء الآلة (مِنْشَار - مِشْرَط - مِسْطَرة) مشتقَّة من مصدر ثلاثي للدلالة على الحدث، والآلة التي استُخدمت في إيجاد معنى المصدر (الحدث). فاسم الآلة (مِنْشَار) بوزن (مِفْعَال) بكسر فسكون ففتح، مشتقٌّ من المصدر الثلاثي، للدلالة على الآلة التي تُستخدم في إيجاد معنى المصدر، أي: المعنى المجرَّد (النَّشْر). واسم الآلة (مِشْرَط) بوزن (مِفْعَل) بكسر فسكون ففتح... وهو (الشَّرْط). واسم الآلة (مِسْطَرة) بوزن (مِفْعَلة) بكسر فسكون ففتح... وهو (السَّطْر). وكل اسم اشتُقَّ من مصدر الفعل الثلاثي على وزن (مِفْعَال - مِفْعَل - مِفْعَلة) للدلالة على الأداة التي تُستخدم في إيجاد معنى المصدر فهو اسم آلة مقيسٌ عند الجمهور. المجموعة الثانية: أسماء الآلة (إِبْرة - رُمْح - سَيْف) غير مشتقَّة، أي: جامدة، وقد جاء اسم الآلة جامدًا على أوزان كثيرة لا حصر لها، مثل: (فَأْس، وسِكِّين، وقَدُوم و... إلخ).»"
+        },
+        {
+          "h": "تنبيهات: أوزان أقرَّها المجمع، واشتراك (مِفْعَال) (ص ١١٥)",
+          "f": "١١٥",
+          "p": "«١- هناك أوزانٌ أخرى لاسم الآلة أقرَّها مجمع اللغة العربية لاستيعاب المخترعات الحديثة، مثل: (فَعَّال) بكسر الفاء، مثل: (رِباط)، و(فاعِلة) مثل: (ساقية)، و(فاعُول) مثل: (ساطور)، و(فَعَّالة) مثل: (غَسَّالة، ودَبَّابة). ٢- صيغة (مِفْعَال) مشتركةٌ بين اسم الآلة وصيغ المبالغة، ويُفرَّق بينهما بقرائن السياق: فكلمة (مِنْشَار) في قولنا: «يستخدم النجَّار المِنْشَار» اسم آلة، وفي قولنا: «الإعلامُ مِنْشَارٌ للأخبار» صيغة مبالغة.»"
+        },
+        {
+          "h": "القاعدة: تعريف اسم الآلة وأوزانه (ص ١١٥)",
+          "f": "١١٥",
+          "p": "«١- اسم الآلة: هو اسمٌ مشتقٌّ من مصدر الفعل الثلاثي؛ للدلالة على الآلة التي يُعالَج بها الشيء، والمراد إيجاده. ٢- يُصاغ من الثلاثي قياسًا على أوزان: (أ) (مِفْعَال) بكسر فسكون، مثل: (مِحْرَاث، ومِنْشَار، ومِفْتَاح). (ب) (مِفْعَل) بكسر فسكون ففتح، مثل: (مِبْرَد، ومِثْقَب، ومِشْرَط). (ج) (مِفْعَلة) بكسر فسكون ففتح، مثل: (مِبْرَاة، ومِرْآة، ومِسْطَرة). ٣- جاء اسم الآلة جامدًا على أوزان كثيرة لا حصر لها، مثل: (إِبْرة، وسِكِّين، ورُمْح، وسَيْف، وقَلَم).»"
+        },
+        {
+          "h": "جدول تذكّرن: سبعة أسماء آلة (ص ١١٦)",
+          "f": "١١٦",
+          "p": "«(مِخْرَز) وزنه (مِفْعَل)، جامد ×، مشتق ✓، مصدره (الحَرْز)، حكمه قياسي. (مِقْرَاض) على (مِفْعَال)، مشتق، مصدره (القَرْض)، قياسي. (مِطْرَقة) على (مِفْعَلة)، مشتق، مصدره (الطَّرْق)، قياسي. (سَيْف) على (فَعْل)، جامد ✓، غير مشتق، لا مصدر له، حكمه سماعي. (غَسَّالة) على (فَعَّالة)، مشتق، مصدره (الغَسْل)، حكمه مجمعية. (ثَلَّاجة) على (فَعَّالة)، مشتق، مصدره (الثَّلْج)، حكمه مجمعية. (قَدُوم) على (فَعُول)، جامد ✓، غير مشتق، لا مصدر له، حكمه سماعي.»"
+        },
+        {
+          "h": "نموذج س١: تخيير الإجابة الصحيحة (ص ١١٧–١١٨)",
+          "f": "١١٧–١١٨",
+          "p": "(أ) المجموعة المشتملة على أسماء آلة كلها جامدة: (سَيْف - قَلَم - سَاطُور - قَدُوم)؛ لأنها كلها جامدة سماعية، بخلاف البواقي ففي كلٍّ منها اسم آلة مشتق. (ب) الجملة المشتملة على اسم مكان: «حديقتُك مُجْتَنَى الورد»؛ فـ(مُجْتَنَى) اسم مكان على (مُفْتَعَل) من خماسيٍّ، بخلاف «مُجْتَنَى الورد زَمَن الربيع» فهو اسم زمان. (ج) بند الصفة المشبهة: تُرك في `skip[]`. (د) قول الشنفرى: «وفي الأرض مَنَّايَ للكريم عن الأذى ** وفيها لِمَن خاف القِلَى مُتَمَرَّلُ»: ما تحته خط على الترتيب (مَنَّايَ - الكريمِ - مُتَمَرَّل) = اسم مكان - صفة مشبهة - اسم مكان؛ فـ(مَنَّايَ) اسم مكان على (مَفْعَل) من (نأى)، و(الكريم) صفة مشبهة على (فَعِيل) من (كَرُمَ)، و(مُتَمَرَّل) اسم مكان على (مُتَفَعَّل) من (تمرَّل). (هـ) قول الخليل: «وعاجزُ الرأيِ مُضْيَاعٌ لِفُرْصَتِه ** حتى إذا فاتَ أمرٌ عاتَبَ القَدَرا»: ما تحته خط على الترتيب (عاجز - مُضْيَاع) = اسم فاعل - صيغة مبالغة؛ فـ(عاجز) على وزن (فاعل) من (عجز)، و(مُضْيَاع) على وزن (مِفْعَال) من (أضاع) للدلالة على المبالغة. (و) بند الآية: تُرك في `skip[]` (الرسم القرآني مرموز بلا مفتاح)."
+        },
+        {
+          "h": "نموذج س٢: صح/خطأ مع التصويب (ص ١١٨)",
+          "f": "١١٨",
+          "p": "(أ) «المشتقات عند الصرفيين سبعة»: ✓، وهي: اسم الفاعل، وصيغ المبالغة، واسم المفعول، والصفة المشبهة، واسم التفضيل، واسما الزمان والمكان، واسم الآلة. (ب) «اسم الفاعل وصيغ المبالغة يشتركان في الدلالة على المبالغة في الكثرة»: ×، والتصويب: اسم الفاعل يدل على من فعل الفعل على وجه الحدوث لا على المبالغة، والمبالغة في الكثرة تختص بصيغ المبالغة. (ج) «اسم المفعول من مصدر الفعل الثلاثي الأجوف الواوي يأتي تامًّا عند تميم»: ✓، فهم يُتمّون فيقولون (مَقْوُول)، والحجازيون يُعلّون فيقولون (مَقُول). (د) «يُفرَّق بين اسم الفاعل واسم المفعول من (ارتَّدَ) بالسياق»: ✓، فصورتهما واحدة (مُرْتَدّ)، والفرق بالقرينة: «هو مُرْتَدٌّ عن دينه» اسم فاعل، و«الثوبُ مُرْتَدٌّ» اسم مفعول. (هـ) «تُصاغ الصفة المشبهة من اللازم، وتُصاغ أمثلة المبالغة من اللازم والمتعدي»: ✓. (و) «لأسلوب التفضيل أركان أربعة»: ✓، وهي: اسم التفضيل، والمفضَّل، والمفضَّل عليه، وزيادة المفضَّل. (ز) «اسما الزمان والمكان يشتركان في الصياغة والدلالة»: ×، والتصويب: يشتركان في الصياغة والأوزان ويختلفان في الدلالة، ويُفرَّق بينهما بقرائن السياق. (ح) «اسم الآلة يأتي مشتقًّا، ويأتي جامدًا»: ✓، فالمشتق على الأوزان القياسية، والجامد سماعيٌّ لا حصر له."
+        },
+        {
+          "h": "نموذج س٣: ثلاث صور تتحد فيها المشتقات (ص ١١٨)",
+          "f": "١١٨",
+          "p": "(١) اسم الفاعل واسم المفعول من المضعَّف: (مُرْتَدّ) و(مُحْتَلّ)، وتُفرَّق بينهما قرينة السياق. (٢) اسما الزمان والمكان مع اسم المفعول من الأجوف اليائي: (مَبِيع) و(مَعِيب)، والفرق في المعنى والإعلال والوزن (ص ١١١). (٣) اسم الآلة مع صيغة المبالغة على وزن (مِفْعَال): (مِنْشَار) في «يستخدم النجَّار المِنْشَار» اسم آلة، وفي «الإعلامُ مِنْشَارٌ للأخبار» صيغة مبالغة (ص ١١٥). ومثلها اتّحاد المصدر الميمي مع اسم الزمان والمكان من الثلاثي: (مَشْرَب)."
+        }
+      ],
+      "practice": [
+        {
+          "q": "اسم الآلة في الاصطلاح هو:",
+          "o": [
+            "اسمٌ مشتقٌّ من مصدر الفعل الثلاثي للدلالة على الآلة التي يُعالَج بها الشيء",
+            "اسمٌ جامدٌ يدل على الزمان والمكان",
+            "اسمٌ مشتقٌّ من غير الثلاثي للدلالة على المبالغة",
+            "مصدرٌ ميميٌّ يدل على الحدث"
+          ],
+          "a": 0,
+          "w": "ص ١١٥: «اسم الآلة: هو اسمٌ مشتقٌّ من مصدر الفعل الثلاثي؛ للدلالة على الآلة التي يُعالَج بها الشيء، والمراد إيجاده».",
+          "f": "١١٥"
+        },
+        {
+          "q": "الأوزان القياسية لاسم الآلة من الثلاثي هي:",
+          "o": [
+            "مِفْعَال ومِفْعَل ومِفْعَلة",
+            "مَفْعَل ومَفْعِل ومَفْعُول",
+            "فَعَّال وفاعِلة وفاعُول",
+            "فَعْل وفَعُول وفَعِيل"
+          ],
+          "a": 0,
+          "w": "ص ١١٥: يُصاغ قياسًا على (مِفْعَال) مثل (مِحْرَاث ومِنْشَار ومِفْتَاح)، و(مِفْعَل) مثل (مِبْرَد ومِثْقَب ومِشْرَط)، و(مِفْعَلة) مثل (مِبْرَاة ومِرْآة ومِسْطَرة)؛ وأما (فَعَّال وفاعِلة وفاعُول) فأوزانٌ أقرَّها مجمع اللغة العربية.",
+          "f": "١١٥"
+        },
+        {
+          "q": "(مِنْشَار) في «يستخدم النجَّار المِنْشَار»:",
+          "o": [
+            "اسم آلة على (مِفْعَال) من المصدر الثلاثي (النَّشْر)",
+            "صيغة مبالغة على (مِفْعَال)",
+            "اسم مكان على (مِفْعَال)",
+            "صفة مشبهة على (فِعَال)"
+          ],
+          "a": 0,
+          "w": "ص ١١٤: «فاسم الآلة (مِنْشَار) بوزن (مِفْعَال) بكسر فسكون ففتح، مشتقٌّ من المصدر الثلاثي، للدلالة على الآلة التي تُستخدم في إيجاد معنى المصدر، أي: المعنى المجرَّد (النَّشْر)».",
+          "f": "١١٤"
+        },
+        {
+          "q": "(مِسْطَرة) و(مِشْرَط) على الترتيب:",
+          "o": [
+            "(مِفْعَلة) و(مِفْعَل)",
+            "(مِفْعَل) و(مِفْعَلة)",
+            "(مِفْعَال) و(مِفْعَل)",
+            "(فَعَّالة) و(مِفْعَال)"
+          ],
+          "a": 0,
+          "w": "ص ١١٤–١١٥: (مِشْرَط) بوزن (مِفْعَل)، و(مِسْطَرة) بوزن (مِفْعَلة)، وكلاهما مشتقٌّ من المصدر الثلاثي.",
+          "f": "١١٤"
+        },
+        {
+          "q": "(سَيْف) و(قَدُوم) في جدول تذكّرن:",
+          "o": [
+            "جامدان سماعيان على (فَعْل) و(فَعُول)",
+            "مشتقان على (مِفْعَل) و(مِفْعَلة)",
+            "مجمعيان على (فَعَّالة)",
+            "مشتقان على (فَعْل) و(فَعُول)"
+          ],
+          "a": 0,
+          "w": "ص ١١٦: (سَيْف) على (فَعْل) جامد غير مشتق وحكمه سماعي، و(قَدُوم) على (فَعُول) جامد غير مشتق وحكمه سماعي.",
+          "f": "١١٦"
+        },
+        {
+          "q": "(غَسَّالة) و(ثَلَّاجة) على وزن (فَعَّالة) وحكمهما:",
+          "o": [
+            "مجمعية",
+            "قياسية عند الجمهور",
+            "سماعية",
+            "شاذة"
+          ],
+          "a": 0,
+          "w": "ص ١١٦: كلتاهما مشتقة (من الغَسْل والثَّلْج) على (فَعَّالة)، وحكمها مجمعية، أي من الأوزان التي أقرَّها مجمع اللغة العربية.",
+          "f": "١١٦"
+        },
+        {
+          "q": "«الإعلامُ مِنْشَارٌ للأخبار»: (مِنْشَار) هنا:",
+          "o": [
+            "صيغة مبالغة، ويُفرَّق بينها وبين اسم الآلة بقرينة السياق",
+            "اسم آلة قياسي",
+            "اسم مكان",
+            "مصدر ميمي"
+          ],
+          "a": 0,
+          "w": "ص ١١٥: «صيغة (مِفْعَال) مشتركة بين اسم الآلة وصيغ المبالغة، ويُفرَّق بينهما بقرائن السياق... وفي قولنا: الإعلامُ مِنْشَارٌ للأخبار صيغة مبالغة».",
+          "f": "١١٥"
+        },
+        {
+          "q": "المجموعة التي كلُّ أسمائها آلة جامدة:",
+          "o": [
+            "سَيْف - قَلَم - سَاطُور - قَدُوم",
+            "مِخْرَاط - مِشْرَط - مِنْشَار - سِكِّين",
+            "مِبْرَد - مِقْتَال - مِطْرَقة - رُمْح",
+            "ثَلَّاجة - غَسَّالة - مِرْوَحَة - مِصْبَاح"
+          ],
+          "a": 0,
+          "w": "س١/أ ص ١١٧: (سَيْف - قَلَم - سَاطُور - قَدُوم) كلها جامدة سماعية؛ وأما البواقي ففي كل مجموعة اسم آلة مشتق (مِشْرَط، مِبْرَد، ثَلَّاجة...).",
+          "f": "١١٧"
+        },
+        {
+          "q": "قول الشنفرى: «وفي الأرض مَنَّايَ للكريم عن الأذى ** وفيها لِمَن خاف القِلَى مُتَمَرَّلُ» — ما تحته خط على الترتيب:",
+          "o": [
+            "اسم مكان - صفة مشبهة - اسم مكان",
+            "اسم زمان - صيغة مبالغة - اسم مفعول",
+            "مصدر ميمي - صفة مشبهة - اسم مكان",
+            "اسم مكان - صفة مشبهة - اسم مفعول"
+          ],
+          "a": 0,
+          "w": "س١/د ص ١١٧: (مَنَّايَ) اسم مكان على (مَفْعَل) من (نأى)، و(الكريم) صفة مشبهة على (فَعِيل) من (كَرُمَ)، و(مُتَمَرَّل) اسم مكان على (مُتَفَعَّل) من (تمرَّل).",
+          "f": "١١٧"
+        },
+        {
+          "q": "قول الخليل: «وعاجزُ الرأيِ مُضْيَاعٌ لِفُرْصَتِه...» — ما تحته خط على الترتيب:",
+          "o": [
+            "اسم فاعل - صيغة مبالغة",
+            "صفة مشبهة - صيغة مبالغة",
+            "اسم فاعل - صفة مشبهة",
+            "اسم فاعل - اسم مفعول"
+          ],
+          "a": 0,
+          "w": "س١/هـ ص ١١٧: (عاجز) على وزن (فاعل) من (عجز) فهو اسم فاعل، و(مُضْيَاع) على وزن (مِفْعَال) من (أضاع) فهو صيغة مبالغة.",
+          "f": "١١٧"
+        },
+        {
+          "q": "الجملة المشتملة على اسم مكان:",
+          "o": [
+            "حديقتُك مُجْتَنَى الوردِ",
+            "مُجْتَنَى الوردِ زَمَنُ الربيعِ",
+            "إنَّ مُجْتَنَى الوردِ أسهلُ من غيره",
+            "مُجْتَنَى الوردِ والأزهارِ سعيدٌ"
+          ],
+          "a": 0,
+          "w": "س١/ب ص ١١٧: «حديقتك مُجْتَنَى الورد» فيها اسم مكان؛ وأما «مُجْتَنَى الورد زَمَن الربيع» فاسم زمان.",
+          "f": "١١٧"
+        },
+        {
+          "q": "«المشتقات عند الصرفيين سبعة»:",
+          "o": [
+            "العبارة صحيحة",
+            "العبارة خطأ؛ ستة فقط",
+            "العبارة خطأ؛ ثمانية",
+            "العبارة خطأ؛ خمسة"
+          ],
+          "a": 0,
+          "w": "س٢/أ ص ١١٨: العبارة صحيحة؛ والمشتقات: اسم الفاعل، وصيغ المبالغة، واسم المفعول، والصفة المشبهة، واسم التفضيل، واسما الزمان والمكان، واسم الآلة.",
+          "f": "١١٨"
+        },
+        {
+          "type": "write",
+          "f": "١١٨",
+          "q": "س٢ ص ١١٨: اضبط العبارات الثمانية بصحّ (✓) أو خطأ (×) مع تصويب الخطأ: (أ) المشتقات عند الصرفيين سبعة. (ب) اسم الفاعل وصيغ المبالغة يشتركان في الدلالة على المبالغة في الكثرة. (ج) اسم المفعول من مصدر الفعل الثلاثي الأجوف الواوي يأتي تامًّا عند تميم. (د) يُفرَّق بين اسم الفاعل واسم المفعول من (ارتَّدَ) بالسياق. (هـ) تُصاغ الصفة المشبهة من اللازم، وتُصاغ أمثلة المبالغة من اللازم والمتعدي. (و) لأسلوب التفضيل أركان أربعة. (ز) اسما الزمان والمكان يشتركان في الصياغة والدلالة. (ح) اسم الآلة يأتي مشتقًّا، ويأتي جامدًا.",
+          "ans": "(أ) ✓. (ب) ×؛ اسم الفاعل يدل على الحدوث لا المبالغة، والمبالغة تختص بصيغ المبالغة. (ج) ✓؛ فتميم تُتمّ فتقول (مَقْوُول)، والحجاز تُعلّ فتقول (مَقُول). (د) ✓؛ الصورة واحدة (مُرْتَدّ) والفرق بالقرينة. (هـ) ✓. (و) ✓؛ الأركان: اسم التفضيل، والمفضَّل، والمفضَّل عليه، وزيادة المفضَّل. (ز) ×؛ يشتركان في الصياغة ويختلفان في الدلالة، ويُفرَّق بقرائن السياق. (ح) ✓."
+        },
+        {
+          "type": "write",
+          "f": "١١٨",
+          "q": "س٣ ص ١١٨: اذكر ثلاث صور تتحد فيها المشتقات، ويفرَّق بينها السياق، مع التمثيل.",
+          "ans": "(١) اسم الفاعل واسم المفعول من المضعَّف: (مُرْتَدّ) — «هو مُرْتَدٌّ عن دينه» اسم فاعل، و«الثوبُ مُرْتَدٌّ» اسم مفعول. (٢) اسما الزمان والمكان مع اسم المفعول من الأجوف اليائي: (مَبِيع) — «السوق مَبِيع السلعة» اسم مكان، و«السلعةُ مَبِيعة» اسم مفعول. (٣) اسم الآلة مع صيغة المبالغة على (مِفْعَال): (مِنْشَار) — «يستخدم النجَّار المِنْشَار» اسم آلة، و«الإعلامُ مِنْشَارٌ للأخبار» صيغة مبالغة. ومثلها المصدر الميمي مع اسمي الزمان والمكان: (مَشْرَب)."
+        }
+      ],
+      "exam": [
+        {
+          "q": "(مِفْتَاح) و(مِبْرَد) و(مِرْآة) على الترتيب:",
+          "o": [
+            "(مِفْعَال) و(مِفْعَل) و(مِفْعَلة)",
+            "(مِفْعَل) و(مِفْعَال) و(مِفْعَلة)",
+            "(مِفْعَلة) و(مِفْعَل) و(مِفْعَال)",
+            "(فَعَّال) و(مِفْعَل) و(فاعِلة)"
+          ],
+          "a": 0,
+          "w": "ص ١١٥: أمثلة (مِفْعَال): مِحْرَاث ومِنْشَار ومِفْتَاح؛ وأمثلة (مِفْعَل): مِبْرَد ومِثْقَب ومِشْرَط؛ وأمثلة (مِفْعَلة): مِبْرَاة ومِرْآة ومِسْطَرة.",
+          "f": "١١٥"
+        },
+        {
+          "q": "اسم الآلة الجامد:",
+          "o": [
+            "لا وزن قياسيًّا له، ويُحفظ سماعًا مثل (سِكِّين) و(رُمْح)",
+            "يُصاغ على (مِفْعَال) قياسًا",
+            "يُصاغ على (مِفْعَلة) قياسًا",
+            "يُصاغ على (فَعَّالة) قياسًا"
+          ],
+          "a": 0,
+          "w": "ص ١١٥: «جاء اسم الآلة جامدًا على أوزان كثيرة لا حصر لها، مثل: (إِبْرة، وسِكِّين، ورُمْح، وسَيْف، وقَلَم)»، وحكمه سماعي كما في جدول تذكّرن ص ١١٦.",
+          "f": "١١٥–١١٦"
+        },
+        {
+          "q": "(مِخْرَز) في جدول تذكّرن: وزنه ومصدره وحكمه:",
+          "o": [
+            "(مِفْعَل) — الحَرْز — قياسي",
+            "(مِفْعَال) — الحَرْز — مجمعي",
+            "(مِفْعَلة) — الخَرْز — سماعي",
+            "(فَعْل) — لا مصدر — سماعي"
+          ],
+          "a": 0,
+          "w": "ص ١١٦: (مِخْرَز) على (مِفْعَل)، مشتق، مصدره (الحَرْز)، حكمه قياسي.",
+          "f": "١١٦"
+        },
+        {
+          "q": "«الإعلامُ مِنْشَارٌ للأخبار» و«يستخدم النجَّار المِنْشَار»: الفرق بين الكلمتين:",
+          "o": [
+            "الأولى صيغة مبالغة والثانية اسم آلة، ويُفرَّق بقرينة السياق",
+            "كلتاهما اسم آلة",
+            "الأولى اسم آلة والثانية صيغة مبالغة",
+            "كلتاهما صيغة مبالغة"
+          ],
+          "a": 0,
+          "w": "ص ١١٥: «صيغة (مِفْعَال) مشتركة بين اسم الآلة وصيغ المبالغة، ويُفرَّق بينهما بقرائن السياق».",
+          "f": "١١٥"
+        },
+        {
+          "q": "(غَسَّالة) و(ثَلَّاجة) من الأوزان التي أقرَّها مجمع اللغة العربية، ووزنهما:",
+          "o": [
+            "(فَعَّالة)",
+            "(مِفْعَلة)",
+            "(فاعِلة)",
+            "(فاعُول)"
+          ],
+          "a": 0,
+          "w": "ص ١١٥–١١٦: من أوزان المجمع (فَعَّال) مثل (رِباط)، و(فاعِلة) مثل (ساقية)، و(فاعُول) مثل (ساطور)، و(فَعَّالة) مثل (غَسَّالة ودَبَّابة)؛ و(ثَلَّاجة) مثلها وحكمها مجمعية ص ١١٦.",
+          "f": "١١٥"
+        },
+        {
+          "type": "write",
+          "f": "١١٥–١١٦",
+          "q": "علِّل: (أ) (مِحْرَاث) اسم آلة قياسي. (ب) (سَيْف) اسم آلة سماعي. (ج) (غَسَّالة) حكمها مجمعي. (د) يُفرَّق بين اسم الآلة وصيغة المبالغة في (مِنْشَار) بالسياق.",
+          "ans": "(أ) لأنه مشتقٌّ من مصدر الفعل الثلاثي (الحَرْث) على وزن (مِفْعَال) القياسي. (ب) لأنه جامدٌ غير مشتقٍّ، ولا وزن قياسيًّا له، فيُحفظ سماعًا. (ج) لأن وزن (فَعَّالة) ليس من الأوزان القياسية الثلاثة، وإنما أقرَّه مجمع اللغة العربية لاستيعاب المخترعات الحديثة. (د) لأن صيغة (مِفْعَال) مشتركة بينهما، فقرينة السياق هي التي تعيّن المراد: «يستخدم النجَّار المِنْشَار» آلة، و«الإعلامُ مِنْشَارٌ للأخبار» مبالغة."
+        },
+        {
+          "type": "write",
+          "f": "١١٤–١١٥",
+          "q": "استخرج من عبارة الأمثلة ص ١١٤ أسماء الآلة، وصنِّفها إلى مشتقٍّ قياسي وجامدٍ سماعي: «فسلاحُ الجندي: المِدْفَع، والدَّبَّابة، والطَّارُوح... وسلاحُ الطبيب: المِبْضَع، والمِقَصّ، والإبرة... وسلاحُ الفلَّاح: الفَأْس، والمِحْرَاث، والسَّاقِية... وسلاحُ النجَّار: المِنْشَار، والمِثْقَب، والقَدُوم».",
+          "ans": "المشتق القياسي: (المِدْفَع) على (مِفْعَل)، و(المِبْضَع) على (مِفْعَل)، و(المِحْرَاث) على (مِفْعَال)، و(المِنْشَار) على (مِفْعَال)، و(المِثْقَب) على (مِفْعَل). والجامد السماعي: (الدَّبَّابة) و(الطَّارُوح) و(المِقَصّ) و(الإبرة) و(الفَأْس) و(السَّاقِية) و(القَدُوم)؛ و(السَّاقِية) على (فاعِلة) و(الدَّبَّابة) على (فَعَّالة)، وهما من أوزان المجمع ص ١١٥."
+        }
+      ],
+      "skip": [
+        {
+          "f": "١١٧",
+          "why": "س١/ج (الجملة المشتملة على صفة مشبهة) خياراتُه متقاربةٌ ولا مفتاح إجابة، ولا قرينة في نصّ الكتاب تعيِّن المراد بين (مستقيمٌ رأيُه) و(مستقيمُ الرأي)، فلم يُبنَ عليه سؤال.",
+          "what": "س١/ج ص ١١٧: (مستقيمٌ رأيُه / مستقيمُ الرأي / سائدٌ أهلَه / مهزولٌ فصيلُه)."
+        },
+        {
+          "f": "١١٧",
+          "why": "س١/و (الآية المشتملة على اسم آلة واسم فاعل) خياراتُه آياتٌ قرآنية رسمُها في النسخة الممسوحة مرموز، ولا مفتاح إجابة، فلم يُبنَ عليه سؤال.",
+          "what": "س١/و ص ١١٧: (الزلزلة ٧، الزخرف ٣٣، هود ٨٥، القارعة ٨–٩)."
+        }
+      ]
     }
   ]
 });
@@ -36781,6 +37100,7 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
     var h = heroCard();
     var shown = SUBJECTS.filter(inTrack);
     h += '<div class="wrap">';
+    h += '<a class="card pg-cta" href="#/play"><span class="pg-cta-ic">\uD83C\uDFAE</span><span><b>العب</b><span class="tiny">امتحن أي مادة على ٣ مستويات — سهل ومتوسط وصعب</span></span><span class="pg-cta-go">\u203A</span></a>';
     h += '<div class="sec-title"><h2>المواد</h2><span>' + iso(shown.length) + ' مواد</span></div>';
     h += '<div class="card flat" style="border-color:var(--line2);margin-bottom:12px">' +
       '<div class="row between"><span class="tiny" style="color:var(--gold)">أنا في شعبة</span>' +
@@ -37404,6 +37724,261 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
   /* خطاف للاختبار: نفس دالة عرض الرياضة، عشان تيست الأرقام يقدر يعرض نص ويقارنه */
   window.__mth = mth;
 
+  /* ================= 🎮 قسم اللعب ================= */
+  /* التخزين بنفس مفاتيح اللعبة game.html (البادئة qgame1.) لأن الصفحتين على نفس
+     الأصل، فالنقاط والمستويات والمتصدرين يبقوا واحد في التطبيق واللعبة. */
+  var GLS = 'qgame1.';
+  var GLEVELS = ['مبتدئ', 'متعلّم', 'مذاكر', 'شاطر', 'نجم', 'بطل', 'أسطورة', 'إمبراطور'];
+  var GLV = {
+    easy: { secs: 30, n: 10, name: 'سهل', hint: '٣٠ ثانية للسؤال · من أول كل درس' },
+    medium: { secs: 15, n: 10, name: 'متوسط', hint: '١٥ ثانية للسؤال · من كل دروس المادة' },
+    hard: { secs: 8, n: 15, name: 'صعب', hint: '٨ ثواني للسؤال · بنك أوسع وأسئلة أطول' }
+  };
+  var GP = { stage: 'home', sub: '', lvl: 'easy', qs: [], i: 0, chosen: -1, score: 0, correct: 0, streak: 0, maxStreak: 0, lastPts: 0, deadline: 0, res: null };
+  var gTimer = null;
+  function gStop() { if (gTimer) { clearInterval(gTimer); gTimer = null; } }
+  function gStartTimer() {
+    gStop();
+    var secs = GLV[GP.lvl].secs;
+    gTimer = setInterval(function () {
+      var left = Math.max(0, GP.deadline - Date.now()), frac = left / (secs * 1000);
+      var e = document.getElementById('pgt');
+      if (e) { e.style.width = (frac * 100) + '%'; e.className = 'pg-bar' + (frac < 0.3 ? ' low' : ''); }
+      if (left <= 0) { gStop(); gAnswer(-1); }
+    }, 100);
+  }
+  function gStore(k, d) { try { var v = localStorage.getItem(GLS + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function gSave(k, v) { try { localStorage.setItem(GLS + k, JSON.stringify(v)); } catch (e) {} }
+  function gDay(off) { var d = new Date(Date.now() - (off || 0) * 86400000); return d.getDate() + '/' + (d.getMonth() + 1); }
+  function gPlayers() { return gStore('players', {}); }
+  function gCur() { return gStore('cur', ''); }
+  function gMe() { var c = gCur(); if (!c) return null; var p = gPlayers(); return p[c] || null; }
+  function gEnsure(name) {
+    name = String(name || '').trim().replace(/\s+/g, ' ').slice(0, 18);
+    if (!name) return null;
+    var ps = gPlayers();
+    if (!ps[name]) ps[name] = { name: name, best: 0, bestDate: '', plays: 0, xp: 0, correct: 0, answered: 0, last: '', dstreak: 0 };
+    if (ps[name].dstreak == null) ps[name].dstreak = 0;
+    gSave('players', ps); gSave('cur', name);
+    return ps[name];
+  }
+  function gLevel(xp) { return 1 + Math.floor(Math.sqrt((xp || 0) / 250)); }
+  function gLName(xp) { return GLEVELS[Math.min(gLevel(xp) - 1, GLEVELS.length - 1)]; }
+  function gProg(xp) { var l = gLevel(xp), lo = 250 * Math.pow(l - 1, 2), hi = 250 * Math.pow(l, 2); return Math.max(0, Math.min(100, Math.round(((xp || 0) - lo) / (hi - lo) * 100))); }
+  function gLeft(xp) { var l = gLevel(xp), hi = 250 * Math.pow(l, 2); return Math.max(0, hi - (xp || 0)); }
+  function gRanked() {
+    var ps = gPlayers();
+    return Object.keys(ps).map(function (k) { return ps[k]; })
+      .filter(function (p) { return p && p.name; })
+      .sort(function (a, b) { return (b.best - a.best) || (b.xp - a.xp); });
+  }
+  function gShuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  /* أسئلة الاختيار من متعدد الجاهزة في بيانات المادة (٤ خيارات فأكثر) */
+  function gItems(lessons, kinds) {
+    var out = [];
+    lessons.forEach(function (l) {
+      if (!l || l.stub) return;
+      kinds.forEach(function (k) {
+        (l[k] || []).forEach(function (q, qi) {
+          if (!q || typeof q.a !== 'number') return;
+          var o = q.options || q.o || [];
+          if (!o || o.length < 4 || q.a >= o.length) return;
+          out.push({ id: l.id + '-' + k + '-' + (qi + 1), q: q.q, o: o, a: q.a, why: q.why || q.w || '', lid: l.id });
+        });
+      });
+    });
+    return out;
+  }
+  function gSubjects() {
+    return SUBJECTS.filter(function (s) { return gItems(lessonsOf(s.id), ['practice', 'exam']).length >= 4; });
+  }
+  function gPick(sid, lvl) {
+    var cfg = GLV[lvl], ls = lessonsOf(sid), pick = [], seen = {};
+    function add(list, n) {
+      for (var i = 0; i < list.length && n > 0; i++) {
+        var it = list[i];
+        if (seen[it.id]) continue;
+        seen[it.id] = 1; pick.push(it); n--;
+      }
+    }
+    if (lvl === 'easy') {
+      /* من أول كل درس: أول سؤال من كل درس بالترتيب */
+      var firsts = [];
+      ls.forEach(function (l) { if (!l || l.stub) return; var a = gItems([l], ['practice', 'exam']); if (a.length) firsts.push(a[0]); });
+      add(firsts, cfg.n);
+      add(gItems(ls, ['practice']), cfg.n - pick.length);
+    } else if (lvl === 'medium') {
+      add(gShuffle(gItems(ls, ['practice'])), cfg.n);
+      add(gShuffle(gItems(ls, ['exam'])), cfg.n - pick.length);
+    } else {
+      var wide = gItems(ls, ['practice', 'exam']).sort(function (a, b) { return b.q.length - a.q.length; });
+      add(gShuffle(wide.slice(0, Math.max(cfg.n * 4, 40))), cfg.n);
+    }
+    return pick;
+  }
+  function gStart() {
+    var qs = gPick(GP.sub, GP.lvl);
+    if (!qs.length) return;
+    GP.qs = qs; GP.i = 0; GP.chosen = -1; GP.score = 0; GP.correct = 0; GP.streak = 0; GP.maxStreak = 0; GP.lastPts = 0; GP.res = null;
+    GP.stage = 'quiz'; GP.deadline = Date.now() + GLV[GP.lvl].secs * 1000;
+    render();
+  }
+  function gAnswer(idx) {
+    if (GP.stage !== 'quiz' || GP.chosen !== -1) return;
+    gStop();
+    GP.chosen = idx;
+    var q = GP.qs[GP.i], secs = GLV[GP.lvl].secs;
+    var frac = Math.max(0, Math.min(1, (GP.deadline - Date.now()) / (secs * 1000)));
+    if (idx === q.a) {
+      GP.correct++; GP.streak++;
+      if (GP.streak > GP.maxStreak) GP.maxStreak = GP.streak;
+      var pts = 60 + Math.round(140 * frac) + 20 * Math.min(GP.streak - 1, 5);
+      pts = Math.round(pts / 5) * 5;
+      GP.lastPts = pts; GP.score += pts;
+    } else { GP.streak = 0; GP.lastPts = 0; }
+    render();
+  }
+  function gNext() {
+    if (GP.stage !== 'quiz' || GP.chosen === -1) return;
+    if (GP.i + 1 >= GP.qs.length) return gFinish();
+    GP.i++; GP.chosen = -1; GP.lastPts = 0;
+    GP.deadline = Date.now() + GLV[GP.lvl].secs * 1000;
+    render();
+  }
+  function gFinish() {
+    gStop();
+    var p = gMe();
+    GP.res = { score: GP.score, correct: GP.correct, total: GP.qs.length, maxStreak: GP.maxStreak, levelUp: false, newBest: false };
+    if (p) {
+      var ps = gPlayers(), pl = ps[p.name];
+      var before = gLevel(pl.xp), prevBest = pl.best || 0, today = gDay(0);
+      pl.plays = (pl.plays || 0) + 1;
+      pl.xp = (pl.xp || 0) + GP.score;
+      pl.correct = (pl.correct || 0) + GP.correct;
+      pl.answered = (pl.answered || 0) + GP.qs.length;
+      if (pl.last !== today) { pl.dstreak = (pl.last === gDay(1) ? (pl.dstreak || 0) + 1 : 1); pl.last = today; }
+      else if (!pl.dstreak) pl.dstreak = 1;
+      if (GP.score > prevBest) { pl.best = GP.score; pl.bestDate = today; pl.bestCount = GP.qs.length; }
+      gSave('players', ps);
+      GP.res.newBest = GP.score > prevBest;
+      GP.res.levelUp = gLevel(pl.xp) > before;
+      GP.res.xp = pl.xp; GP.res.dstreak = pl.dstreak;
+    }
+    GP.stage = 'result';
+    render();
+  }
+  function gBoard(limit) {
+    var r = gRanked(), me = gCur();
+    if (!r.length) return '<div class="tiny" style="padding:6px 2px">لسه مفيش حد على اللوحة — العب أول جولة واسمك يظهر هنا.</div>';
+    var h = '<div class="pg-board">';
+    r.slice(0, limit || 10).forEach(function (p, i) {
+      h += '<div class="pg-row' + (p.name === me ? ' me' : '') + '">' +
+        '<span class="pg-rk">' + (i + 1) + '</span>' +
+        '<span class="pg-nm">' + esc(p.name) + (p.name === me ? ' <span class="tiny" style="color:var(--gold)">(أنت)</span>' : '') + '</span>' +
+        '<span class="tiny">' + esc(gLName(p.xp)) + '</span>' +
+        '<b class="num">' + iso(p.best || 0) + '</b></div>';
+    });
+    return h + '</div>';
+  }
+  function gPlayerCard() {
+    var p = gMe();
+    if (!p) {
+      return '<div class="card flat"><div class="tiny" style="color:var(--gold)">اسمك في اللعبة</div>' +
+        '<div class="row" style="gap:8px;margin-top:8px"><input id="pgname" class="pg-in" maxlength="18" placeholder="اكتب اسمك">' +
+        '<button class="btn sm" data-pg="name" style="margin:0">حفظ</button></div></div>';
+    }
+    var acc = p.answered ? Math.round(p.correct / p.answered * 100) : 0;
+    return '<div class="card">' +
+      '<div class="row between"><b style="font-size:17px">' + esc(p.name) + '</b>' +
+      '<span class="tag" style="color:var(--gold)">' + esc(gLName(p.xp)) + ' · مستوى ' + iso(gLevel(p.xp)) + '</span></div>' +
+      '<div class="pg-track" style="margin:10px 0 6px"><span class="pg-bar" style="width:' + gProg(p.xp) + '%"></span></div>' +
+      '<div class="tiny">' + iso(p.xp || 0) + ' نقطة · باقي ' + iso(gLeft(p.xp)) + ' للمستوى اللي بعده</div>' +
+      '<div class="pg-stats">' +
+        '<div><b class="num">' + iso(p.best || 0) + '</b><span>أعلى نتيجة</span></div>' +
+        '<div><b class="num">' + iso(p.plays || 0) + '</b><span>جولات</span></div>' +
+        '<div><b class="num">' + iso(acc) + '٪</b><span>إجابات صح</span></div>' +
+        '<div><b class="num">' + iso(p.dstreak || 0) + '</b><span>ستريك أيام</span></div>' +
+      '</div></div>';
+  }
+  function viewPlay() {
+    if (GP.stage === 'quiz') return gQuizView();
+    if (GP.stage === 'result') return gResultView();
+    var h = '<div class="wrap" data-pgroot="1">';
+    h += '<div class="sec-title"><h2>🎮 العب</h2><span>امتحن أي مادة على ٣ مستويات</span></div>';
+    h += gPlayerCard();
+    var subs = gSubjects();
+    if (!GP.sub || !subs.filter(function (s) { return s.id === GP.sub; }).length) GP.sub = subs.length ? subs[0].id : '';
+    h += '<div class="card flat" style="margin-top:12px"><div class="tiny" style="color:var(--gold)">المستوى</div>' +
+      '<div class="pg-lvl">' + Object.keys(GLV).map(function (k) {
+        return '<button class="' + (GP.lvl === k ? 'on' : '') + '" data-pg="lvl" data-v="' + k + '"><b>' + esc(GLV[k].name) + '</b><span>' + esc(GLV[k].hint) + '</span></button>';
+      }).join('') + '</div></div>';
+    h += '<div class="card flat" style="margin-top:10px"><div class="tiny" style="color:var(--gold)">المادة</div>' +
+      '<div class="pg-chips">' + subs.map(function (s) {
+        return '<button class="pg-chip' + (GP.sub === s.id ? ' on' : '') + '" data-pg="sub" data-v="' + esc(s.id) + '">' + esc(s.name) + '</button>';
+      }).join('') + '</div>' +
+      '<div class="tiny" style="margin-top:8px">' + iso(gPickCount(GP.sub)) + ' سؤال جاهز في المادة دي</div></div>';
+    h += '<button class="btn" style="margin-top:12px" data-pg="start">ابدأ الجولة ›</button>';
+    h += '<div class="sec-title" style="margin-top:18px"><h2>لوحة المتصدرين</h2><span>أعلى نتيجة</span></div>';
+    h += gBoard(10);
+    h += '<div class="tiny" style="margin-top:10px;color:var(--muted)">النقاط والمستويات والمتصدرين مشتركة مع صفحة اللعبة (نفس التخزين على نفس الموقع).</div>';
+    h += '</div>';
+    return { html: h, active: 'play' };
+  }
+  function gPickCount(sid) { return sid ? gItems(lessonsOf(sid), ['practice', 'exam']).length : 0; }
+  function gQuizView() {
+    var q = GP.qs[GP.i], cfg = GLV[GP.lvl];
+    var h = '<div class="wrap" data-pgroot="1">';
+    h += '<div class="row between" style="margin-bottom:8px"><a href="#/play" class="tiny" data-pg="quit">‹ خروج</a>' +
+      '<span class="tiny">' + iso(GP.i + 1) + ' / ' + iso(GP.qs.length) + ' · ' + esc(cfg.name) + '</span>' +
+      '<b class="num" style="color:var(--gold)">' + iso(GP.score) + '</b></div>';
+    h += '<div class="pg-track"><span id="pgt" class="pg-bar" style="width:100%"></span></div>';
+    h += '<div class="card" style="margin-top:12px"><b style="font-size:17px;display:block;line-height:1.9">' + mth(q.q) + '</b></div>';
+    h += '<div class="pg-opts">' + q.o.map(function (o, i) {
+      var cls = 'opt';
+      if (GP.chosen !== -1) {
+        if (i === q.a) cls += ' correct';
+        else if (i === GP.chosen) cls += ' wrong';
+        else cls += ' dim';
+      }
+      return '<button class="' + cls + '" data-pg="ans" data-v="' + i + '"><span class="k">' + 'أبجد'[i] + '</span><span class="ot">' + mth(o) + '</span></button>';
+    }).join('') + '</div>';
+    if (GP.chosen !== -1) {
+      var ok = GP.chosen === q.a;
+      h += '<div class="fb ' + (ok ? 'ok' : 'no') + '">' + (ok ? '✔ صح' + (GP.lastPts ? ' · +' + iso(GP.lastPts) + ' نقطة' : '') : '✘ غلط — الصح: <b>' + mth(q.o[q.a]) + '</b>') +
+        (q.why ? '<br>' + mth(q.why) : '') + '</div>';
+      h += '<button class="btn" data-pg="next">' + (GP.i + 1 >= GP.qs.length ? 'شوف النتيجة ›' : 'السؤال اللي بعده ›') + '</button>';
+    } else {
+      h += '<div class="tiny" style="margin-top:10px">ستريك: ' + iso(GP.streak) + ' · صح: ' + iso(GP.correct) + '</div>';
+    }
+    h += '</div>';
+    return { html: h, active: 'play' };
+  }
+  function gResultView() {
+    var r = GP.res || { score: 0, correct: 0, total: 0, maxStreak: 0 }, p = gMe();
+    var h = '<div class="wrap" data-pgroot="1">';
+    h += '<div class="sec-title"><h2>خلصت الجولة</h2><span>' + esc(GLV[GP.lvl].name) + '</span></div>';
+    h += '<div class="card" style="text-align:center"><div class="tiny" style="color:var(--gold)">نقاطك</div>' +
+      '<b class="num" style="font-size:40px;display:block;line-height:1.3">' + iso(r.score) + '</b>' +
+      (r.newBest ? '<span class="tag" style="color:var(--gold)">أعلى نتيجة ليك 🎉</span>' : '') +
+      (r.levelUp ? '<span class="tag" style="color:var(--ok)">طلعت مستوى 🎉</span>' : '') + '</div>';
+    h += '<div class="pg-stats card flat" style="margin-top:10px">' +
+      '<div><b class="num">' + iso(r.correct) + '/' + iso(r.total) + '</b><span>صح</span></div>' +
+      '<div><b class="num">' + iso(r.maxStreak) + '</b><span>أطول ستريك</span></div>' +
+      '<div><b class="num">' + iso(r.score) + '</b><span>نقاط الجولة</span></div>' +
+      '<div><b class="num">' + iso(r.total ? Math.round(r.correct / r.total * 100) : 0) + '٪</b><span>الدقة</span></div></div>';
+    if (p) {
+      h += '<div class="card flat" style="margin-top:10px"><div class="row between"><span class="tiny">' + esc(gLName(p.xp)) + ' · مستوى ' + iso(gLevel(p.xp)) + '</span>' +
+        '<span class="tiny">' + iso(p.xp) + ' نقطة</span></div>' +
+        '<div class="pg-track" style="margin-top:8px"><span class="pg-bar" style="width:' + gProg(p.xp) + '%"></span></div>' +
+        '<div class="tiny" style="margin-top:6px">باقي ' + iso(gLeft(p.xp)) + ' نقطة للمستوى اللي بعده · ستريك أيام: ' + iso(p.dstreak || 0) + '</div></div>';
+    }
+    h += '<button class="btn" style="margin-top:12px" data-pg="again">العب تاني</button>';
+    h += '<a class="btn ghost" style="margin-top:8px" href="#/play" data-pg="home">غيّر المادة أو المستوى</a>';
+    h += '<div class="sec-title" style="margin-top:18px"><h2>لوحة المتصدرين</h2><span>أعلى نتيجة</span></div>' + gBoard(10);
+    h += '</div>';
+    return { html: h, active: 'play' };
+  }
+
   /* ---------- render ---------- */
   var app = document.getElementById('app');
   function render() {
@@ -37425,6 +38000,7 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
     }
     else if (p[0] === 'full') { if (p[1]) { if (!X || X.id !== p[1]) startExam('full', p[1]); v = viewExam(); } else v = viewScores(); }
     else if (p[0] === 'summary') v = viewSummary(p[1]);
+    else if (p[0] === 'play') v = viewPlay();
     else if (p[0] === 'study') v = viewStudy(p[1]);
     else if (p[0] === 'scores') v = viewScores(p[1]);
     else if (p[0] === 'weak' || p[0] === 'mistakes') v = viewScores();
@@ -37441,6 +38017,20 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
 
   function bind(p) {
     stopTick();
+    gStop();
+    Array.prototype.forEach.call(app.querySelectorAll('[data-pg]'), function (b) {
+      b.addEventListener('click', function () {
+        var act = b.getAttribute('data-pg'), v = b.getAttribute('data-v');
+        if (act === 'name') { var inp = document.getElementById('pgname'); if (!gEnsure(inp ? inp.value : '')) { if (inp) inp.focus(); return; } render(); }
+        else if (act === 'lvl') { GP.lvl = v; GP.stage = 'home'; render(); }
+        else if (act === 'sub') { GP.sub = v; GP.stage = 'home'; render(); }
+        else if (act === 'start' || act === 'again') { gStart(); }
+        else if (act === 'ans') { gAnswer(+v); }
+        else if (act === 'next') { gNext(); }
+        else if (act === 'home' || act === 'quit') { GP.stage = 'home'; GP.chosen = -1; render(); }
+      });
+    });
+    if (GP.stage === 'quiz' && GP.chosen === -1 && document.getElementById('pgt')) gStartTimer();
     // practice options
     var opts = app.querySelectorAll('[data-opt]');
     Array.prototype.forEach.call(opts, function (b) {
