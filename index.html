@@ -338,6 +338,25 @@ sup{font-size:.8em;vertical-align:super;line-height:0;padding:0 1.5px;letter-spa
   background:rgba(217,180,91,.08);font-size:14px;line-height:1.9}
 .sumkey b{display:block;color:var(--gold);font-size:12px;margin-bottom:2px}
 
+
+/* 🎬 مساعدك الذكي — سبورة فيديو */
+.tstage{background:linear-gradient(180deg,#0c2a24,#081d18);border:1px solid var(--line2);border-radius:18px;padding:14px 14px 12px;margin-top:10px}
+.thead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.tk{color:var(--gold);font-weight:800;font-size:13px}
+.tn{font-size:12px;opacity:.8}
+.tbar{height:6px;background:#08211c;border-radius:99px;overflow:hidden;margin-bottom:12px}
+.tbar i{display:block;height:100%;background:linear-gradient(90deg,#d8b46a,#f2d79b);transition:width .3s}
+.tboard{background:#04140f;border:1px solid #16453a;border-radius:14px;padding:16px 14px;min-height:230px;box-shadow:inset 0 0 40px rgba(0,0,0,.45)}
+.th{color:#f2d79b;font-size:16px;font-weight:800;line-height:1.9;margin-bottom:10px}
+.tp{font-size:19px;line-height:2.05;color:#eaf4ef;min-height:170px;white-space:pre-wrap;word-break:break-word}
+.tf{font-size:12px;opacity:.7;margin-top:10px}
+.tnote{font-size:12px;color:#f2d79b;background:#12251f;border:1px dashed #3a5b4f;border-radius:12px;padding:8px 10px;margin-top:10px;line-height:1.85}
+.tctrl{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 10px}
+.tctrl .btn{margin:0}
+.trates{align-items:center;margin-top:8px;gap:6px}
+.rbtn{background:#0d2f27;border:1px solid #1d5346;color:#cfe8de;border-radius:10px;padding:6px 12px;font-size:13px;font-weight:700}
+.rbtn.on{background:#d8b46a;color:#08211c;border-color:#d8b46a}
+
 </style>
 </head>
 <body>
@@ -38423,9 +38442,13 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
     h += '</div>';
     if (exm.length) h += '<a class="btn" href="#/lesson/' + lid + '/exam">امتحان الدرس (' + (exm.length === 1 ? 'سؤال واحد' : iso(exm.length) + ' أسئلة') + ')</a>';
     if (sumOf(l).length) h += '<a class="btn ghost" href="#/lesson/' + lid + '/summary">ملخص الدرس (' + iso(sumOf(l).length) + ' نقاط)</a>';
+    if (ex.length) h += '<a class="btn" href="#/lesson/' + lid + '/teacher">🎬 مساعدك الذكي</a>';
     if (exm.length && l.xl) h += '<div class="tiny" style="margin-top:-2px;color:var(--gold)">' + bd(l.xl) + '</div>';
     if ((l.skip || []).length) h += '<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line)"><div class="tiny" style="color:var(--gold)">في الكتاب ومش هنا</div>' +
-      l.skip.map(function (s) { return '<div class="tiny" style="line-height:1.95;opacity:.85">• ' + esc(s) + '</div>'; }).join('') + '</div>';
+      l.skip.map(function (s) {
+        var t = (s && typeof s === 'object') ? ('ص ' + (s.f || '—') + ': ' + (s.why || '')) : String(s);
+        return '<div class="tiny" style="line-height:1.95;opacity:.85">• ' + esc(t) + '</div>';
+      }).join('') + '</div>';
     if (l.src) h += '<div class="tiny" style="margin-top:10px;opacity:.85">المصدر: ' + esc(l.src) + '</div>';
     h += '</div>';
     if (st) h += '<div class="card flat"><div class="row between"><span class="tiny">آخر محاولاتك</span><span class="tag">' + st.p + '٪ إجمالي</span></div></div>';
@@ -39125,6 +39148,130 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
 
   /* ---------- render ---------- */
   var app = document.getElementById('app');
+  /* ---------- 🎬 مساعدك الذكي — مدرس بيشرح بفيديو (سبورة بتتكتب لوحدها) ---------- */
+  var T = null;
+  function tVoices() { try { return (window.speechSynthesis && window.speechSynthesis.getVoices()) || []; } catch (e) { return []; } }
+  function tArVoice() {
+    var vs = tVoices().filter(function (v) { return /^ar/i.test(v.lang || ''); });
+    if (!vs.length) return null;
+    var eg = vs.filter(function (v) { return /^ar[-_]?eg/i.test(v.lang || '') || /egypt|مصر/i.test(v.name || ''); });
+    return eg[0] || vs[0];
+  }
+  function tSteps(l) {
+    var out = [];
+    (l.explain || []).forEach(function (b, i) {
+      out.push({
+        h: String(b.h || 'خطوة ' + (i + 1)),
+        p: String(b.p || '').replace(/[«»]/g, '').replace(/\s+/g, ' ').trim(),
+        f: b.f || ''
+      });
+    });
+    return out;
+  }
+  function tHalt() {
+    if (T) {
+      if (T.t1) clearInterval(T.t1);
+      if (T.t2) clearTimeout(T.t2);
+      if (T.t3) clearTimeout(T.t3);
+      T.t1 = T.t2 = T.t3 = null;
+      T.tok++;
+    }
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  function tStop() { tHalt(); T = null; }
+  function tSay(txt, done) {
+    try {
+      if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') { if (done) done(); return; }
+      var u = new SpeechSynthesisUtterance(txt);
+      var v = tArVoice();
+      if (v) u.voice = v;
+      u.lang = v ? (v.lang || 'ar-EG') : 'ar-EG';
+      u.rate = T.rate || 1; u.pitch = 1; u.volume = 1;
+      u.onend = function () { if (done) done(); };
+      u.onerror = function () { if (done) done(); };
+      T.spoke = (T.spoke || 0) + 1;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    } catch (e) { if (done) done(); }
+  }
+  function tAdvance() {
+    if (!T) return;
+    var l = LS_[T.lid]; if (!l) return;
+    if (T.i + 1 >= tSteps(l).length) { T.done = true; T.playing = false; render(); return; }
+    T.i++; render();
+  }
+  function tStart() {
+    if (!T) return;
+    var l = LS_[T.lid]; if (!l) return;
+    var steps = tSteps(l); if (!steps.length) return;
+    if (T.i >= steps.length) T.i = steps.length - 1;
+    var s = steps[T.i];
+    tHalt();
+    var tok = T.tok;
+    T.typed = '';
+    var el = document.getElementById('tboard');
+    if (el) el.textContent = '';
+    var full = s.p, chunk = Math.max(2, Math.ceil(full.length / 48)), n = 0;
+    var typedDone = false, saidDone = false;
+    var words0 = full.split(/\s+/).length;
+    var startedAt = Date.now();
+    var minDwell = Math.max(2500, Math.round(words0 * 200 / (T.rate || 1)));
+    var maybe = function () {
+      if (!T || T.tok !== tok || !typedDone || !saidDone || !T.playing) return;
+      var wait = Math.max(0, (startedAt + minDwell) - Date.now());
+      T.t2 = setTimeout(function () { if (T && T.tok === tok) tAdvance(); }, wait + 450);
+    };
+    var t1id = setInterval(function () {
+      if (!T || T.tok !== tok) { clearInterval(t1id); return; }
+      n = Math.min(full.length, n + chunk);
+      T.typed = full.slice(0, n);
+      var e2 = document.getElementById('tboard');
+      if (e2) e2.textContent = T.typed;
+      if (n >= full.length) { clearInterval(t1id); T.t1 = null; typedDone = true; maybe(); }
+    }, 32);
+    T.t1 = t1id;
+    var est = 1500 + Math.round(words0 * 330 / (T.rate || 1));
+    T.t3 = setTimeout(function () { if (T && T.tok === tok && !saidDone) { saidDone = true; maybe(); } }, est);
+    if (T.playing) {
+      tSay(s.h.replace(/[()«»]/g, ' ') + '. ' + full, function () {
+        if (T && T.tok === tok && !saidDone) { saidDone = true; maybe(); }
+      });
+    } else { saidDone = true; }
+  }
+  function viewTeacher(lid) {
+    var l = LS_[lid]; if (!l) return viewSubject();
+    var c = CH[l.chapterId];
+    var steps = tSteps(l);
+    if (!T || T.lid !== lid) T = { lid: lid, i: 0, playing: true, rate: 1, typed: '', spoke: 0, done: false, tok: 0 };
+    var s = steps[T.i] || { h: '—', p: '', f: '' };
+    var hasVoice = !!tArVoice();
+    var pctDone = Math.round(((T.i + (T.done ? 1 : 0)) / Math.max(1, steps.length)) * 100);
+    var h = '<div class="wrap tw">';
+    h += '<a class="back" href="#/lesson/' + lid + '">‹ ' + esc(l.title) + '</a>';
+    h += '<div class="tstage">';
+    h += '<div class="thead"><span class="tk">🎬 مساعدك الذكي</span><span class="tn">خطوة ' + iso(T.i + 1) + ' من ' + iso(steps.length) + '</span></div>';
+    h += '<div class="tbar"><i style="width:' + pctDone + '%"></i></div>';
+    h += '<div class="tctrl">' +
+      '<button class="btn sm" data-t="play">' + (T.playing ? '⏸ إيقاف' : (T.done ? '↺ من الأول' : '▶ تشغيل')) + '</button>' +
+      '<button class="btn ghost sm" data-t="prev">‹ السابق</button>' +
+      '<button class="btn ghost sm" data-t="next">التالي ›</button>' +
+      '<button class="btn ghost sm" data-t="all">اقرا الكل</button>' +
+      '</div>';
+    h += '<div class="tctrl trates"><span class="tiny">السرعة</span>' +
+      [0.75, 1, 1.25].map(function (r) {
+        return '<button class="rbtn' + (Math.abs((T.rate || 1) - r) < 0.01 ? ' on' : '') + '" data-t="rate" data-v="' + r + '">' + String(r).replace('.', '٫') + '×</button>';
+      }).join('') + '</div>';
+    if (!hasVoice) h += '<div class="tnote">الصوت العربي مش متاح على الجهاز ده — العرض شغال من غير صوت، والكلام بيتكتب على السبورة.</div>';
+    if (T.done) h += '<div class="tnote">خلص الشرح. تقدر ترجع بأي خطوة من «السابق»، أو تعيده من «من الأول».</div>';
+    h += '<div class="tboard"><div class="th">' + esc(s.h) + '</div>' +
+      '<div class="tp" id="tboard">' + esc(T.typed || '') + '</div>' +
+      (s.f ? '<div class="tf">ص ' + esc(s.f) + '</div>' : '') + '</div>';
+    h += '</div>';
+    h += '<div class="tiny" style="margin-top:10px;opacity:.8">الشرح ده مبني على أجزاء شرح الدرس نفسها (ص ' + iso(l.pages) + ')، من غير أي معلومة زيادة.</div>';
+    h += '</div>';
+    return { html: h, active: 'chapters' };
+  }
+
   function render() {
     var p = route();
     var v;
@@ -39138,6 +39285,7 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
     else if (p[0] === 'lesson') {
       if (p[2] === 'explain') v = viewExplain(p[1]);
       else if (p[2] === 'summary') v = viewLessonSummary(p[1]);
+      else if (p[2] === 'teacher') v = viewTeacher(p[1]);
       else if (p[2] === 'practice') v = viewPractice(p[1], p[3]);
       else if (p[2] === 'exam') { if (!X || X.id !== p[1] || X.submitted === undefined) startExam('lesson', p[1]); v = viewExam(); }
       else v = viewLesson(p[1]);
@@ -39162,6 +39310,7 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
   function bind(p) {
     stopTick();
     gStop();
+    if (!(p[0] === 'lesson' && p[2] === 'teacher')) tStop();
     Array.prototype.forEach.call(app.querySelectorAll('[data-pg]'), function (b) {
       b.addEventListener('click', function () {
         var act = b.getAttribute('data-pg'), v = b.getAttribute('data-v');
@@ -39175,6 +39324,29 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
       });
     });
     if (GP.stage === 'quiz' && GP.chosen === -1 && document.getElementById('pgt')) gStartTimer();
+    Array.prototype.forEach.call(app.querySelectorAll('[data-t]'), function (b) {
+      b.addEventListener('click', function () {
+        if (!T) return;
+        var act = b.getAttribute('data-t');
+        if (act === 'play') {
+          if (T.playing) { T.playing = false; tHalt(); }
+          else { if (T.done) { T.i = 0; T.done = false; } T.playing = true; }
+          render();
+        } else if (act === 'prev') {
+          tHalt(); T.done = false; if (T.i > 0) T.i--;
+          render();
+        } else if (act === 'next') {
+          tHalt(); T.done = false; tAdvance();
+        } else if (act === 'all') {
+          tHalt(); T.i = 0; T.done = false; T.playing = true;
+          render();
+        } else if (act === 'rate') {
+          T.rate = parseFloat(b.getAttribute('data-v')) || 1;
+          render();
+        }
+      });
+    });
+    if (p[0] === 'lesson' && p[2] === 'teacher' && T && T.playing && !T.done) tStart();
     // practice options
     var opts = app.querySelectorAll('[data-opt]');
     Array.prototype.forEach.call(opts, function (b) {
