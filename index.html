@@ -10127,7 +10127,7 @@ window.SUBJECTS = [
   { id: 'applied', group: 'sci', name: 'تطبيقات الرياضيات', icon: '△', ready: true, state: 'full', examKey: 'applied', img: '', tracks: ['sci'],
     note: 'المادة كاملة: الوحدة الأولى (الاستاتيكا) ٦ دروس، والوحدة الثانية (الهندسة والقياس) ٥ دروس — ١٠٦ شرح و٣٩ تدريب و٥٩ سؤال امتحان، كلها من نصّ الكتاب وتمارينه. الصفحات بأرقام الكتاب المطبوعة (١٢–٨٧).' },
   { id: 'tawhid', group: 'shar', name: 'التوحيد', icon: '☾', ready: true, state: 'await', examKey: 'tawhid', img: '', tracks: ['sci', 'art'], split: true,
-    note: 'محتاج كتاب التوحيد بتاعك (نسخة العلمي)، والمحتوى هيتنقل من نصّه — مفيش كلام من عندي في العقيدة.' },
+    note: 'الكتاب وصل: «تيسير شرح البيجوري على جوهرة التوحيد» ج٢ — ١٥٢ صفحة، والبيانات في data-tawhid.js (١٥ بابًا). الأبواب ١–٩ (ص ٧–٩٧) هي نطاق الترم الأول على ما دلّت عليه ورقة الدقهلية الحقيقية، والدروس بتتبني باب باب من نصّ الكتاب — مفيش كلام من عندي في العقيدة.' },
   { id: 'hadith', group: 'shar', name: 'الحديث', icon: '✽', ready: true, state: 'await', examKey: 'hadith', img: '', tracks: ['sci', 'art'], split: true,
     note: 'الشرح بدأ من كتاب «تيسير فتح المبدي» ج٢ (نسخة العلمي): الأحاديث ١–١٤ هي مقرر الترم الأول على ما دلّت عليه الورقتان الحقيقيتان (علمي ٢٠١٩ وأدبي ٢٠١٨)، وبيتبني حديث واحد كل درس. الامتحانات من الورقتين بنصّها.' },
   { id: 'tafsir', group: 'shar', name: 'التفسير', icon: '❖', ready: true, state: 'await', examKey: 'tafsir', img: '', tracks: ['sci', 'art'], split: true,
@@ -27548,6 +27548,175 @@ window.CHAPTERS = (window.CHAPTERS || []).concat([
   ]
 }
 ]);
+
+/* ==== data-tawhid.js ==== */
+/* التوحيد — «تيسير شرح البيجوري على جوهرة التوحيد» ج٢ للصف الثاني الثانوي الأزهري (١٤٤٨هـ/٢٠٢٦-٢٠٢٧م).
+   الكتاب: /downloads/books/tawhid.pdf — ١٥٢ صفحة، ورقم الصفحة المطبوع = صفحة PDF.
+   نطاق الترم الأول من الورقة الحقيقية (tawhid-real1 — ورقة الدقهلية ٢٠٢٥): أسئلتها كلها من الأبواب ١–٩
+   (خلق أفعال العباد، التوفيق والخذلان، الوعد والوعيد، السعادة والشقاوة، القضاء والقدر، رؤية الله،
+   النبوات، ما يجب وما يستحيل في حق الرسل، والعصمة)، فالأبواب ١–٩ موسومة «الترم الأول»،
+   والأبواب ١٠–١٥ (المعجزة، معجزات نبينا ﷺ، الخاتم، الكرامات، الصحابة) لسه من غير ترم لحد ما يتأكد.
+   الدروس لسه stubs — بتتبني باب باب من نصّ الكتاب. */
+window.CHAPTERS = window.CHAPTERS || [];
+
+window.CHAPTERS.push({
+  id: 'tw1',
+  subject: 'tawhid',
+  title: 'خلق أفعال العباد',
+  unit: 'الترم الأول',
+  pages: '٧–١٤',
+  lessons: [
+    { id: 'tw1l1', title: 'خلق أفعال العباد', pages: '٧–١٤', ex: '', stub: true }
+  ]
+});
+
+window.CHAPTERS.push({
+  id: 'tw2',
+  subject: 'tawhid',
+  title: 'التوفيق والخذلان أو الهدى والضلال',
+  unit: 'الترم الأول',
+  pages: '١٥–١٦',
+  lessons: [
+    { id: 'tw2l1', title: 'التوفيق والخذلان أو الهدى والضلال', pages: '١٥–١٦', ex: '', stub: true }
+  ]
+});
+
+window.CHAPTERS.push({
+  id: 'tw3',
+  subject: 'tawhid',
+  title: 'الوعد والوعيد',
+  unit: 'الترم الأول',
+  pages: '١٧–٢٤',
+  lessons: [
+    { id: 'tw3l1', title: 'الوعد والوعيد', pages: '١٧–٢٤', ex: '', stub: true }
+  ]
+});
+
+window.CHAPTERS.push({
+  id: 'tw4',
+  subject: 'tawhid',
+  title: 'السعادة والشقاوة',
+  unit: 'الترم الأول',
+  pages: '٢٥–٣٢',
+  lessons: [
+    { id: 'tw4l1', title: 'السعادة والشقاوة', pages: '٢٥–٣٢', ex: '', stub: true }
+  ]
+});
+
+window.CHAPTERS.push({
+  id: 'tw5',
+  subject: 'tawhid',
+  title: 'الصالح والأصلح',
+  unit: 'الترم الأول',
+  pages: '٣٣–٣٦',
+  lessons: [
+    { id: 'tw5l1', title: 'الصالح والأصلح', pages: '٣٣–٣٦', ex: '', stub: true }
+  ]
+});
+
+window.CHAPTERS.push({
+  id: 'tw6',
+  subject: 'tawhid',
+  title: 'القضاء والقدر',
+  unit: 'الترم الأول',
+  pages: '٣٧–٤٦',
+  lessons: [
+    { id: 'tw6l1', title: 'القضاء والقدر', pages: '٣٧–٤٦', ex: '', stub: true }
+  ]
+});
+
+window.CHAPTERS.push({
+  id: 'tw7',
+  subject: 'tawhid',
+  title: 'رؤية الله تعالى',
+  unit: 'الترم الأول',
+  pages: '٤٧–٥٨',
+  lessons: [
+    { id: 'tw7l1', title: 'رؤية الله تعالى', pages: '٤٧–٥٨', ex: '', stub: true }
+  ]
+});
+
+window.CHAPTERS.push({
+  id: 'tw8',
+  subject: 'tawhid',
+  title: 'النبوات',
+  unit: 'الترم الأول',
+  pages: '٥٩–٧٢',
+  lessons: [
+    { id: 'tw8l1', title: 'النبوات', pages: '٥٩–٧٢', ex: '', stub: true }
+  ]
+});
+
+window.CHAPTERS.push({
+  id: 'tw9',
+  subject: 'tawhid',
+  title: 'ما يجب وما يستحيل في حق الرسل',
+  unit: 'الترم الأول',
+  pages: '٧٣–٩٧',
+  lessons: [
+    { id: 'tw9l1', title: 'ما يجب وما يستحيل في حق الرسل', pages: '٧٣–٩٧', ex: '', stub: true }
+  ]
+});
+
+window.CHAPTERS.push({
+  id: 'tw10',
+  subject: 'tawhid',
+  title: 'الجائز في حق الأنبياء والرسل عليهم السلام',
+  pages: '٩٨–١٠١',
+  lessons: [
+    { id: 'tw10l1', title: 'الجائز في حق الأنبياء والرسل عليهم السلام', pages: '٩٨–١٠١', ex: '', stub: true }
+  ]
+});
+
+window.CHAPTERS.push({
+  id: 'tw11',
+  subject: 'tawhid',
+  title: 'المعجزة',
+  pages: '١٠٢–١١١',
+  lessons: [
+    { id: 'tw11l1', title: 'المعجزة', pages: '١٠٢–١١١', ex: '', stub: true }
+  ]
+});
+
+window.CHAPTERS.push({
+  id: 'tw12',
+  subject: 'tawhid',
+  title: 'معجزات نبينا ﷺ',
+  pages: '١١٢–١٢٣',
+  lessons: [
+    { id: 'tw12l1', title: 'معجزات نبينا ﷺ', pages: '١١٢–١٢٣', ex: '', stub: true }
+  ]
+});
+
+window.CHAPTERS.push({
+  id: 'tw13',
+  subject: 'tawhid',
+  title: 'سيدنا محمد ﷺ خاتم الأنبياء والمرسلين ومرسل للثقلين كافة',
+  pages: '١٢٤–١٣٣',
+  lessons: [
+    { id: 'tw13l1', title: 'خاتم الأنبياء والمرسلين ومرسل للثقلين كافة', pages: '١٢٤–١٣٣', ex: '', stub: true }
+  ]
+});
+
+window.CHAPTERS.push({
+  id: 'tw14',
+  subject: 'tawhid',
+  title: 'كرامات الأولياء',
+  pages: '١٣٤–١٣٥',
+  lessons: [
+    { id: 'tw14l1', title: 'كرامات الأولياء', pages: '١٣٤–١٣٥', ex: '', stub: true }
+  ]
+});
+
+window.CHAPTERS.push({
+  id: 'tw15',
+  subject: 'tawhid',
+  title: 'اعتقادنا في الصحابة',
+  pages: '١٣٦–١٥٢',
+  lessons: [
+    { id: 'tw15l1', title: 'اعتقادنا في الصحابة', pages: '١٣٦–١٥٢', ex: '', stub: true }
+  ]
+});
 
 /* ==== data-tawhid-exams.js ==== */
 /* التوحيد — نماذج امتحانات من ورق حقيقي */

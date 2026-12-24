@@ -1,5 +1,5 @@
 /* المعلّم — service worker: يخلي التطبيق يفتح أوفلاين، وأي نسخة جديدة توصل في الفتحة اللي بعدها */
-const BUILD = 'a882acdc39';
+const BUILD = '27e42b0a6b';
 const CACHE = 'almoallem-' + BUILD;
 const SHELL = ['./', './index.html', './game.html', './manifest.webmanifest'];
 const ICONS = ['./icon-192.png', './icon-512.png', './icon-maskable-512.png', './icon.svg', './favicon-32.png', './favicon-48.png', './apple-touch-icon.png'];
