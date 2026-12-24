@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>متجر يوسف رجب — تطبيقات وألعاب</title>
+<meta name="description" content="متجر يوسف رجب: تطبيقات وألعاب من صنعي، كلها بتفتح من المتصفح على طول.">
+<meta name="theme-color" content="#0b0713">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23120a1f'/%3E%3Ctext x='32' y='42' font-size='26' font-family='sans-serif' font-weight='700' fill='%23c084fc' text-anchor='middle'%3EYR%3C/text%3E%3C/svg%3E">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --bg:#0b0713; --card:#170d28; --line:rgba(255,255,255,.09);
+    --txt:#f4eefe; --mut:#b3a5c9;
+    --p1:#a855f7; --p2:#ec4899;
+    --grad:linear-gradient(100deg,#c084fc 0%,#f472b6 60%,#fb7185 100%);
+  }
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1100px 600px at 85% -10%, rgba(168,85,247,.22), transparent 60%),
+      radial-gradient(900px 520px at 10% 6%, rgba(236,72,153,.16), transparent 60%),
+      var(--bg);
+    color:var(--txt);
+    font-family:"Segoe UI","Tahoma","Noto Naskh Arabic","Geeza Pro",system-ui,-apple-system,sans-serif;
+    line-height:1.7;-webkit-text-size-adjust:100%;min-height:100vh;overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+  svg{display:block}
+
+  /* ===== الهيدر ===== */
+  header.top{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);background:rgba(11,7,19,.72);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--grad);box-shadow:0 0 16px rgba(236,72,153,.7)}
+  .top nav{display:flex;gap:16px;font-size:14px;color:var(--mut)}
+  .top nav a:hover{color:var(--txt)}
+  @media(max-width:520px){.top nav{gap:12px;font-size:13px}}
+
+  /* ===== الهيرو ===== */
+  .hero{position:relative;padding:46px 0 26px}
+  .hero .wrap{display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap}
+  .hero .txt{flex:1 1 320px;min-width:0}
+  .eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:#e9d5ff;background:rgba(168,85,247,.14);border:1px solid rgba(168,85,247,.35);padding:5px 12px;border-radius:999px}
+  h1{margin:14px 0 10px;font-size:clamp(28px,6vw,46px);line-height:1.28;font-weight:800;letter-spacing:-.4px}
+  h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{margin:0;color:var(--mut);font-size:clamp(14.5px,2.4vw,17px);max-width:52ch}
+  .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:14px;font-weight:700;font-size:15px;border:1px solid transparent;cursor:pointer;transition:transform .12s ease, box-shadow .2s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:var(--grad);color:#1a0722;box-shadow:0 10px 30px -10px rgba(236,72,153,.75)}
+  .btn.ghost{background:rgba(255,255,255,.04);border-color:var(--line);color:var(--txt)}
+  .btn.ghost:hover{background:rgba(255,255,255,.08)}
+
+  /* ===== السهم المداري YR ===== */
+  .orb{position:relative;width:196px;height:196px;flex:0 0 auto;margin-inline:auto}
+  .orb .ring{position:absolute;inset:0;border-radius:50%;
+    background:conic-gradient(from 0deg,var(--p1),var(--p2),#fb7185,var(--p1));
+    -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));
+    mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));
+    animation:spin 7s linear infinite;filter:drop-shadow(0 0 14px rgba(236,72,153,.45))}
+  .orb .halo{position:absolute;inset:15px;border-radius:50%;border:1px dashed rgba(255,255,255,.13)}
+  .orb .core{position:absolute;inset:27px;border-radius:50%;display:grid;place-items:center;
+    background:radial-gradient(circle at 32% 26%,#2c1445,#120a1f 72%);
+    border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 0 40px rgba(168,85,247,.22)}
+  .orb .core b{font-size:44px;font-weight:800;letter-spacing:1px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .orb .orbit{position:absolute;inset:0;animation:spin 7s linear infinite}
+  .orb .orbit svg{position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(135deg);color:#f9a8d4;filter:drop-shadow(0 0 8px rgba(236,72,153,.9))}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media(prefers-reduced-motion:reduce){.orb .ring,.orb .orbit{animation:none}}
+
+  /* ===== الأقسام ===== */
+  section{padding:30px 0}
+  .sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+  h2{margin:0;font-size:clamp(20px,4vw,28px);font-weight:800}
+  h2 small{display:block;font-size:13px;font-weight:500;color:var(--mut);margin-top:4px}
+
+  /* ===== البحث والفلترة ===== */
+  .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+  .search{position:relative;flex:1 1 240px;min-width:200px;max-width:420px}
+  .search input{width:100%;padding:12px 44px 12px 14px;border-radius:14px;background:rgba(255,255,255,.045);
+    border:1px solid var(--line);color:var(--txt);font-size:15px;font-family:inherit;outline:none;transition:border-color .15s,background .15s}
+  .search input::placeholder{color:#8d7ea6}
+  .search input:focus{border-color:rgba(192,132,252,.7);background:rgba(255,255,255,.07)}
+  .search .ic{position:absolute;top:50%;right:14px;transform:translateY(-50%);color:#a78bfa;pointer-events:none}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{padding:9px 16px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);
+    color:var(--mut);font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;transition:.15s}
+  .chip:hover{color:var(--txt);background:rgba(255,255,255,.08)}
+  .chip.on{background:var(--grad);border-color:transparent;color:#1a0722;box-shadow:0 8px 24px -12px rgba(236,72,153,.9)}
+
+  /* ===== الكروت ===== */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:14px}
+  .card{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+    border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px;
+    transition:transform .16s ease,border-color .16s ease,box-shadow .2s ease;overflow:hidden}
+  .card:hover{transform:translateY(-3px);border-color:rgba(168,85,247,.4);box-shadow:0 18px 40px -24px rgba(168,85,247,.9)}
+  .card .head{display:flex;align-items:center;gap:12px}
+  .card .ico{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;color:#e9d5ff;
+    background:linear-gradient(160deg,rgba(168,85,247,.28),rgba(236,72,153,.18));border:1px solid rgba(255,255,255,.1)}
+  .card h3{margin:0;font-size:17px;font-weight:800}
+  .badge{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;
+    color:#e9d5ff;background:rgba(168,85,247,.16);border:1px solid rgba(168,85,247,.3)}
+  .badge.game{color:#fbcfe8;background:rgba(236,72,153,.16);border-color:rgba(236,72,153,.32)}
+  .card p{margin:0;color:var(--mut);font-size:14px;line-height:1.75;flex:1}
+  .card .open{margin-top:2px;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);
+    font-weight:700;font-size:14px;transition:.15s}
+  .card .open:hover{background:var(--grad);color:#1a0722;border-color:transparent}
+  .empty{display:none;padding:26px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:18px}
+  .empty.on{display:block}
+
+  /* ===== عن ===== */
+  .about{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+    border:1px solid var(--line);border-radius:22px;padding:22px}
+  .about p{margin:0;color:#d9cdea;font-size:15.5px;line-height:1.95}
+  .about p + p{margin-top:10px}
+  .about .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:6px 13px;border-radius:999px;
+    background:rgba(168,85,247,.12);border:1px solid rgba(168,85,247,.28);color:#e9d5ff}
+  .pill i{width:6px;height:6px;border-radius:50%;background:var(--grad);display:inline-block}
+
+  /* ===== الفوتر ===== */
+  footer{border-top:1px solid var(--line);margin-top:22px;padding:22px 0 34px;color:var(--mut);font-size:13.5px}
+  footer .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  footer a{color:#cbb8e6}
+  footer a:hover{color:#fff}
+  footer .links{display:flex;gap:14px;flex-wrap:wrap}
+  :focus-visible{outline:2px solid #c084fc;outline-offset:3px;border-radius:8px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="dot"></span> يوسف رجب</a>
+    <nav>
+      <a href="#store">المتجر</a>
+      <a href="#about">عن</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="wrap">
+      <div class="txt">
+        <span class="eyebrow">تطبيقات وألعاب من صنعي</span>
+        <h1>أهلاً بيك في <span class="g">متجري</span></h1>
+        <p class="lead">كل حاجة عملتها في مكان واحد. تدوس على أي حاجة تفتح على طول من المتصفح، من غير تحميل ولا حساب.</p>
+        <div class="cta">
+          <a class="btn primary" href="#store">شوف المتجر ←</a>
+          <a class="btn ghost" href="#about">مين أنا؟</a>
+        </div>
+      </div>
+      <div class="orb" aria-hidden="true">
+        <div class="ring"></div>
+        <div class="halo"></div>
+        <div class="orbit">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 22 20H2z"/></svg>
+        </div>
+        <div class="core"><b>YR</b></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="store">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2>المتجر <small>كل اللي عملته، جاهز يفتح دلوقتي</small></h2>
+        <span class="badge" id="count">٣ حاجات</span>
+      </div>
+
+      <div class="tools">
+        <div class="search">
+          <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></span>
+          <input id="q" type="search" placeholder="دوّر بالاسم… (مثال: القرآن)" autocomplete="off" aria-label="بحث في المتجر">
+        </div>
+        <div class="chips" role="group" aria-label="فلترة النوع">
+          <button class="chip on" data-f="all">الكل</button>
+          <button class="chip" data-f="game">الألعاب</button>
+          <button class="chip" data-f="app">التطبيقات</button>
+        </div>
+      </div>
+
+      <div class="grid" id="grid">
+
+        <article class="card" data-type="app" data-name="المعلم تطبيق المذاكرة">
+          <div class="head">
+            <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h5.5v14H4z"/><path d="M9.5 5.5H15v14H9.5z"/><path d="M16.6 6.4l4.4 1.2-3.4 13-4.4-1.2z"/></svg></div>
+            <div><h3>المعلم</h3><span class="badge">تطبيق</span></div>
+          </div>
+          <p>تطبيق مذاكرة للصف الثاني الثانوي الأزهري: شرح وملخصات وامتحانات لكل درس، ومساعد بيشرحلك بالمصري.</p>
+          <a class="open" href="https://ragabyoushkv-cpu.github.io/Youssef-Raga/" target="_blank" rel="noopener">افتح التطبيق ↗</a>
+        </article>
+
+        <article class="card" data-type="app" data-name="القرآن مصحف">
+          <div class="head">
+            <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7.5 4.4 4 4.4v14.2c3.5 0 6 .6 8 2.1 2-1.5 4.5-2.1 8-2.1V4.4c-3.5 0-6 .6-8 2.1z"/><path d="M12 6.5v14.2"/></svg></div>
+            <div><h3>القرآن</h3><span class="badge">تطبيق</span></div>
+          </div>
+          <p>المصحف الشريف تقرا فيه براحتك في أي وقت، من غير إعلانات ولا حاجات تشتتك.</p>
+          <a class="open" href="https://ragabyoushkv-cpu.github.io/Youssef-Ragab/" target="_blank" rel="noopener">افتح التطبيق ↗</a>
+        </article>
+
+        <article class="card" data-type="game" data-name="لعبة الأسئلة">
+          <div class="head">
+            <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="10.5" rx="5"/><path d="M7 10.5v3.5M5.2 12.2h3.6"/><circle cx="16" cy="11.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="18.4" cy="13.8" r="1.1" fill="currentColor" stroke="none"/></svg></div>
+            <div><h3>لعبة الأسئلة</h3><span class="badge game">لعبة</span></div>
+          </div>
+          <p>لعبة أسئلة سريعة تقيس معلوماتك وتتحدى نفسك فيها، وتخلصها في دقايق.</p>
+          <a class="open" href="https://ragabyoushkv-cpu.github.io/Youssef-Raga/game.html" target="_blank" rel="noopener">العب دلوقتي ↗</a>
+        </article>
+
+      </div>
+
+      <div class="empty" id="empty">مفيش حاجة بالاسم ده… جرّب كلمة تانية.</div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="about">
+        <h2 style="margin-bottom:12px">عن <small>باختصار</small></h2>
+        <p>أنا يوسف رجب، طالب في الصف الثاني الثانوي الأزهري. بعمل تطبيقات وألعاب صغيرة بتفيدني في مذاكرتي وبتفيد اللي في سنّي.</p>
+        <p>كل حاجة هنا شغالة من المتصفح على طول، من غير تحميل ومن غير ما تسجّل حساب. لو حاجة مش شغالة عندك، ابعتلي وأنا بصلحها.</p>
+        <div class="row">
+          <span class="pill"><i></i> شغال على الموبايل</span>
+          <span class="pill"><i></i> من غير تحميل</span>
+          <span class="pill"><i></i> بالمصري</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© ٢٠٢٦ يوسف رجب — كل حاجة هنا من صنعي.</span>
+    <span class="links">
+      <a href="#store">المتجر</a>
+      <a href="#about">عن</a>
+      <a href="./index.html">تطبيق المعلم</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var q = document.getElementById('q');
+  var chips = [].slice.call(document.querySelectorAll('.chip'));
+  var cards = [].slice.call(document.querySelectorAll('.card'));
+  var empty = document.getElementById('empty');
+  var count = document.getElementById('count');
+  var filter = 'all';
+
+  function norm(s){
+    return (s || '').toString()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+      .replace(/[٠-٩]/g, function(d){ return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); })
+      .toLowerCase().trim();
+  }
+
+  function apply(){
+    var term = norm(q.value);
+    var shown = 0;
+    cards.forEach(function(c){
+      var okType = (filter === 'all') || (c.getAttribute('data-type') === filter);
+      var okText = !term || norm(c.getAttribute('data-name')).indexOf(term) >= 0 ||
+                   norm(c.querySelector('p').textContent).indexOf(term) >= 0;
+      var vis = okType && okText;
+      c.style.display = vis ? '' : 'none';
+      if (vis) shown++;
+    });
+    empty.classList.toggle('on', shown === 0);
+    count.textContent = shown === 0 ? 'مفيش نتايج'
+      : shown === 1 ? 'حاجة واحدة'
+      : shown === 2 ? 'اتنين'
+      : shown + ' حاجات';
+  }
+
+  q.addEventListener('input', apply);
+  chips.forEach(function(b){
+    b.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      filter = b.getAttribute('data-f');
+      apply();
+    });
+  });
+  apply();
+})();
+</script>
+</body>
+</html>
