@@ -57,9 +57,19 @@
     .review:hover{color:#c79bff;border-color:#a45cff88}
     .hint{color:var(--muted);font-size:13px;margin:9px 0 0;line-height:1.8;text-wrap:balance}
     .empty{display:none;text-align:center;padding:35px;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
+    .orderform{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .field{display:flex;flex-direction:column;gap:7px;font-size:12px;color:#d4cbe2}
+    .field.full{grid-column:1/-1}
+    .field input,.field select,.field textarea{width:100%;background:#130f1d;border:1px solid var(--line);border-radius:12px;padding:11px 14px;color:white;font-family:inherit;font-size:13px;outline:none}
+    .field select option{background:#141020;color:var(--text)}
+    .field textarea{resize:vertical;min-height:112px;line-height:1.7}
+    .field input:focus,.field select:focus,.field textarea:focus{border-color:#a45cff}
+    .field ::placeholder{color:#7d7391}
+    .orderform .btn{justify-self:end;align-self:end;margin-top:2px}
+    .ordererr{display:none;grid-column:1/-1;color:var(--pink);font-size:12px;line-height:1.7;margin:0}
     .about{display:grid;grid-template-columns:1fr 1fr;gap:18px}.aboutbox{background:#151020;border:1px solid #ffffff12;border-radius:20px;padding:23px}.aboutbox p{color:var(--muted);line-height:1.9;font-size:14px}
     footer{border-top:1px solid #ffffff12;padding:25px 0;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    @media(max-width:760px){nav{display:none}.hero{grid-template-columns:1fr;padding-top:48px}.hero-art{min-height:220px}.grid{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}}
+    @media(max-width:760px){nav{display:none}.hero{grid-template-columns:1fr;padding-top:48px}.hero-art{min-height:220px}.grid{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}.orderform{grid-template-columns:1fr}.orderform .btn{grid-column:1/-1;justify-self:stretch}.section-head{align-items:start;flex-direction:column}}
     @media(max-width:480px){.grid{grid-template-columns:1fr}.search{width:100%}.tools{width:100%}.hero{padding-bottom:35px}h1{font-size:39px}}
   </style>
 </head>
@@ -97,6 +107,29 @@
     </div>
     <div class="grid" id="grid"></div>
     <div class="empty" id="empty">مفيش نتائج مطابقة للبحث.</div>
+  </section>
+
+  <section class="wrap section" id="request">
+    <div class="section-head">
+      <div><h2>اطلب شغل</h2><div class="sub">اكتبلي عايز إيه، والطلب هيوصلني على واتساب على طول</div></div>
+    </div>
+    <div class="aboutbox orderbox">
+      <form class="orderform" id="orderForm" novalidate>
+        <label class="field"><span>اسمك</span><input id="ofName" type="text" maxlength="60" placeholder="اسمك (اختياري)" autocomplete="name"></label>
+        <label class="field"><span>نوع الشغل</span>
+          <select id="ofType">
+            <option value="تصميم">تصميم</option>
+            <option value="تطبيق">تطبيق</option>
+            <option value="موقع">موقع</option>
+            <option value="حاجة تانية">حاجة تانية</option>
+          </select>
+        </label>
+        <label class="field full"><span>تفاصيل الطلب</span><textarea id="ofDetails" maxlength="1000" placeholder="اكتبلي عايز إيه بالتفصيل: الفكرة، والمحتوى، وممكن لينكات تشبهك..."></textarea></label>
+        <label class="field"><span>الميزانية (اختياري)</span><input id="ofBudget" type="text" maxlength="60" placeholder="مثلاً ٢٠٠٠ جنيه"></label>
+        <p class="ordererr" id="ofErr"></p>
+        <button class="btn primary" type="submit">ابعت الطلب على واتساب</button>
+      </form>
+    </div>
   </section>
 
   <section class="wrap section" id="about">
@@ -137,6 +170,21 @@
   }
   document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");active=b.dataset.filter;render()}));
   search.addEventListener("input",render);document.getElementById("year").textContent=new Date().getFullYear();render();
+
+  // فورم «اطلب شغل»: بيجمع اللي الزائر كتبه ويبعته على واتساب برسالة جاهزة.
+  const orderForm=document.getElementById("orderForm"),ofErr=document.getElementById("ofErr");
+  orderForm.addEventListener("submit",e=>{
+    e.preventDefault();
+    const name=document.getElementById("ofName").value.trim();
+    const type=document.getElementById("ofType").value;
+    const details=document.getElementById("ofDetails").value.trim();
+    const budget=document.getElementById("ofBudget").value.trim();
+    if(!details){ofErr.textContent="اكتبلي تفاصيل الطلب الأول عشان أقدر أرد عليك.";ofErr.style.display="block";document.getElementById("ofDetails").focus();return;}
+    ofErr.style.display="none";
+    const lines=["طلب شغل من المتجر","الاسم: "+(name||"بدون اسم"),"نوع الشغل: "+type,"التفاصيل: "+details];
+    if(budget)lines.push("الميزانية: "+budget);
+    window.open("https://wa.me/201141839518?text="+encodeURIComponent(lines.join("\n")),"_blank","noopener");
+  });
 </script>
 </body>
 </html>
