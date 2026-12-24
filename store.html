@@ -67,9 +67,11 @@
     .field ::placeholder{color:#7d7391}
     .orderform .btn{justify-self:end;align-self:end;margin-top:2px}
     .ordererr{display:none;grid-column:1/-1;color:var(--pink);font-size:12px;line-height:1.7;margin:0}
+    .commentsbox{padding:18px}
+    #disqus_thread{background:#fff;border-radius:14px;overflow:hidden;min-height:170px;padding:0 14px}
     .about{display:grid;grid-template-columns:1fr 1fr;gap:18px}.aboutbox{background:#151020;border:1px solid #ffffff12;border-radius:20px;padding:23px}.aboutbox p{color:var(--muted);line-height:1.9;font-size:14px}
     footer{border-top:1px solid #ffffff12;padding:25px 0;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    @media(max-width:760px){nav{display:none}.hero{grid-template-columns:1fr;padding-top:48px}.hero-art{min-height:220px}.grid{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}.orderform{grid-template-columns:1fr}.orderform .btn{grid-column:1/-1;justify-self:stretch}.section-head{align-items:start;flex-direction:column}}
+    @media(max-width:760px){nav{display:none}.hero{grid-template-columns:1fr;padding-top:48px}.hero-art{min-height:220px}.grid{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}.orderform{grid-template-columns:1fr}.orderform .btn{grid-column:1/-1;justify-self:stretch}.commentsbox{padding:12px}#disqus_thread{border-radius:12px;min-height:150px}.section-head{align-items:start;flex-direction:column}}
     @media(max-width:480px){.grid{grid-template-columns:1fr}.search{width:100%}.tools{width:100%}.hero{padding-bottom:35px}h1{font-size:39px}}
   </style>
 </head>
@@ -80,7 +82,7 @@
       <span class="logo">YR</span>
       <span>YOUSSEF RAGA<small>GAMES & APPS STORE</small></span>
     </a>
-    <nav><a href="#home">الرئيسية</a><a href="#store">المتجر</a><a href="#about">عن المتجر</a></nav>
+    <nav><a href="#store">المتجر</a><a href="#about">عن المتجر</a></nav>
     <a class="btn secondary" href="#store">تصفح أعمالي</a>
   </div>
 </header>
@@ -131,6 +133,29 @@
       </form>
     </div>
   </section>
+
+  <section class="wrap section" id="comments">
+    <div class="section-head">
+      <div><h2>التعليقات</h2><div class="sub">قول رأيك في التطبيقات، وكل حد داخل المتجر بيشوف تعليقاتك</div></div>
+    </div>
+    <div class="aboutbox commentsbox">
+      <div id="disqus_thread"></div>
+    </div>
+  </section>
+
+  <script>
+  var disqus_config = function () {
+    this.page.url = 'https://ragabyoushkv-cpu.github.io/Youssef-Raga/store.html';
+    this.page.identifier = 'youssef-raga-store';
+    this.language = 'ar';
+  };
+  (function () {
+    var d = document, s = d.createElement('script');
+    s.src = 'https://youssef-raga-store.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+  })();
+  </script>
 
   <section class="wrap section" id="about">
     <div class="about">
