@@ -4,7 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090711">
-  <meta name="description" content="YOUSSEF RAGA STORE — ألعاب وتطبيقات من تطوير يوسف رجب.">
+  <meta name="description" content="صفحة يوسف رجب: كل تطبيقاتي وألعابي في مكان واحد، بتشتغل من المتصفح على طول من غير تحميل ولا تسجيل حساب. عجبك أي تطبيق؟ دوس «تثبيت» يتحط على شاشتك الرئيسية ويفتح من غير نت.">
+  <meta property="og:title" content="متجر يوسف رجب — ألعاب وتطبيقات من غير تحميل">
+  <meta property="og:description" content="صفحة يوسف رجب: كل تطبيقاتي وألعابي في مكان واحد، بتشتغل من المتصفح على طول من غير تحميل ولا تسجيل حساب. عجبك أي تطبيق؟ دوس «تثبيت» يتحط على شاشتك الرئيسية ويفتح من غير نت.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ragabyoushkv-cpu.github.io/Youssef-Raga/store.html">
+  <meta property="og:locale" content="ar_EG">
+  <meta name="twitter:card" content="summary">
   <title>YOUSSEF RAGA STORE</title>
   <style>
     :root{--bg:#090711;--panel:#141020;--panel2:#1b152b;--purple:#9b5cff;--pink:#d65cff;--text:#f7f3ff;--muted:#aaa0bd;--line:#302542}
@@ -37,13 +43,19 @@
     .tools{display:flex;gap:10px;flex-wrap:wrap}.search{background:#130f1d;border:1px solid var(--line);border-radius:12px;padding:11px 14px;color:white;min-width:220px;outline:none}
     .filters{display:flex;gap:8px;margin:18px 0 22px;flex-wrap:wrap}.filter{background:#171222;border:1px solid var(--line);color:#cfc4df;border-radius:99px;padding:8px 15px;cursor:pointer}.filter.active{background:#9b5cff25;border-color:#a45cff;color:#e3caff}
     .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .card{background:linear-gradient(155deg,#1a1428,#100d18);border:1px solid #ffffff12;border-radius:20px;padding:17px;transition:.2s}
+    .card{background:linear-gradient(155deg,#1a1428,#100d18);border:1px solid #ffffff12;border-radius:20px;padding:17px;transition:.2s;display:flex;flex-direction:column}
     .card:hover{transform:translateY(-4px);border-color:#a45cff88;box-shadow:0 15px 35px #0005}
     .appicon{height:145px;border-radius:15px;background:linear-gradient(135deg,#37205b,#171126);display:grid;place-items:center;font-size:42px;margin-bottom:15px;border:1px solid #ffffff12}
     .cardtop{display:flex;justify-content:space-between;align-items:center;gap:8px}.tag{font-size:11px;color:#d8baff;background:#9b5cff20;padding:5px 9px;border-radius:99px}
-    .card h3{margin:12px 0 7px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.7;min-height:44px}
+    .card h3{margin:12px 0 7px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.7;min-height:44px;flex:1}
     .cardfoot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px}.version{font-size:11px;color:#887e9b}
     .download{background:#9b5cff;color:white;border:0;border-radius:10px;padding:9px 13px;font-weight:700;cursor:pointer}
+    .cardhint{font-size:11px;color:#887e9b}
+    .cardmeta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+    /* [مؤقت] زرار «قول رأيك» (واتساب) — امسح القاعدة دي وزرار .review من الكارت لما تركّب التعليقات الحقيقية */
+    .review{font-size:11px;color:#cfc4df;background:#ffffff08;border:1px solid var(--line);border-radius:99px;padding:5px 10px;white-space:nowrap}
+    .review:hover{color:#c79bff;border-color:#a45cff88}
+    .hint{color:var(--muted);font-size:13px;margin:9px 0 0;line-height:1.8;text-wrap:balance}
     .empty{display:none;text-align:center;padding:35px;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
     .about{display:grid;grid-template-columns:1fr 1fr;gap:18px}.aboutbox{background:#151020;border:1px solid #ffffff12;border-radius:20px;padding:23px}.aboutbox p{color:var(--muted);line-height:1.9;font-size:14px}
     footer{border-top:1px solid #ffffff12;padding:25px 0;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -75,7 +87,7 @@
 
   <section class="wrap section" id="store">
     <div class="section-head">
-      <div><h2>مكتبتي</h2><div class="sub">ألعابي وتطبيقاتي المنشورة</div></div>
+      <div><h2>مكتبتي</h2><div class="sub">ألعابي وتطبيقاتي المنشورة</div><p class="hint">دوس تثبيت عشان التطبيق يتحط على شاشتك الرئيسية ويفتح من غير نت.</p></div>
       <div class="tools"><input class="search" id="search" type="search" placeholder="ابحث عن لعبة أو تطبيق..." aria-label="ابحث"></div>
     </div>
     <div class="filters">
@@ -90,7 +102,7 @@
   <section class="wrap section" id="about">
     <div class="about">
       <div class="aboutbox"><h2>عن Youssef Raga</h2><p>مساحة خاصة لعرض الألعاب والتطبيقات والمشاريع الرقمية التي أعمل عليها. يتم تحديث المتجر كلما تمت إضافة مشروع جديد.</p></div>
-      <div class="aboutbox"><h2>فتح آمن</h2><p>افتح كل تطبيق أو لعبة من رابطه الرسمي المضاف جنبه. كلها بتشتغل من المتصفح على طول، من غير تحميل ولا تسجيل حساب.</p></div>
+      <div class="aboutbox"><h2>فتح آمن</h2><p>دوس «تثبيت» على أي تطبيق أو لعبة، وهيتحط على شاشتك الرئيسية ويفتح على طول من غير تحميل ولا تسجيل حساب.</p></div>
     </div>
   </section>
 </main>
@@ -99,9 +111,9 @@
   // أضف مشاريعك هنا: غيّر الاسم والوصف والرابط والنوع.
   // type: استخدم game للألعاب أو app للتطبيقات.
   const projects = [
-    {name:"المعلم", type:"app", icon:"📚", description:"تطبيق مذاكرة الصف التاني الثانوي الأزهري — شرح وملخصات وامتحانات لكل درس، ومساعد بيشرحلك بالمصري.", version:"", url:"https://ragabyoushkv-cpu.github.io/Youssef-Raga/"},
-    {name:"القرآن", type:"app", icon:"📖", description:"المصحف الشريف تقرأ فيه براحتك في أي وقت، من غير إعلانات ولا حاجات تشتتك.", version:"", url:"https://ragabyoushkv-cpu.github.io/Youssef-Ragab/"},
-    {name:"لعبة الأسئلة", type:"game", icon:"🎮", description:"لعبة أسئلة سريعة تقيس معلوماتك وتتحدى نفسك فيها، وتخلصها في دقايق.", version:"", url:"https://ragabyoushkv-cpu.github.io/Youssef-Raga/game.html"}
+    {name:"المعلم", type:"app", icon:"📚", description:"تطبيق مذاكرة الصف التاني الثانوي الأزهري. كل درس مقسوم خطوات صغيرة، ومعاك مساعد بيشرحلك بالمصري خطوة خطوة، وملخصات وامتحانات، ودرجاتك محفوظة. بيشتغل من غير نت بعد أول فتحة.", version:"", url:"https://ragabyoushkv-cpu.github.io/Youssef-Raga/"},
+    {name:"القرآن", type:"app", icon:"📖", description:"المصحف الشريف كامل تقرأ وتسمع براحتك، ومعاه أذكار الصباح والمساء، ومواقيت الصلاة والقبلة والأذان، من غير إعلانات ولا حاجات تشتتك. الأذكار والمواقيت بتشتغل من غير نت.", version:"", url:"https://ragabyoushkv-cpu.github.io/Youssef-Ragab/"},
+    {name:"لعبة الأسئلة", type:"game", icon:"🎮", description:"لعبة أسئلة سريعة على منهج تانية ثانوي أزهري، والأسئلة كلها من بنك تطبيق المعلّم (٢١٠٥ سؤال في ١٢ مادة). اكتب اسمك، جاوب أسرع من زمايلك، واعرف مين الأول في دقايق.", version:"", url:"https://ragabyoushkv-cpu.github.io/Youssef-Raga/game.html"}
   ];
   const grid=document.getElementById("grid"), search=document.getElementById("search"), empty=document.getElementById("empty");
   let active="all";
@@ -114,7 +126,12 @@
       <div class="cardtop"><span class="tag">${p.type==="game"?"لعبة":"تطبيق"}</span><span class="version">${p.version||""}</span></div>
       <h3>${p.name}</h3><p>${p.description}</p>
       <div class="cardfoot"><span class="version">YOUSSEF RAGA</span>
-      ${p.url?`<a class="download" href="${p.url}" target="_blank" rel="noopener">افتح</a>`:`<button class="download" disabled style="opacity:.55;cursor:not-allowed">قريبًا</button>`}</div>
+      ${p.url?`<a class="download" href="${p.url}" target="_blank" rel="noopener">تثبيت</a>`:`<button class="download" disabled style="opacity:.55;cursor:not-allowed">قريبًا</button>`}</div>
+      <div class="cardmeta">
+        ${p.url?`<span class="cardhint">ثبّت التطبيق ↗</span>`:`<span></span>`}
+        <!-- [مؤقت] قول رأيك: بيفتح واتساب برسالة فيها اسم التطبيق. امسح السطر ده لما تتضاف التعليقات الحقيقية -->
+        <a class="review" href="https://wa.me/201141839518?text=${encodeURIComponent("رأيي في "+(p.type==="game"?"":"تطبيق ")+p.name+": ")}" target="_blank" rel="noopener">قول رأيك</a>
+      </div>
     </article>`).join("");
     empty.style.display=list.length?"none":"block";
   }
