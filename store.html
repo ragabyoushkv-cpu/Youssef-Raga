@@ -22,7 +22,6 @@
     .logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--purple),var(--pink));box-shadow:0 6px 25px #9b5cff55;font-size:19px}
     .brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:3px}
     nav{display:flex;gap:22px;color:#d4cbe2;font-size:14px}nav a:hover{color:#c79bff}
-    .hero{padding:78px 0 56px;display:grid;grid-template-columns:1.2fr .8fr;gap:34px;align-items:center}
     .eyebrow{display:inline-flex;gap:8px;align-items:center;color:#d7baff;background:#a45cff18;border:1px solid #a45cff55;padding:8px 13px;border-radius:99px;font-size:12px}
     h1{font-size:clamp(36px,6vw,66px);line-height:1.12;margin:20px 0 14px;letter-spacing:-1.5px}
     h1 span{background:linear-gradient(90deg,#c59aff,#ef8bff);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -31,13 +30,7 @@
     .btn{border:0;border-radius:13px;padding:13px 20px;font-weight:700;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
     .primary{background:linear-gradient(100deg,var(--purple),var(--pink));color:white;box-shadow:0 8px 28px #9b5cff44}
     .secondary{background:#ffffff0b;border:1px solid var(--line);color:#eee6fa}
-    .hero-art{min-height:290px;border:1px solid #ffffff18;border-radius:30px;background:linear-gradient(145deg,#24143d,#100d1c 65%);display:grid;place-items:center;position:relative;overflow:hidden}
-    .hero-art:before,.hero-art:after{content:"";position:absolute;border-radius:50%;filter:blur(2px)}
-    .hero-art:before{width:230px;height:230px;background:#a34cff33;top:-75px;left:-50px}
-    .hero-art:after{width:180px;height:180px;background:#e45cff22;bottom:-80px;right:-30px}
-    .orbit{width:190px;height:190px;border:1px solid #c99cff66;border-radius:50%;display:grid;place-items:center;transform:rotate(-18deg);box-shadow:0 0 70px #9b5cff22}
-    .orbit b{font-size:54px;background:linear-gradient(140deg,#d9b8ff,#9a4eff);color:transparent;background-clip:text;transform:rotate(18deg)}
-    .art-label{position:absolute;bottom:25px;color:#d8c6f3;font-size:12px;letter-spacing:3px}
+
     .section{padding:32px 0 60px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:22px}
     h2{font-size:25px;margin:0 0 7px}.sub{color:var(--muted);font-size:13px}
     .tools{display:flex;gap:10px;flex-wrap:wrap}.search{background:#130f1d;border:1px solid var(--line);border-radius:12px;padding:11px 14px;color:white;min-width:220px;outline:none}
@@ -71,8 +64,28 @@
     #disqus_thread{background:#fff;border-radius:14px;overflow:hidden;min-height:170px;padding:0 14px}
     .about{display:grid;grid-template-columns:1fr 1fr;gap:18px}.aboutbox{background:#151020;border:1px solid #ffffff12;border-radius:20px;padding:23px}.aboutbox p{color:var(--muted);line-height:1.9;font-size:14px}
     footer{border-top:1px solid #ffffff12;padding:25px 0;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    @media(max-width:760px){nav{display:none}.hero{grid-template-columns:1fr;padding-top:48px}.hero-art{min-height:220px}.grid{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}.orderform{grid-template-columns:1fr}.orderform .btn{grid-column:1/-1;justify-self:stretch}.commentsbox{padding:12px}#disqus_thread{border-radius:12px;min-height:150px}.section-head{align-items:start;flex-direction:column}}
-    @media(max-width:480px){.grid{grid-template-columns:1fr}.search{width:100%}.tools{width:100%}.hero{padding-bottom:35px}h1{font-size:39px}}
+    @media(max-width:760px){nav{display:none}.grid{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}.orderform{grid-template-columns:1fr}.orderform .btn{grid-column:1/-1;justify-self:stretch}.commentsbox{padding:12px}#disqus_thread{border-radius:12px;min-height:150px}.section-head{align-items:start;flex-direction:column}}
+    @media(max-width:480px){.grid{grid-template-columns:1fr}.search{width:100%}.tools{width:100%}h1{font-size:39px}}
+    .hero{position:relative;padding:88px 0 72px;text-align:center;overflow:hidden;isolation:isolate}
+    .hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+    .hero-inner .lead{margin:0 auto}
+    .hero .actions{justify-content:center}
+    .hero-dots{position:absolute;inset:-60px 0 0;z-index:0;background-image:radial-gradient(#b98bff2e 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:radial-gradient(ellipse 62% 58% at 50% 34%,#000 0%,transparent 76%);mask-image:radial-gradient(ellipse 62% 58% at 50% 34%,#000 0%,transparent 76%);pointer-events:none}
+    .hero-ring{position:absolute;z-index:0;top:-70px;left:50%;transform:translateX(-50%);width:min(620px,118vw);height:min(620px,118vw);border-radius:50%;border:1px solid #c79bff24;pointer-events:none}
+    .hero-ring:before,.hero-ring:after{content:"";position:absolute;border-radius:50%}
+    .hero-ring:before{inset:52px;border:1px solid #e08bff1f}
+    .hero-ring:after{inset:-1px;border-radius:50%;background:conic-gradient(from 0deg,#9b5cff00,#c79bff5c,#9b5cff00 42%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 1px),#000 0);mask:radial-gradient(farthest-side,transparent calc(100% - 1px),#000 0);animation:spin 26s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @media(prefers-reduced-motion:reduce){.hero-ring:after{animation:none}}
+    .hero-chips{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:34px}
+    .chip{font-size:12px;color:#dcc8ff;background:#a45cff14;border:1px solid #a45cff3d;border-radius:99px;padding:7px 15px}
+    .chip.ghost{color:#8f84a6;background:transparent;border-color:#ffffff14;letter-spacing:2px;font-size:10px}
+    @media(max-width:760px){
+      .hero{padding:58px 0 52px}
+      .hero-ring{top:-110px;width:min(460px,124vw);height:min(460px,124vw)}
+      .hero-chips{margin-top:26px;gap:7px}
+      .chip{padding:6px 12px;font-size:11px}
+    }
   </style>
 </head>
 <body>
@@ -88,13 +101,20 @@
 </header>
 <main>
   <section class="wrap hero" id="home">
-    <div>
+    <div class="hero-dots"></div>
+    <div class="hero-ring"></div>
+    <div class="hero-inner">
       <span class="eyebrow">✦ متجر المطوّر الرسمي</span>
       <h1>اكتشف عوالمي<br><span>من الألعاب والتطبيقات</span></h1>
       <p class="lead">كل مشاريعي في مكان واحد. تصفّح الألعاب والتطبيقات التي أطورها، واعرف تفاصيل كل مشروع وحمّله من رابطه الرسمي.</p>
       <div class="actions"><a class="btn primary" href="#store">استكشف المتجر　↓</a><a class="btn secondary" href="#about">اعرف المزيد</a></div>
+      <div class="hero-chips">
+        <span class="chip">ألعاب</span>
+        <span class="chip">تطبيقات</span>
+        <span class="chip">مشاريع</span>
+        <span class="chip ghost">PLAY • CREATE • INNOVATE</span>
+      </div>
     </div>
-    <div class="hero-art"><div class="orbit"><b>YR</b></div><div class="art-label">PLAY • CREATE • INNOVATE</div></div>
   </section>
 
   <section class="wrap section" id="store">
