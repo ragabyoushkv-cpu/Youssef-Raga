@@ -359,6 +359,20 @@ sup{font-size:.8em;vertical-align:super;line-height:0;padding:0 1.5px;letter-spa
 .rbtn{background:#0d2f27;border:1px solid #1d5346;color:#cfe8de;border-radius:10px;padding:6px 12px;font-size:13px;font-weight:700}
 .rbtn.on{background:#d8b46a;color:#08211c;border-color:#d8b46a}
 
+/* شريط تثبيت التطبيق */
+.instbar{display:flex;align-items:center;gap:10px;margin:10px 0 4px;padding:10px 12px;border-radius:16px;
+  background:linear-gradient(180deg,#0d3028,#081f19);border:1px solid var(--line2);box-shadow:0 10px 24px -18px #000}
+.instbar .ibico{width:34px;height:34px;flex:0 0 auto;border-radius:11px;display:grid;place-items:center;color:var(--gold2);
+  background:rgba(217,180,91,.14);border:1px solid var(--line2)}
+.instbar .ibtxt{display:flex;flex-direction:column;line-height:1.45;min-width:0;flex:1}
+.instbar .ibtxt b{font-size:14px;color:var(--gold2)}
+.instbar .ibtxt span{font-size:11.5px;color:var(--muted)}
+.instbar .ibbtn{flex:0 0 auto;border:0;border-radius:11px;padding:9px 14px;font-family:inherit;font-weight:800;font-size:13px;
+  color:#08211c;background:linear-gradient(180deg,var(--gold2),var(--gold));cursor:pointer}
+.instbar .ibbtn:active{transform:translateY(1px)}
+.instbar .ibx{flex:0 0 auto;background:none;border:0;color:var(--muted);padding:4px;cursor:pointer;line-height:0}
+@media(max-width:360px){.instbar .ibtxt span{display:none}}
+
 </style>
 </head>
 <body>
@@ -39713,6 +39727,31 @@ var TSAY = {
     'فإن عوّضه عن الهبة كلها بطل الرجوع في الكل قلّ أو كثر، ولو عن نصها فله الرجوع في الباقي، لأن المانع بيتقدر بقدره.',
     'والهبة بشرط العوض بيُراعى فيها حكم الهبة قبل القبض وحكم البيع بعده، رعاية للفظ والمعنى.',
     'وما يصحش الرجوع إلا بتراضيهما أو بحكم الحاكم، لأنه فصل مجتهد فيه، ولو هلكت بعد الحكم ما يضمنش لأنها أمانة.'
+  ],
+  /* ===== فقه: كتاب الغصب (fq14) ===== */
+  fq14l1: [
+    'الغصب لغة: أخذ الشيء ظلمًا. وشرعًا: أخذ مال متقوَّم محترم مملوك للغير بطريق التعدي.',
+    'أبو حنيفة وأبو يوسف اشترطوا إن المغصوب يقبل النقل والتحويل على وجه بيفوّت يد المالك، ومحمد ما اشترطش، والفرق يظهر في غصب العقار.',
+    'حرام، لأنه تصرف في مال الغير بغير رضاه، لقوله: لا تأكلوا أموالكم بينكم بالباطل، وحديث: كل المسلم على المسلم حرام دمه وعرضه وماله، وحديث: لا يحل مال امرئ مسلم إلا بطيب نفس.',
+    'ضربين: واحد ما يتعلقش بيه إثم وهو اللي بيحصل عن جهل، والتاني يتعلق بيه إثم وهو اللي بياخده على وجه التعدي فيأثم بأخذه وإمساكه.',
+    'لازم يرده في مكان غصبه، لحديث: على اليد ما أخذت حتى ترد، وحديث: إذا أخذ أحدكم عصا أخيه فليردها، ولأن القيمة بتتفاوت بتفاوت الأماكن.',
+    'فإن هلك وهو مثلي فعليه مثله، لقوله: فمن اعتدى عليكم فاعتدوا عليه بمثل ما اعتدى عليكم، وإن ما كانش مثليًا كالحيوان فعليه قيمته يوم غصبه.',
+    'القيمة بتجب يوم الغصب لأنه السبب، ولو نقص يضمن النقصان، والمثلي لو انقطع فقيمته يوم القضاء عند أبي حنيفة، وأبو يوسف: يوم الغصب، ومحمد: يوم الانقطاع.',
+    'لو ادعى الهلاك يحبسه الحاكم مدة يعلم إنها لو كانت باقية ظهرت، وبعدها يقضي عليه بالبدل، والقول في القيمة قول الغاصب مع يمينه، والبينة للمالك.',
+    'فإذا قُضي عليه بالقيمة ملكه مستندًا لوقت الغصب، وتسلم له الأكساب تبعًا، عشان ما يجتمعش البدل والمبدل في ملك واحد.',
+    'فإذا ظهرت العين وقيمتها أكتر وقد ضمنها بنكوله أو بالبينة أو بقول المالك سلمت للغاصب، وإن ضمنها بيمينه فالمالك بالخيار.',
+    'ويضمن النقص في العقار بفعله وما يضمنه لو هلك بلا فعله، ومحمد قال يضمن العقار بالغصب، وأما لو هدم البناء وحفر الأرض يضمن لأنه إتلاف.',
+    'فإن نقص بالزراعة يضمن النقصان وياخد رأس ماله ويتصدق بالفضل، وكده المودع والمستعير لو تصرفوا وربحوا، وأبو يوسف قال الفضل يطيب له.'
+  ],
+  fq14l2: [
+    'لو تغير بفعله لحد ما زال اسمه وأكتر منافعه ملكه وضمنه، كذبح الشاة وطبخها وطحن الحنطة وخبز الدقيق وجعل الحديد سيفًا، وما ينتفعش بيه لحد ما يؤدي بدله.',
+    'ومن خرق ثوب غيره فأبطل عامة منفعته ضمنه، فإن ضمّنه القيمة يترك الثوب للغاصب، ولو أمسكه يضمن النقصان، واليسير ما بيفوتش فيه منفعة.',
+    'ومن ذبح شاة غيره أو قطع يدها فالمالك بالخيار: يضمنه نقصها وياخدها، أو يسلمها ويضمنه قيمتها، وفي غير مأكول اللحم يضمن القيمة بقطع الطرف.',
+    'ومن بنى في أرض غيره أو غرس لازمه يقلعهم ويردها، لحديث: ليس لعرق ظالم حق، ولأنه شغل ملك الغير فلازم يفرغه.',
+    'ومن غصب ثوبًا فصبغه أو سويقًا فلتّه بسمن، فالمالك إن شاء ياخدهم ويرد زيادة الصبغ والسويق، وإن شاء ياخد قيمة الثوب أبيض ومثل السويق ويسلمهم.',
+    'زوائد الغصب أمانة، متصلة كالسمن أو منفصلة كالولد والثمرة، لأنه ما وردش عليها الغصب، ويضمنها بالتعدي أو بالمنع بعد الطلب.',
+    'ولو زادت قيمتها فعليه قيمتها يوم الغصب، ومنافع الغصب غير مضمونة استوفاها أو عطلها، ويضمن ما نقص باستعماله.',
+    'ومن استهلك خمر الذمي أو خنزيره فعليه قيمته، ولو كانوا لمسلم فما عليهش شيء، لحديث: اتركوهم وما يدينون، ولأنهم بيدينوا بماليتهم.'
   ]
 };
 
@@ -40015,6 +40054,19 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
       '<div class="brand"><span class="blogo">' + LOGO_MARK + '</span>' +
         '<span class="btxt"><b>' + APPNAME + '</b><span>الصف الثاني الثانوي الأزهري · ترم أول</span></span></div>' +
       '</header>';
+  }
+  /* ---------- شريط تثبيت التطبيق ---------- */
+  var INSTALL_EVT = null, INSTALL_OFF = false;
+  function installBar() {
+    if (!INSTALL_EVT || INSTALL_OFF) return '';
+    if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return '';
+    if (navigator.standalone) return '';
+    return '<div class="instbar" id="instbar">' +
+      '<span class="ibico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4 18.5h16"/></svg></span>' +
+      '<span class="ibtxt"><b>ثبّت التطبيق</b><span>خليه على الشاشة الرئيسية ويفتح من غير نت</span></span>' +
+      '<button class="ibbtn" data-install="1">تثبيت</button>' +
+      '<button class="ibx" data-install-close="1" aria-label="إغلاق"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>' +
+      '</div>';
   }
   function nav(active) {
     var items = [['#/', 'home', '\u2302', 'المواد'], ['#/scores', 'scores', '\u2605', 'درجاتي'], ['#/books', 'books', '\uD83D\uDCDA', 'الكتب']];
@@ -41128,12 +41180,20 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
     else if (p[0] === 'about') v = viewAbout();
     else v = viewHome();
 
-    app.innerHTML = topbar() + v.html + nav(v.active);
+    app.innerHTML = topbar() + installBar() + v.html + nav(v.active);
     document.body.setAttribute('data-route', p.join('/') || 'home');
     bind(p, v);
   }
 
   function bind(p) {
+    var ib = app.querySelector('[data-install]');
+    if (ib) ib.addEventListener('click', function () {
+      var ev = INSTALL_EVT; INSTALL_EVT = null; INSTALL_OFF = true;
+      if (ev) { try { ev.prompt(); } catch (err) {} }
+      render();
+    });
+    var ibx = app.querySelector('[data-install-close]');
+    if (ibx) ibx.addEventListener('click', function () { INSTALL_OFF = true; render(); });
     stopTick();
     gStop();
     if (!(p[0] === 'lesson' && p[2] === 'teacher')) tStop();
@@ -41277,6 +41337,13 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
       }, 1000);
     }
   }
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    INSTALL_EVT = e;
+    render();
+  });
+  window.addEventListener('appinstalled', function () { INSTALL_EVT = null; INSTALL_OFF = true; render(); });
 
   window.addEventListener('hashchange', function () {
     var p = route();
