@@ -121,6 +121,7 @@
           <label class="field"><span>لينك النسخة اللي في المتصفح</span><input id="f_web" type="text" dir="ltr"></label>
           <label class="field"><span>اسم زرار المتصفح</span><input id="f_webLabel" type="text"></label>
           <label class="field full"><span>الصور — لينك في كل سطر</span><textarea id="f_screenshots" dir="ltr" placeholder="assets/shots/moallem-1.webp"></textarea></label>
+          <label class="field full"><span>فيديو تعريفي (mp4) — سيبه فاضي لو لسه مفيش</span><input id="f_video" type="text" dir="ltr" placeholder="downloads/moallem-promo.mp4"></label>
         </div>
 
         <h2 style="font-size:15px;margin:18px 0 10px">سجل التحديثات</h2>
@@ -133,6 +134,39 @@
         </div>
       </div>
       <div id="noSel" class="panel"><p class="sub" style="margin:0">اختار تطبيق من القائمة، أو دوس «+ تطبيق جديد».</p></div>
+    </div>
+  </div>
+
+  <div class="panel" id="secPanel" style="margin-top:18px">
+    <h2 style="font-size:16px">أقسام المتجر</h2>
+    <p class="sub" style="margin:0 0 14px">تطبيق الأسبوع، الأخبار، خارطة الطريق، قريبًا، معرض الأعمال — كلها بتتخزن في نفس <code>apps.json</code>.</p>
+
+    <h3 style="font-size:14px;margin:14px 0 8px">تطبيق الأسبوع</h3>
+    <div class="row2">
+      <label class="field"><span>التطبيق</span><select id="w_slug"></select></label>
+      <label class="field"><span>بداية الأسبوع</span><input id="w_week" type="date"></label>
+      <label class="field full"><span>جملة تعريفية (اختياري)</span><input id="w_note" type="text"></label>
+    </div>
+
+    <h3 style="font-size:14px;margin:18px 0 8px">نشرة الأخبار</h3>
+    <div id="newsList"></div>
+    <button class="btn sm secondary" id="addNews" type="button">+ خبر</button>
+
+    <h3 style="font-size:14px;margin:18px 0 8px">خارطة الطريق</h3>
+    <div id="roadList"></div>
+    <button class="btn sm secondary" id="addRoad" type="button">+ بند</button>
+
+    <h3 style="font-size:14px;margin:18px 0 8px">قريبًا</h3>
+    <div id="soonList"></div>
+    <button class="btn sm secondary" id="addSoon" type="button">+ حاجة</button>
+
+    <h3 style="font-size:14px;margin:18px 0 8px">معرض الأعمال</h3>
+    <div id="projList"></div>
+    <button class="btn sm secondary" id="addProj" type="button">+ مشروع</button>
+
+    <div class="bar" style="margin:16px 0 0">
+      <button class="btn sm primary" id="saveSec" type="button">حفظ الأقسام</button>
+      <span class="sub" id="secMsg" style="margin:0"></span>
     </div>
   </div>
 </main>
@@ -153,6 +187,7 @@ async function load() {
   DATA.apps = DATA.apps || [];
   DATA.categories = DATA.categories || [];
   renderList();
+  renderSections();
   const sel = $('#f_category');
   sel.innerHTML = DATA.categories.map(c => `<option value="${esc(c.slug)}">${esc(c.name)}</option>`).join('');
   msg('البيانات اتحمّلت — ' + DATA.apps.length + ' تطبيق');
@@ -183,6 +218,7 @@ function select(i) {
   set('#f_features', (a.features || []).join('\n'));
   set('#f_icon', a.icon); set('#f_apk', a.apk); set('#f_web', a.web); set('#f_webLabel', a.webLabel);
   set('#f_screenshots', (a.screenshots || []).map(s => s.src).join('\n'));
+  set('#f_video', a.video || '');
   renderChangelog(a);
 }
 
@@ -224,6 +260,7 @@ function readForm() {
   a.webLabel = $('#f_webLabel').value.trim();
   a.screenshots = $('#f_screenshots').value.split('\n').map(s => s.trim()).filter(Boolean)
     .map(src => ({ src, alt: a.name + ' — صورة' }));
+  a.video = $('#f_video').value.trim();
   const ch = [];
   $$('.chrow').forEach(row => {
     const version = $('[data-ch="version"]', row).value.trim();
@@ -278,11 +315,174 @@ $('#addCh').onclick = () => {
   renderChangelog(a);
 };
 
+/* ---------------- أقسام المتجر: تطبيق الأسبوع، الأخبار، خارطة الطريق، قريبًا، الأعمال ---------------- */
+const uid = (pre) => pre + '-' + Date.now().toString(36) + Math.floor(Math.random() * 90 + 10);
+const secMsg = (t, ok = true) => { const e = $('#secMsg'); e.textContent = t; e.style.color = ok ? '#8ee6a8' : '#ff9d9d'; };
+
+function renderSections() {
+  const sel = $('#w_slug');
+  sel.innerHTML = DATA.apps.map(a => `<option value="${esc(a.slug)}">${esc(a.name)}</option>`).join('');
+  const w = DATA.weekly || {};
+  sel.value = w.slug || (DATA.apps[0] || {}).slug || '';
+  $('#w_week').value = w.weekOf || '';
+  $('#w_note').value = w.note || '';
+  renderNews(); renderRoad(); renderSoon(); renderProj();
+}
+
+function renderNews() {
+  const box = $('#newsList');
+  box.innerHTML = (DATA.news || []).map((n, i) => `
+    <div class="chrow" data-ni="${i}">
+      <input type="text" dir="ltr" value="${esc(n.tag || '')}" data-n="tag" placeholder="تحديث" aria-label="النوع">
+      <input type="date" value="${esc(n.date || '')}" data-n="date" aria-label="التاريخ">
+      <div>
+        <input type="text" value="${esc(n.title || '')}" data-n="title" placeholder="العنوان" aria-label="العنوان" style="margin-bottom:6px">
+        <textarea data-n="body" placeholder="النص" aria-label="النص">${esc(n.body || '')}</textarea>
+      </div>
+      <button class="btn sm ghost" type="button" data-deln="${i}" aria-label="حذف الخبر">✕</button>
+    </div>`).join('') || '<p class="sub" style="margin:0 0 8px">مفيش أخبار</p>';
+  $$('[data-deln]', box).forEach(b => b.onclick = () => { DATA.news.splice(+b.dataset.deln, 1); renderNews(); });
+}
+
+function renderRoad() {
+  const box = $('#roadList');
+  box.innerHTML = (DATA.roadmap || []).map((r, i) => `
+    <div class="chrow" data-ri="${i}">
+      <select data-r="status" aria-label="الحالة">
+        <option value="now"${r.status === 'now' ? ' selected' : ''}>شغال عليه</option>
+        <option value="next"${r.status === 'next' ? ' selected' : ''}>بعد كده</option>
+        <option value="done"${r.status === 'done' ? ' selected' : ''}>خلص</option>
+      </select>
+      <select data-r="app" aria-label="التطبيق">
+        <option value="">بدون تطبيق</option>
+        ${DATA.apps.map(a => `<option value="${esc(a.slug)}"${r.app === a.slug ? ' selected' : ''}>${esc(a.name)}</option>`).join('')}
+      </select>
+      <div>
+        <input type="text" value="${esc(r.title || '')}" data-r="title" placeholder="البند" aria-label="البند" style="margin-bottom:6px">
+        <input type="text" value="${esc(r.note || '')}" data-r="note" placeholder="تفاصيل قصيرة" aria-label="تفاصيل">
+      </div>
+      <button class="btn sm ghost" type="button" data-delr="${i}" aria-label="حذف البند">✕</button>
+    </div>`).join('') || '<p class="sub" style="margin:0 0 8px">مفيش بنود</p>';
+  $$('[data-delr]', box).forEach(b => b.onclick = () => { DATA.roadmap.splice(+b.dataset.delr, 1); renderRoad(); });
+}
+
+function renderSoon() {
+  const box = $('#soonList');
+  box.innerHTML = (DATA.soon || []).map((x, i) => `
+    <div class="chrow" data-si="${i}">
+      <input type="text" value="${esc(x.status || '')}" data-s="status" placeholder="شغال عليه" aria-label="الحالة">
+      <select data-s="kind" aria-label="النوع">
+        <option value="app"${x.kind === 'app' ? ' selected' : ''}>تطبيق</option>
+        <option value="game"${x.kind === 'game' ? ' selected' : ''}>لعبة</option>
+        <option value="site"${x.kind === 'site' ? ' selected' : ''}>موقع</option>
+      </select>
+      <div>
+        <input type="text" value="${esc(x.name || '')}" data-s="name" placeholder="الاسم" aria-label="الاسم" style="margin-bottom:6px">
+        <textarea data-s="desc" placeholder="الوصف" aria-label="الوصف">${esc(x.desc || '')}</textarea>
+      </div>
+      <button class="btn sm ghost" type="button" data-dels="${i}" aria-label="حذف الحاجة">✕</button>
+    </div>`).join('') || '<p class="sub" style="margin:0 0 8px">مفيش حاجة معلنة</p>';
+  $$('[data-dels]', box).forEach(b => b.onclick = () => { DATA.soon.splice(+b.dataset.dels, 1); renderSoon(); });
+}
+
+function renderProj() {
+  const box = $('#projList');
+  box.innerHTML = (DATA.projects || []).map((p, i) => `
+    <div class="note" style="margin-bottom:10px" data-pi="${i}">
+      <div class="row2">
+        <label class="field"><span>الاسم</span><input type="text" value="${esc(p.name || '')}" data-p="name"></label>
+        <label class="field"><span>الرابط (slug)</span><input type="text" dir="ltr" value="${esc(p.slug || '')}" data-p="slug"></label>
+        <label class="field"><span>النوع</span><input type="text" value="${esc(p.kind || '')}" data-p="kind" placeholder="موقع"></label>
+        <label class="field"><span>السنة</span><input type="text" dir="ltr" value="${esc(p.year || '')}" data-p="year"></label>
+        <label class="field"><span>الحالة</span><input type="text" value="${esc(p.status || '')}" data-p="status" placeholder="منشور"></label>
+        <label class="field"><span>لينك المشروع</span><input type="text" dir="ltr" value="${esc(p.link || '')}" data-p="link"></label>
+        <label class="field full"><span>وصف قصير</span><input type="text" value="${esc(p.desc || '')}" data-p="desc"></label>
+        <label class="field full"><span>الوصف الطويل</span><textarea data-p="long">${esc(p.long || '')}</textarea></label>
+        <label class="field full"><span>المميزات — سطر لكل واحدة</span><textarea data-p="features">${esc((p.features || []).join('\n'))}</textarea></label>
+        <label class="field full"><span>اللينك على جيت هاب</span><input type="text" dir="ltr" value="${esc(p.repo || '')}" data-p="repo"></label>
+        <label class="field full"><span>التقنيات — بينهم فاصلة</span><input type="text" dir="ltr" value="${esc((p.stack || []).join(', '))}" data-p="stack"></label>
+      </div>
+      <button class="btn sm ghost" type="button" data-delp="${i}">حذف المشروع</button>
+    </div>`).join('') || '<p class="sub" style="margin:0 0 8px">مفيش مشاريع</p>';
+  $$('[data-delp]', box).forEach(b => b.onclick = () => { DATA.projects.splice(+b.dataset.delp, 1); renderProj(); });
+}
+
+function readSections() {
+  DATA.weekly = {
+    slug: $('#w_slug').value,
+    weekOf: $('#w_week').value,
+    note: $('#w_note').value.trim()
+  };
+  const news = [];
+  $$('#newsList [data-ni]').forEach(row => {
+    const g = (k) => ($(`[data-n="${k}"]`, row) || {}).value || '';
+    const title = g('title').trim();
+    if (!title) return;
+    const i = +row.dataset.ni;
+    news.push({ id: (DATA.news[i] && DATA.news[i].id) || uid('n'), date: g('date'), tag: g('tag').trim() || 'خبر', title, body: g('body').trim() });
+  });
+  DATA.news = news;
+
+  const road = [];
+  $$('#roadList [data-ri]').forEach(row => {
+    const g = (k) => ($(`[data-r="${k}"]`, row) || {}).value || '';
+    const title = g('title').trim();
+    if (!title) return;
+    const i = +row.dataset.ri;
+    road.push({ id: (DATA.roadmap[i] && DATA.roadmap[i].id) || uid('r'), title, status: g('status'), note: g('note').trim(), app: g('app') });
+  });
+  DATA.roadmap = road;
+
+  const soon = [];
+  $$('#soonList [data-si]').forEach(row => {
+    const g = (k) => ($(`[data-s="${k}"]`, row) || {}).value || '';
+    const name = g('name').trim();
+    if (!name) return;
+    const i = +row.dataset.si;
+    soon.push({ id: (DATA.soon[i] && DATA.soon[i].id) || uid('s'), name, kind: g('kind'), desc: g('desc').trim(), status: g('status').trim() || 'قريبًا', eta: '' });
+  });
+  DATA.soon = soon;
+
+  const projs = [];
+  $$('#projList [data-pi]').forEach(block => {
+    const g = (k) => ($(`[data-p="${k}"]`, block) || {}).value || '';
+    const name = g('name').trim();
+    const slug = g('slug').trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
+    if (!name || !slug) return;
+    const i = +block.dataset.pi;
+    const old = DATA.projects[i] || {};
+    projs.push({
+      id: old.id || uid('p'), slug, name, kind: g('kind').trim() || 'مشروع', year: g('year').trim(),
+      status: g('status').trim(), desc: g('desc').trim(), long: g('long').trim(),
+      features: g('features').split('\n').map(x => x.trim()).filter(Boolean),
+      stack: g('stack').split(',').map(x => x.trim()).filter(Boolean),
+      link: g('link').trim(), repo: g('repo').trim(),
+      stages: old.stages || [], releases: old.releases || []
+    });
+  });
+  DATA.projects = projs;
+}
+
+$('#saveSec').onclick = () => {
+  readSections();
+  DATA.version = new Date().toISOString().slice(0, 10) + '.' + Date.now().toString().slice(-4);
+  DATA.site.updated = new Date().toISOString().slice(0, 10);
+  renderSections();
+  secMsg('اتحفظ في الذاكرة — نزّل الملف عشان يتنشر');
+  msg('فيه تعديلات مش متنزّلة');
+};
+
+$('#addNews').onclick = () => { DATA.news = DATA.news || []; DATA.news.unshift({ id: uid('n'), date: new Date().toISOString().slice(0, 10), tag: 'خبر', title: '', body: '' }); renderNews(); };
+$('#addRoad').onclick = () => { DATA.roadmap = DATA.roadmap || []; DATA.roadmap.unshift({ id: uid('r'), title: '', status: 'now', note: '', app: '' }); renderRoad(); };
+$('#addSoon').onclick = () => { DATA.soon = DATA.soon || []; DATA.soon.unshift({ id: uid('s'), name: '', kind: 'app', desc: '', status: 'شغال عليه', eta: '' }); renderSoon(); };
+$('#addProj').onclick = () => { DATA.projects = DATA.projects || []; DATA.projects.unshift({ id: uid('p'), slug: '', name: '', kind: 'موقع', year: String(new Date().getFullYear()), status: 'منشور', desc: '', long: '', features: [], stack: [], link: '', repo: '', stages: [], releases: [] }); renderProj(); };
+
 function payload() {
   return JSON.stringify(DATA, null, 2);
 }
 
 $('#exportBtn').onclick = () => {
+  try { readSections(); } catch {}
   const blob = new Blob([payload()], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);

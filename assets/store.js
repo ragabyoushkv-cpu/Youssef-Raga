@@ -4,7 +4,7 @@
    العدادات (تحميلات/مشاهدات/تقييم)، والتعليقات اللي بتتحمّل عند الطلب.
    ========================================================================== */
 
-import { esc, starsHtml, fmtNum, counterUrl, gridHtml, appDetailHtml } from './render.js';
+import { esc, starsHtml, fmtNum, fmtDate, counterUrl, gridHtml, appDetailHtml, published } from './render.js';
 
 const body = document.body;
 const PAGE = body.dataset.page || '';
@@ -387,6 +387,23 @@ function initDisqus() {
   }
 }
 
+/* ---------------- تشغيل فيديو المعاينة ---------------- */
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-video-play]');
+  if (!btn) return;
+  const box = btn.closest('[data-video-box]');
+  const v = box && box.querySelector('video');
+  if (!v) return;
+  v.muted = false;
+  box.classList.add('playing');
+  const p = v.play();
+  if (p && p.catch) p.catch(() => { v.muted = true; v.play().catch(() => {}); });
+});
+$$('[data-video-box] video').forEach(v => {
+  v.addEventListener('pause', () => { const b = v.closest('[data-video-box]'); if (b && v.currentTime === 0) b.classList.remove('playing'); });
+  v.addEventListener('play', () => { const b = v.closest('[data-video-box]'); if (b) b.classList.add('playing'); });
+});
+
 /* ---------------- كبّر الصور ---------------- */
 document.addEventListener('click', (e) => {
   const a = e.target.closest('[data-zoom]');
@@ -468,6 +485,125 @@ function initForms() {
   }
 }
 
+
+/* ---------------- المفضلة ---------------- */
+const FAVKEY = 'yr:favs';
+const favList = () => { try { const v = JSON.parse(localStorage.getItem(FAVKEY) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } };
+const favSave = (a) => { try { localStorage.setItem(FAVKEY, JSON.stringify(a)); } catch {} };
+
+function paintFavs() {
+  const list = favList();
+  $$('[data-fav]').forEach(b => {
+    const on = list.includes(b.dataset.fav);
+    b.setAttribute('aria-pressed', String(on));
+    b.classList.toggle('on', on);
+  });
+  $$('[data-fav-count]').forEach(c => {
+    c.hidden = !list.length;
+    c.textContent = String(list.length);
+  });
+}
+
+async function renderFavorites() {
+  const grid = document.getElementById('favGrid');
+  if (!grid) return;
+  const empty = document.getElementById('favEmpty');
+  let site;
+  try { site = await loadSite(); } catch { return; }
+  const list = favList();
+  const apps = published(site.apps).filter(a => list.includes(a.slug));
+  grid.innerHTML = apps.length ? gridHtml(apps, site.categories) : '';
+  if (empty) empty.classList.toggle('show', apps.length === 0);
+  paintFavs();
+}
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-fav]');
+  if (!b) return;
+  e.preventDefault();
+  const slug = b.dataset.fav;
+  const list = favList();
+  const i = list.indexOf(slug);
+  if (i >= 0) { list.splice(i, 1); toast('اتشال من المفضلة'); }
+  else { list.push(slug); toast('اتحفظ في المفضلة'); }
+  favSave(list);
+  paintFavs();
+  if (PAGE === 'favorites') renderFavorites();
+});
+
+/* ---------------- الإشعارات ---------------- */
+const SEENKEY = 'yr:notif-seen';
+
+function snapshotOf(site) {
+  const o = {};
+  published(site.apps).forEach(a => { o[a.slug] = { v: a.version || '', u: a.updated || '', n: a.name }; });
+  return o;
+}
+function readSeen() {
+  try { const raw = localStorage.getItem(SEENKEY); return raw ? JSON.parse(raw) : null; } catch { return null; }
+}
+function writeSeen(snap) { try { localStorage.setItem(SEENKEY, JSON.stringify(snap)); } catch {} }
+
+function diffOf(site, seen) {
+  const out = [];
+  published(site.apps).forEach(a => {
+    const s = seen[a.slug];
+    if (!s) out.push({ app: a, kind: 'new' });
+    else if (s.v !== (a.version || '') || s.u !== (a.updated || '')) out.push({ app: a, kind: 'update', from: s.v });
+  });
+  return out;
+}
+
+function paintBell(count) {
+  $$('[data-bell-count]').forEach(c => { c.hidden = !count; c.textContent = String(count); });
+}
+
+async function initNotifications() {
+  let site;
+  try { site = await loadSite(); } catch { return; }
+  const snap = snapshotOf(site);
+  const seen = readSeen();
+  const hasBell = !!$('[data-bell-count]');
+  const btn = $('#markRead');
+  if (btn) btn.addEventListener('click', () => {
+    writeSeen(snap);
+    paintBell(0);
+    renderNotifList(site, []);
+    toast('اتعلّم الكل كمقروء');
+  });
+  if (!seen) {
+    // أول زيارة: بنسجّل الوضع الحالي من غير ما نعمل إشعارات وهمية
+    writeSeen(snap);
+    paintBell(0);
+    if (PAGE === 'notifications') renderNotifList(site, []);
+    return;
+  }
+  const diff = diffOf(site, seen);
+  if (hasBell) paintBell(diff.length);
+  if (PAGE === 'notifications') renderNotifList(site, diff);
+}
+
+function renderNotifList(site, diff) {
+  const box = document.getElementById('notifList');
+  const empty = document.getElementById('notifEmpty');
+  if (!box) return;
+  box.innerHTML = diff.map(({ app, kind, from }) => `
+    <article class="updcard">
+      <img src="${esc(app.icon)}" alt="" width="56" height="56" loading="lazy" decoding="async">
+      <div>
+        <h3><a href="app-${esc(app.slug)}.html">${esc(app.name)}</a> <span class="pill">${kind === 'new' ? 'جديد' : 'تحديث'}</span></h3>
+        <div class="when">${esc(fmtDate(app.updated))}${kind === 'update' && from ? ` · الإصدار ${esc(from)} ← ${esc(app.version)}` : ` · الإصدار ${esc(app.version)}`}</div>
+        <p class="prose" style="margin-top:6px">${esc(app.tagline || app.description || '')}</p>
+      </div>
+    </article>`).join('');
+  if (empty) empty.classList.toggle('show', diff.length === 0);
+}
+
+/* ---------------- تشغيل المفضلة والإشعارات ---------------- */
+paintFavs();
+renderFavorites();
+initNotifications();
+
 /* ---------------- تشغيل ---------------- */
 (function main() {
   document.documentElement.dataset.js = 'on';
@@ -486,7 +622,7 @@ function initForms() {
       const slot = $('[data-app-slot]');
       if (slot && SLUG) {
         const app = (site.apps || []).find(a => a.slug === SLUG);
-        if (app) slot.innerHTML = appDetailHtml(app, { ...site.site, categories: site.categories, apps: site.apps });
+        if (app) slot.innerHTML = appDetailHtml(app, { ...site.site, categories: site.categories, apps: site.apps, roadmap: site.roadmap || [] });
       }
     }
     idle(async () => {

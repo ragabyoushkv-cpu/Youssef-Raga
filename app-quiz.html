@@ -24,12 +24,12 @@
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary">
 <link rel="alternate" type="application/atom+xml" title="تحديثات المتجر" href="updates.xml">
-<link rel="stylesheet" href="assets/store.css?v=2026-12-25.1">
-<script type="module" src="assets/store.js?v=2026-12-25.1"></script>
+<link rel="stylesheet" href="assets/store.css?v=2026-12-25.2">
+<script type="module" src="assets/store.js?v=2026-12-25.2"></script>
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"لعبة الأسئلة","description":"لعبة أسئلة على مواد المعلم. تختار المادة والمستوى، وتجاوب، وتشوف نتيجتك في الآخر. نسخة الويب بتفتح على طول من المتصفح من غير تحميل.","applicationCategory":"AndroidApplication","operatingSystem":"Android","softwareVersion":"1.0","fileSize":"297 KB","datePublished":"2026-12-23","url":"https://ragabyoushkv-cpu.github.io/Youssef-Raga/app-quiz.html","author":{"@type":"Person","name":"يوسف رجب"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}</script>
 </head>
-<body data-page="app" data-version="2026-12-25.1" data-slug="quiz">
+<body data-page="app" data-version="2026-12-25.2" data-slug="quiz">
 <a class="skip" href="#main">روح للمحتوى</a>
 <header class="site-head">
   <div class="wrap nav">
@@ -47,12 +47,20 @@
       <a href="applications.html" data-nav aria-current="page">التطبيقات</a>
       <a href="games.html" data-nav>الألعاب</a>
       <a href="updates.html" data-nav>التحديثات</a><span class="dot" aria-hidden="true"></span>
+      <a href="more.html" data-nav>المزيد</a>
       <a href="support.html" data-nav>الدعم</a>
-      <a href="developer.html" data-nav>عن المطور</a>
     </nav>
     <div class="head-actions">
       <a class="icon-btn" href="apps.html" aria-label="ابحث في المتجر">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </a>
+      <a class="icon-btn" href="favorites.html" aria-label="المفضلة" data-fav-link>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="m12 3.6 2.6 5.4 5.9.8-4.3 4.1 1.1 5.9-5.3-2.9-5.3 2.9 1.1-5.9L3.5 9.8l5.9-.8z"/></svg>
+        <span class="badge-dot" data-fav-count hidden>0</span>
+      </a>
+      <a class="icon-btn" href="notifications.html" aria-label="الإشعارات" data-bell>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 15.5V11a6 6 0 1 0-12 0v4.5L4.5 18h15L18 15.5Z"/><path d="M9.8 18a2.2 2.2 0 0 0 4.4 0"/></svg>
+        <span class="badge-dot" data-bell-count hidden>0</span>
       </a>
       <a class="btn sm primary" href="request.html">اطلب شغل</a>
     </div>
@@ -87,6 +95,9 @@
         <a class="btn primary" href="downloads/quiz-1.0.apk" download data-dlhit="quiz">تحميل APK (297 KB)
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4.5v10.4M12 15l4.2-4.2M12 15l-4.2-4.2M5.5 19.5h13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a class="btn secondary" href="game.html" target="_blank" rel="noopener">العب في المتصفح</a>
+        <button class="btn ghost" type="button" data-fav="quiz" aria-pressed="false" aria-label="ضيف لعبة الأسئلة للمفضلة">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.6 2.6 5.4 5.9.8-4.3 4.1 1.1 5.9-5.3-2.9-5.3 2.9 1.1-5.9L3.5 9.8l5.9-.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          المفضلة</button>
         <button class="btn ghost" type="button" data-share="لعبة الأسئلة" aria-label="شارك التطبيق">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.7 13.3l6.6 3.4M15.3 7.3L8.7 10.7M18 8.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM11 12a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM18 15.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
           شارك</button>
@@ -110,13 +121,15 @@
       </section>
 
       <section class="panel" id="updates">
-        <h2>سجل التحديثات</h2>
+        <h2>سجل الإصدارات</h2>
         <ol class="changelog">
     <li>
       <div class="ch-head"><b>الإصدار 1.0</b><time datetime="2026-12-23">23 ديسمبر 2026</time><span class="badge-new">آخر تحديث</span></div>
       <ul><li>أول إصدار — نسخة ويب (game.html) ونسخة APK.</li><li>3 مستويات صعوبة على أي مادة.</li></ul>
     </li></ol>
+        <p class="sub" style="margin-top:12px">عايز تعرف الجاي؟ شوف <a href="roadmap.html" style="color:#c79bff;text-decoration:underline">خارطة الطريق</a>.</p>
       </section>
+      
 
       <section class="panel" id="rate">
         <h2>قيّم التطبيق</h2>
@@ -189,8 +202,21 @@
           <li><a href="apps.html">المكتبة كاملة</a></li>
           <li><a href="applications.html">التطبيقات</a></li>
           <li><a href="games.html">الألعاب</a></li>
-          <li><a href="updates.html">آخر التحديثات</a></li>
+          <li><a href="soon.html">قريبًا</a></li>
+          <li><a href="updates.html">سجل الإصدارات</a></li>
           <li><a href="updates.xml">تابع التحديثات (RSS)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>اعرف أكتر</h4>
+        <ul>
+          <li><a href="news.html">نشرة الأخبار</a></li>
+          <li><a href="roadmap.html">خارطة الطريق</a></li>
+          <li><a href="portfolio.html">معرض أعمالي</a></li>
+          <li><a href="compare.html">قارن التطبيقات</a></li>
+          <li><a href="favorites.html">المفضلة</a></li>
+          <li><a href="notifications.html">الإشعارات</a></li>
+          <li><a href="help.html">مركز المساعدة</a></li>
         </ul>
       </div>
       <div>

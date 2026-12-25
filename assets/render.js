@@ -87,6 +87,9 @@ export function cardHtml(app, cats) {
       <h3>${esc(app.name)}</h3>
       <p class="carddesc">${esc(app.tagline || app.description)}</p>
     </a>
+    <button class="fav" type="button" data-fav="${esc(app.slug)}" aria-pressed="false" aria-label="ضيف ${esc(app.name)} للمفضلة" title="المفضلة">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.6 2.6 5.4 5.9.8-4.3 4.1 1.1 5.9-5.3-2.9-5.3 2.9 1.1-5.9L3.5 9.8l5.9-.8z"/></svg>
+    </button>
     <div class="cardmeta">
       <span class="rating-line" data-rating="${esc(app.slug)}">${starsHtml(base.sum, base.count)}<span class="rc">${base.count ? fmtNum(base.count) : ''}</span></span>
       <span class="dl-line" data-dl-line="${esc(app.slug)}"></span>
@@ -175,6 +178,9 @@ export function appDetailHtml(app, site) {
         ${app.apk ? `<a class="btn primary" href="${esc(app.apk)}" download data-dlhit="${esc(app.slug)}">تحميل APK (${esc(fmtBytes(app.sizeBytes))})
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4.5v10.4M12 15l4.2-4.2M12 15l-4.2-4.2M5.5 19.5h13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>` : ''}
         ${app.web ? `<a class="btn secondary" href="${esc(app.web)}" target="_blank" rel="noopener">${esc(app.webLabel || 'تثبيت في المتصفح')}</a>` : ''}
+        <button class="btn ghost" type="button" data-fav="${esc(app.slug)}" aria-pressed="false" aria-label="ضيف ${esc(app.name)} للمفضلة">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.6 2.6 5.4 5.9.8-4.3 4.1 1.1 5.9-5.3-2.9-5.3 2.9 1.1-5.9L3.5 9.8l5.9-.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          المفضلة</button>
         <button class="btn ghost" type="button" data-share="${esc(app.name)}" aria-label="شارك التطبيق">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.7 13.3l6.6 3.4M15.3 7.3L8.7 10.7M18 8.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM11 12a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM18 15.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
           شارك</button>
@@ -187,9 +193,16 @@ export function appDetailHtml(app, site) {
     </div>
   </section>
 
-  ${shots ? `<section class="section" style="padding:26px 0 6px">
-    <div class="section-head"><div><h2>${ICONS.camera} صور من التطبيق</h2><div class="sub">اسحب لليسار تشوف الباقي</div></div></div>
-    <div class="shots-wrap"><div class="shots">${shots}</div></div>
+  ${(shots || app.video) ? `<section class="section" style="padding:26px 0 6px">
+    <div class="section-head"><div><h2>${ICONS.camera} ${app.video ? 'فيديو وصور من التطبيق' : 'صور من التطبيق'}</h2><div class="sub">${app.video ? 'شوف التطبيق قبل ما تحمّله' : 'اسحب لليسار تشوف الباقي'}</div></div></div>
+    ${app.video ? `<div class="videobox" data-video-box>
+      <video muted loop playsinline controls preload="metadata" ${(app.screenshots || [])[0] ? `poster="${esc(app.screenshots[0].src)}"` : ''}><source src="${esc(app.video)}" type="video/mp4">المتصفح بتاعك مش بيدعم الفيديو — تقدر تحمّله من <a href="${esc(app.video)}">هنا</a>.</video>
+      <button class="videoplay" type="button" data-video-play aria-label="شغّل الفيديو التعريفي">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+        <span>شوف التطبيق شغال</span>
+      </button>
+    </div>` : ''}
+    ${shots ? `<div class="shots-wrap"><div class="shots">${shots}</div></div>` : ''}
   </section>` : ''}
 
   <div class="appbody">
@@ -201,9 +214,14 @@ export function appDetailHtml(app, site) {
       </section>
 
       <section class="panel" id="updates">
-        <h2>سجل التحديثات</h2>
+        <h2>سجل الإصدارات</h2>
         ${changelogHtml(app)}
+        <p class="sub" style="margin-top:12px">عايز تعرف الجاي؟ شوف <a href="roadmap.html" style="color:#c79bff;text-decoration:underline">خارطة الطريق</a>.</p>
       </section>
+      ${(() => { const rm = (site.roadmap || []).filter(r => r.app === app.slug && r.status !== 'done'); return rm.length ? `<section class="panel">
+        <h2>شغال عليه دلوقتي</h2>
+        <ul class="feats">${rm.map(r => `<li><b>${esc(r.title)}</b>${r.note ? ' — ' + esc(r.note) : ''}</li>`).join('')}</ul>
+      </section>` : ''; })()}
 
       <section class="panel" id="rate">
         <h2>قيّم التطبيق</h2>
@@ -279,3 +297,123 @@ export function updatesListHtml(site) {
 export const counterKey = (slug, kind) => `${slug}-${kind}`;
 export const counterUrl = (cfg, slug, kind, hit = false) =>
   `${cfg.base}/${hit ? 'hit' : 'get'}/${cfg.namespace}/${encodeURIComponent(counterKey(slug, kind))}`;
+
+/* ==========================================================================
+   أقسام جديدة: تطبيق الأسبوع، الأخبار، خارطة الطريق، قريبًا، الأعمال، المقارنة
+   ========================================================================== */
+
+const RM_LABEL = { done: 'خلص', now: 'شغال عليه', next: 'بعد كده' };
+
+/* ---------------- تطبيق الأسبوع ---------------- */
+export function weeklyPick(site) {
+  const w = site.weekly || {};
+  const pub = published(site.apps);
+  if (!pub.length) return null;
+  const app = pub.find(a => a.slug === w.slug) || pub[0];
+  return app ? { app, note: w.note || '', weekOf: w.weekOf || '' } : null;
+}
+
+export function weeklyHtml(site) {
+  const pick = weeklyPick(site);
+  if (!pick) return '';
+  const { app, note, weekOf } = pick;
+  const c = catOf(site.categories, app.category);
+  return `<section class="wrap section" style="padding-top:0">
+  <div class="weekly">
+    <div class="weekly-copy">
+      <span class="eyebrow">${ICONS.sparkle} تطبيق الأسبوع</span>
+      <h2><a href="app-${esc(app.slug)}.html">${esc(app.name)}</a></h2>
+      <p class="prose">${esc(note || app.tagline || app.description)}</p>
+      <div class="weekly-meta">
+        <span>${esc(c.name)}</span><span>·</span><span dir="ltr">${esc(fmtBytes(app.sizeBytes))}</span><span>·</span><span>إصدار <span dir="ltr">${esc(app.version || '—')}</span></span>
+        ${weekOf ? `<span>·</span><span>أسبوع ${esc(fmtDate(weekOf))}</span>` : ''}
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="app-${esc(app.slug)}.html">شوف التطبيق</a>
+        ${app.apk ? `<a class="btn secondary" href="${esc(app.apk)}" download data-dlhit="${esc(app.slug)}">تحميل APK</a>` : ''}
+      </div>
+    </div>
+    <a class="weekly-icon" href="app-${esc(app.slug)}.html" aria-label="${esc(app.name)}">
+      <img src="${esc(app.icon)}" alt="أيقونة ${esc(app.name)}" width="150" height="150" loading="lazy" decoding="async">
+    </a>
+  </div>
+</section>`;
+}
+
+/* ---------------- الأخبار ---------------- */
+export function newsCardsHtml(items, limit = 0) {
+  const list = (items || []).slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  const use = limit ? list.slice(0, limit) : list;
+  if (!use.length) return '';
+  return `<div class="news">${use.map(n => `
+    <article class="newscard">
+      <div class="news-head"><span class="pill">${esc(n.tag || 'خبر')}</span><time datetime="${esc(n.date)}">${esc(fmtDate(n.date))}</time></div>
+      <h3>${esc(n.title)}</h3>
+      <p class="prose">${esc(n.body)}</p>
+    </article>`).join('')}</div>`;
+}
+
+/* ---------------- خارطة الطريق ---------------- */
+export function roadmapHtml(items) {
+  const list = items || [];
+  if (!list.length) return '<p class="prose">مفيش حاجات معلنة دلوقتي.</p>';
+  const order = { now: 0, next: 1, done: 2 };
+  const sorted = list.slice().sort((a, b) => (order[a.status] ?? 9) - (order[b.status] ?? 9));
+  return `<ol class="roadmap">${sorted.map(r => `
+    <li class="rm ${esc(r.status || 'next')}">
+      <span class="rm-dot" aria-hidden="true"></span>
+      <div>
+        <div class="rm-head"><b>${esc(r.title)}</b><span class="pill ${esc(r.status || 'next')}">${esc(RM_LABEL[r.status] || 'بعد كده')}</span></div>
+        ${r.note ? `<p class="prose">${esc(r.note)}</p>` : ''}
+        ${r.app ? `<a class="sub" href="app-${esc(r.app)}.html" style="color:#c79bff">شوف التطبيق ←</a>` : ''}
+      </div>
+    </li>`).join('')}</ol>`;
+}
+
+/* ---------------- قريبًا ---------------- */
+export function soonCardsHtml(items) {
+  const list = items || [];
+  if (!list.length) return '<div class="empty show"><b>مفيش حاجة معلنة دلوقتي</b>أول ما يبقى فيه حاجة شغال عليها هتلاقيها هنا.</div>';
+  return `<div class="grid">${list.map(s => `
+    <article class="card sooncard">
+      <div class="soonbadge">${esc(s.status || 'قريبًا')}</div>
+      <h3>${esc(s.name)}</h3>
+      <p class="carddesc">${esc(s.desc || '')}</p>
+      <div class="cardmeta"><span class="pill">${esc(s.kind === 'game' ? 'لعبة' : s.kind === 'site' ? 'موقع' : 'تطبيق')}</span>${s.eta ? `<span class="sub">${esc(s.eta)}</span>` : ''}</div>
+    </article>`).join('')}</div>`;
+}
+
+/* ---------------- معرض الأعمال ---------------- */
+export function projectCardsHtml(projects) {
+  const list = projects || [];
+  if (!list.length) return '<p class="prose">مفيش مشاريع تانية مسجّلة لسه.</p>';
+  return `<div class="grid">${list.map(p => `
+    <a class="card projcard" href="project-${esc(p.slug)}.html">
+      <div class="cardtop"><span class="tag">${esc(p.kind || 'مشروع')}</span><span class="pill">${esc(p.status || '')}</span></div>
+      <h3>${esc(p.name)}</h3>
+      <p class="carddesc">${esc(p.desc || '')}</p>
+      <div class="cardmeta"><span class="sub">${esc(p.year || '')}</span>${(p.stack || []).length ? `<span class="sub">${esc((p.stack || []).slice(0, 3).join(' · '))}</span>` : ''}</div>
+    </a>`).join('')}</div>`;
+}
+
+/* ---------------- المقارنة ---------------- */
+export function compareTableHtml(site) {
+  const apps = published(site.apps);
+  if (apps.length < 2) return '<p class="prose">محتاج تطبيقين على الأقل عشان تعمل مقارنة.</p>';
+  const row = (label, fn) => `<tr><th scope="row">${esc(label)}</th>${apps.map(a => `<td>${fn(a)}</td>`).join('')}</tr>`;
+  const maxFeat = Math.max(...apps.map(a => (a.features || []).length), 0);
+  return `<div class="cmp-wrap"><table class="cmp">
+    <thead><tr><th scope="col">الخاصية</th>${apps.map(a => `<th scope="col"><a href="app-${esc(a.slug)}.html"><img src="${esc(a.icon)}" alt="" width="44" height="44" loading="lazy"><span>${esc(a.name)}</span></a></th>`).join('')}</tr></thead>
+    <tbody>
+      ${row('النوع', a => esc(typeLabel(a.type)))}
+      ${row('التصنيف', a => esc(catOf(site.categories, a.category).name))}
+      ${row('الحجم', a => `<span dir="ltr">${esc(fmtBytes(a.sizeBytes))}</span>`)}
+      ${row('الإصدار', a => `<span dir="ltr">${esc(a.version || '—')}</span>`)}
+      ${row('آخر تحديث', a => esc(fmtDate(a.updated)))}
+      ${row('عدد المميزات', a => String((a.features || []).length))}
+      ${row('تحميل APK', a => a.apk ? `<a class="btn sm primary" href="${esc(a.apk)}" download data-dlhit="${esc(a.slug)}">تحميل</a>` : '<span class="sub">—</span>')}
+      ${row('في المتصفح', a => a.web ? `<a class="btn sm secondary" href="${esc(a.web)}" target="_blank" rel="noopener">افتح</a>` : '<span class="sub">—</span>')}
+      ${Array.from({ length: maxFeat }, (_, i) => row('ميزة ' + (i + 1), a => (a.features || [])[i] ? esc(a.features[i]) : '<span class="sub">—</span>')).join('')}
+    </tbody>
+  </table></div>`;
+}
