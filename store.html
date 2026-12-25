@@ -1,368 +1,248 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#05030a">
-  <link rel="manifest" href="store.webmanifest">
-  <link rel="icon" type="image/svg+xml" href="store-icon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="store-favicon-32.png">
-  <link rel="icon" type="image/png" sizes="48x48" href="store-favicon-48.png">
-  <link rel="apple-touch-icon" href="store-apple-touch-icon.png">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="متجر يوسف رجب">
-  <meta name="description" content="صفحة يوسف رجب: كل تطبيقاتي وألعابي في مكان واحد، من غير تسجيل حساب. دوس «تحميل APK» ينزّل التطبيق ويتثبت على تليفونك ويفتح لوحده من غير كروم، أو «تثبيت» يفتحه من المتصفح.">
-  <meta property="og:title" content="YR — متجر التطبيقات والألعاب">
-  <meta property="og:description" content="صفحة يوسف رجب: كل تطبيقاتي وألعابي في مكان واحد، من غير تسجيل حساب. دوس «تحميل APK» ينزّل التطبيق ويتثبت على تليفونك ويفتح لوحده من غير كروم، أو «تثبيت» يفتحه من المتصفح.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://ragabyoushkv-cpu.github.io/Youssef-Raga/store.html">
-  <meta property="og:locale" content="ar_EG">
-  <meta name="twitter:card" content="summary">
-  <title>YR STORE</title>
-  <style>
-    :root{--bg:#090711;--panel:#141020;--panel2:#1b152b;--purple:#9b5cff;--pink:#d65cff;--text:#f7f3ff;--muted:#aaa0bd;--line:#302542}
-    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 80% -10%,#32165b 0,transparent 38%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
-    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
-    header{position:sticky;top:0;z-index:5;background:#0b0812dd;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12}
-    .nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-    .brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:2px;font-size:19px}
-    .logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#0a0714;border:1px solid #b06bff66;box-shadow:0 0 18px #7a2bff55,inset 0 0 14px #7a2bff33;font-size:19px}.logo svg{width:26px;height:26px;filter:drop-shadow(0 0 6px #b06bff88)}
-    .brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:3px}
-    nav{display:flex;gap:22px;color:#d4cbe2;font-size:14px}nav a:hover{color:#c79bff}
-    .eyebrow{display:inline-flex;gap:8px;align-items:center;color:#d7baff;background:#a45cff18;border:1px solid #a45cff55;padding:8px 13px;border-radius:99px;font-size:12px}
-    h1{font-size:clamp(36px,6vw,66px);line-height:1.12;margin:20px 0 14px;letter-spacing:-1.5px}
-    h1 span{background:linear-gradient(90deg,#c59aff,#ef8bff);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .lead{color:var(--muted);line-height:1.9;max-width:570px;font-size:16px}
-    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-    .btn{border:0;border-radius:13px;padding:13px 20px;font-weight:700;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-    .primary{background:linear-gradient(100deg,var(--purple),var(--pink));color:white;box-shadow:0 8px 28px #9b5cff44}
-    .secondary{background:#ffffff0b;border:1px solid var(--line);color:#eee6fa}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#05030a">
+<title>YR STORE</title>
+<meta name="description" content="ألعاب وتطبيقات — تحميل مباشر، من غير حساب ولا تسجيل.">
+<link rel="canonical" href="https://ragabyoushkv-cpu.github.io/Youssef-Raga/store.html">
 
-    .section{padding:32px 0 60px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:22px}
-    h2{font-size:25px;margin:0 0 7px}.sub{color:var(--muted);font-size:13px}
-    .tools{display:flex;gap:10px;flex-wrap:wrap}.search{background:#130f1d;border:1px solid var(--line);border-radius:12px;padding:11px 14px;color:white;min-width:220px;outline:none}
-    .filters{display:flex;gap:8px;margin:18px 0 22px;flex-wrap:wrap}.filter{background:#171222;border:1px solid var(--line);color:#cfc4df;border-radius:99px;padding:8px 15px;cursor:pointer}.filter.active{background:#9b5cff25;border-color:#a45cff;color:#e3caff}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .card{background:linear-gradient(155deg,#1a1428,#100d18);border:1px solid #ffffff12;border-radius:20px;padding:17px;transition:.2s;display:flex;flex-direction:column}
-    .card:hover{transform:translateY(-4px);border-color:#a45cff88;box-shadow:0 15px 35px #0005}
-    .appicon{position:relative;height:145px;border-radius:15px;background:linear-gradient(135deg,#37205b,#171126);display:grid;place-items:center;font-size:42px;margin-bottom:15px;border:1px solid #ffffff12}
-    .applogo{position:absolute;inset:0;margin:auto;width:96px;height:96px;border-radius:24px;background:#0a0714;box-shadow:0 12px 28px #0008,0 0 0 1px #ffffff1f}
-    .cardtop{display:flex;justify-content:space-between;align-items:center;gap:8px}.tag{font-size:11px;color:#d8baff;background:#9b5cff20;padding:5px 9px;border-radius:99px}
-    .card h3{margin:12px 0 7px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.7;min-height:44px;flex:1}
-    .cardfoot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px}.version{font-size:11px;color:#887e9b}
-    .download{background:linear-gradient(135deg,#9b5cff,#c65cff);color:#fff;border:0;border-radius:11px;padding:10px 14px;font-weight:800;cursor:pointer;font-family:inherit;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:1;box-shadow:0 6px 18px #9b5cff33;transition:.18s}
-    .download:hover{filter:brightness(1.1);transform:translateY(-1px)}
-    .download:disabled{cursor:progress;filter:none;transform:none;opacity:.92}
-    .install{background:#ffffff0a;color:#e6d9ff;border:1px solid var(--line);border-radius:11px;padding:10px 14px;font-weight:700;font-size:13px;flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.18s;text-align:center}
-    .install:hover{background:#ffffff14;border-color:#a45cff88;color:#fff}
-    .cardfoot{display:flex;align-items:stretch;gap:8px;margin-top:14px}
-    .dlnote{margin-top:9px;font-size:11px;line-height:1.8;color:#887e9b}
-    .dlnote b{color:#c9b6e6;font-weight:700}
-    .cardhint{font-size:11px;color:#887e9b}
-    .ic{width:15px;height:15px;flex:0 0 auto;display:block}
-    .cardmeta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
-    /* [مؤقت] زرار «قول رأيك» (واتساب) — امسح القاعدة دي وزرار .review من الكارت لما تركّب التعليقات الحقيقية */
-    .review{font-size:11px;color:#cfc4df;background:#ffffff08;border:1px solid var(--line);border-radius:99px;padding:5px 10px;white-space:nowrap}
-    .review:hover{color:#c79bff;border-color:#a45cff88}
-    .hint{color:var(--muted);font-size:13px;margin:9px 0 0;line-height:1.8;text-wrap:balance}
-    .empty{display:none;text-align:center;padding:35px;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
-    .orderform{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-    .field{display:flex;flex-direction:column;gap:7px;font-size:12px;color:#d4cbe2}
-    .field.full{grid-column:1/-1}
-    .field input,.field select,.field textarea{width:100%;background:#130f1d;border:1px solid var(--line);border-radius:12px;padding:11px 14px;color:white;font-family:inherit;font-size:13px;outline:none}
-    .field select option{background:#141020;color:var(--text)}
-    .field textarea{resize:vertical;min-height:112px;line-height:1.7}
-    .field input:focus,.field select:focus,.field textarea:focus{border-color:#a45cff}
-    .field ::placeholder{color:#7d7391}
-    .orderform .btn{justify-self:end;align-self:end;margin-top:2px}
-    .ordererr{display:none;grid-column:1/-1;color:var(--pink);font-size:12px;line-height:1.7;margin:0}
-    .commentsbox{padding:18px}
-    #disqus_thread{background:#fff;border-radius:14px;overflow:hidden;min-height:170px;padding:0 14px}
-    .about{display:grid;grid-template-columns:1fr 1fr;gap:18px}.aboutbox{background:#151020;border:1px solid #ffffff12;border-radius:20px;padding:23px}.aboutbox p{color:var(--muted);line-height:1.9;font-size:14px}
-    footer{border-top:1px solid #ffffff12;padding:25px 0;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    @media(max-width:760px){nav{display:none}.grid{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}.orderform{grid-template-columns:1fr}.orderform .btn{grid-column:1/-1;justify-self:stretch}.commentsbox{padding:12px}#disqus_thread{border-radius:12px;min-height:150px}.section-head{align-items:start;flex-direction:column}}
-    @media(max-width:480px){.grid{grid-template-columns:1fr}.search{width:100%}.tools{width:100%}h1{font-size:39px}}
-    .hero{position:relative;padding:74px 0 62px;text-align:center;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - 74px);min-height:calc(100svh - 74px)}
-    .hero-aurora{position:absolute;inset:-12% -12% 0;z-index:0;pointer-events:none;background:radial-gradient(38% 40% at 20% 24%,#7a2bff5c,transparent 72%),radial-gradient(34% 36% at 80% 20%,#ff2ea640,transparent 72%),radial-gradient(48% 44% at 50% 92%,#39e7ff26,transparent 74%);animation:aurora 18s ease-in-out infinite alternate}
-    @keyframes aurora{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(2%,2%,0) scale(1.1)}}
-    .hero h1 span{filter:drop-shadow(0 0 28px #b06bff66)}
-    .hero .primary{animation:ctaglow 3.4s ease-in-out infinite}
-    @keyframes ctaglow{0%,100%{box-shadow:0 8px 28px #9b5cff44}50%{box-shadow:0 12px 46px #b06bff99,0 0 0 1px #ffffff22}}
-    .hero-stats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:30px}
-    .stat{min-width:108px;background:#ffffff08;border:1px solid #ffffff14;border-radius:16px;padding:12px 18px;backdrop-filter:blur(6px)}
-    .stat b{display:block;font-size:23px;line-height:1.2;background:linear-gradient(180deg,#fff,#c9a6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .stat span{font-size:11px;color:#9d92b8;letter-spacing:.2px}
-    @media(prefers-reduced-motion:reduce){.hero-aurora,.hero .primary{animation:none}}
-    .hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
-    .hero-inner .lead{margin:0 auto}
-    .hero .actions{justify-content:center}
-    .hero-dots{position:absolute;inset:-60px 0 0;z-index:0;background-image:radial-gradient(#b98bff2e 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:radial-gradient(ellipse 62% 58% at 50% 34%,#000 0%,transparent 76%);mask-image:radial-gradient(ellipse 62% 58% at 50% 34%,#000 0%,transparent 76%);pointer-events:none}
-    .hero-ring{position:absolute;z-index:0;top:-70px;left:50%;transform:translateX(-50%);width:min(620px,118vw);height:min(620px,118vw);border-radius:50%;border:1px solid #c79bff24;pointer-events:none}
-    .hero-ring:before,.hero-ring:after{content:"";position:absolute;border-radius:50%}
-    .hero-ring:before{inset:52px;border:1px solid #e08bff1f}
-    .hero-ring:after{inset:-1px;border-radius:50%;background:conic-gradient(from 0deg,#9b5cff00,#c79bff5c,#9b5cff00 42%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 1px),#000 0);mask:radial-gradient(farthest-side,transparent calc(100% - 1px),#000 0);animation:spin 26s linear infinite}
-    @keyframes spin{to{transform:rotate(360deg)}}
-    @media(prefers-reduced-motion:reduce){.hero-ring:after{animation:none}}
-    .hero-chips{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:34px}
-    .chip{font-size:12px;color:#dcc8ff;background:#a45cff14;border:1px solid #a45cff3d;border-radius:99px;padding:7px 15px}
-    .chip.ghost{color:#8f84a6;background:transparent;border-color:#ffffff14;letter-spacing:2px;font-size:10px}
-    @media(max-width:760px){
-      .hero{padding:48px 0 44px;min-height:calc(100svh - 74px)}
-      .hero-ring{top:-110px;width:min(460px,124vw);height:min(460px,124vw)}
-      .hero-chips{margin-top:26px;gap:7px}
-      .chip{padding:6px 12px;font-size:11px}
-    }
-
-    /* ===== شاشة الدخلة — ستايل جيمينج (أسود ونيون) ===== */
-    #boot{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#05030a;overflow:hidden;transition:opacity .45s ease,visibility .45s ease}
-    #boot:before{content:"";position:absolute;inset:-15%;pointer-events:none;background:radial-gradient(circle at 50% 44%,#7a2bff40 0,transparent 52%),radial-gradient(circle at 12% 88%,#00e5ff24 0,transparent 42%),radial-gradient(circle at 88% 10%,#ff2ea624 0,transparent 42%)}
-    #boot:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#b06bff16 1px,transparent 1px),linear-gradient(90deg,#b06bff16 1px,transparent 1px);background-size:42px 42px;-webkit-mask-image:radial-gradient(ellipse 72% 62% at 50% 50%,#000 10%,transparent 78%);mask-image:radial-gradient(ellipse 72% 62% at 50% 50%,#000 10%,transparent 78%);animation:bootgrid 7s linear infinite}
-    @keyframes bootgrid{to{background-position:0 42px,42px 0}}
-    .boot-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:0 22px}
-    .boot-mark{width:110px;height:110px;border-radius:30px;display:grid;place-items:center;background:#0a0714;border:1px solid #b06bff66;box-shadow:0 0 0 1px #39e7ff1f,0 0 46px #7a2bff77,inset 0 0 26px #7a2bff40;animation:bootpulse 1.8s ease-in-out infinite}
-    .boot-mark svg{width:70px;height:70px;filter:drop-shadow(0 0 10px #b06bffaa)}
-    @keyframes bootpulse{0%,100%{transform:scale(1);box-shadow:0 0 0 1px #39e7ff1f,0 0 40px #7a2bff66,inset 0 0 26px #7a2bff33}50%{transform:scale(1.045);box-shadow:0 0 0 1px #39e7ff33,0 0 62px #b06bff99,inset 0 0 30px #7a2bff55}}
-    .boot-title{font-weight:900;font-size:clamp(40px,13vw,58px);letter-spacing:8px;margin-top:4px;background:linear-gradient(180deg,#fff 20%,#d9c6ff 65%,#9b6bff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px #b06bffcc) drop-shadow(0 0 40px #7a2bff88);animation:boottitle 1s cubic-bezier(.2,.8,.2,1) both}
-    @keyframes boottitle{from{letter-spacing:22px;opacity:0}to{letter-spacing:8px;opacity:1}}
-    .boot-sub{font-size:10px;letter-spacing:5px;color:#a397c9}
-    .boot-bar{width:min(232px,72vw);height:6px;border-radius:99px;background:#ffffff12;border:1px solid #ffffff14;overflow:hidden;margin-top:6px}
-    .boot-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#39e7ff,#b06bff,#ff2ea6);box-shadow:0 0 14px #b06bff;transition:width 1.05s cubic-bezier(.4,0,.2,1)}
-    .boot-note{font-size:11px;color:#8b80a8;letter-spacing:1px}
-    .boot-halo{position:absolute;width:330px;height:330px;border-radius:50%;background:conic-gradient(from 0deg,transparent,#39e7ff00 8%,#39e7ff99 22%,#b06bff00 42%,#ff2ea699 62%,#b06bff00 82%,transparent);filter:blur(16px);opacity:.5;animation:spin 9s linear infinite;pointer-events:none}
-    .boot-scan{position:absolute;left:0;right:0;height:110px;pointer-events:none;background:linear-gradient(180deg,transparent,#b06bff1a 44%,#39e7ff33 50%,#b06bff1a 56%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);animation:bootscan 5s ease-in-out infinite}
-    @keyframes bootscan{0%{transform:translateY(-180px)}100%{transform:translateY(105vh)}}
-    .boot-in{animation:bootin .75s cubic-bezier(.2,.8,.2,1) both}
-    @keyframes bootin{from{opacity:0;transform:translateY(16px) scale(.94);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
-    .boot-bar i{position:relative;overflow:hidden}
-    .boot-bar i:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#ffffffaa,transparent);animation:bootshine 1.2s linear infinite}
-    @keyframes bootshine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
-    #boot.done{opacity:0;visibility:hidden}
-    @media(prefers-reduced-motion:reduce){#boot:after,.boot-mark,.boot-halo,.boot-scan,.boot-in,.boot-title,.boot-bar i:after{animation:none!important}.boot-bar i{transition:width .3s linear}}
-  </style>
+<link rel="manifest" href="store.webmanifest">
+<link rel="icon" type="image/svg+xml" href="store-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="store-favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="store-favicon-48.png">
+<link rel="apple-touch-icon" href="store-apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="YR">
+<meta property="og:site_name" content="YR">
+<meta property="og:title" content="YR — متجر التطبيقات والألعاب">
+<meta property="og:description" content="ألعاب وتطبيقات — تحميل مباشر، من غير حساب ولا تسجيل.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ragabyoushkv-cpu.github.io/Youssef-Raga/store.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/atom+xml" title="تحديثات المتجر" href="updates.xml">
+<link rel="stylesheet" href="assets/store.css?v=2026-12-25.1">
+<script type="module" src="assets/store.js?v=2026-12-25.1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"تطبيقات المتجر","itemListElement":[{"@type":"ListItem","position":1,"name":"المعلم","url":"https://ragabyoushkv-cpu.github.io/Youssef-Raga/app-moallem.html"},{"@type":"ListItem","position":2,"name":"القرآن","url":"https://ragabyoushkv-cpu.github.io/Youssef-Raga/app-quran.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"YR","url":"https://ragabyoushkv-cpu.github.io/Youssef-Raga/store.html","inLanguage":"ar","author":{"@type":"Person","name":"يوسف رجب","url":"https://ragabyoushkv-cpu.github.io/Youssef-Raga/developer.html"}}</script>
 </head>
-<body>
-<noscript><style>#boot{display:none}</style></noscript>
-<div id="boot" role="status" aria-live="polite" aria-label="جاري فتح المتجر">
-  <div class="boot-halo"></div>
-  <div class="boot-scan"></div>
-  <div class="boot-in">
-    <div class="boot-mark"><svg viewBox="0 0 64 64" aria-hidden="true">  <defs>
-    <linearGradient id="ng" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#39e7ff"/><stop offset=".5" stop-color="#b06bff"/><stop offset="1" stop-color="#ff2ea6"/>
-    </linearGradient>
-    <filter id="gl" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-  </defs>
-  <g filter="url(#gl)" fill="#0b0716" stroke="url(#ng)" stroke-width="2.6">
-    <rect x="7" y="19" width="50" height="25" rx="12.5"/>
-    <circle cx="16.5" cy="42" r="9"/>
-    <circle cx="47.5" cy="42" r="9"/>
-  </g>
-  <g stroke="#39e7ff" stroke-width="2.6" stroke-linecap="round">
-    <path d="M21 27v8M17 31h8"/>
-  </g>
-  <circle cx="41" cy="27" r="2.2" fill="#ff2ea6"/><circle cx="47" cy="32" r="2.2" fill="#39e7ff"/>
-  <circle cx="35" cy="32" r="2.2" fill="#b06bff"/><circle cx="41" cy="37" r="2.2" fill="#ffd666"/>
-</svg></div>
-    <div class="boot-title">YR</div>
-    <div class="boot-sub">GAMES &amp; APPS STORE</div>
-    <div class="boot-bar"><i id="bootBar"></i></div>
-    <div class="boot-note">جاري الدخول للمتجر…</div>
-  </div>
-</div>
-<header>
+<body data-page="home" data-version="2026-12-25.1">
+<a class="skip" href="#main">روح للمحتوى</a>
+<header class="site-head">
   <div class="wrap nav">
-    <a class="brand" href="#">
-      <span class="logo"><svg viewBox="0 0 64 64" aria-hidden="true">  <defs>
-    <linearGradient id="ng" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#39e7ff"/><stop offset=".5" stop-color="#b06bff"/><stop offset="1" stop-color="#ff2ea6"/>
-    </linearGradient>
-    <filter id="gl" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-  </defs>
-  <g filter="url(#gl)" fill="#0b0716" stroke="url(#ng)" stroke-width="2.6">
-    <rect x="7" y="19" width="50" height="25" rx="12.5"/>
-    <circle cx="16.5" cy="42" r="9"/>
-    <circle cx="47.5" cy="42" r="9"/>
-  </g>
-  <g stroke="#39e7ff" stroke-width="2.6" stroke-linecap="round">
-    <path d="M21 27v8M17 31h8"/>
-  </g>
-  <circle cx="41" cy="27" r="2.2" fill="#ff2ea6"/><circle cx="47" cy="32" r="2.2" fill="#39e7ff"/>
-  <circle cx="35" cy="32" r="2.2" fill="#b06bff"/><circle cx="41" cy="37" r="2.2" fill="#ffd666"/>
-</svg></span>
-      <span>YR<small>GAMES & APPS STORE</small></span>
+    <a class="brand" href="store.html" aria-label="YR — الرئيسية">
+      <span class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><defs>
+<linearGradient id="ng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#39e7ff"/><stop offset=".5" stop-color="#b06bff"/><stop offset="1" stop-color="#ff2ea6"/></linearGradient>
+<filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<g filter="url(#gl)" fill="#0b0716" stroke="url(#ng)" stroke-width="2.6"><rect x="7" y="19" width="50" height="25" rx="12.5"/><circle cx="16.5" cy="42" r="9"/><circle cx="47.5" cy="42" r="9"/></g>
+<g stroke="#39e7ff" stroke-width="2.6" stroke-linecap="round"><path d="M21 27v8M17 31h8"/></g>
+<circle cx="41" cy="27" r="2.2" fill="#ff2ea6"/><circle cx="47" cy="32" r="2.2" fill="#39e7ff"/><circle cx="35" cy="32" r="2.2" fill="#b06bff"/><circle cx="41" cy="37" r="2.2" fill="#ffd666"/></svg></span>
+      <span>YR<small>GAMES &amp; APPS STORE</small></span>
     </a>
-    <nav><a href="#store">المتجر</a><a href="#about">عن المتجر</a></nav>
-    <a class="btn secondary" href="#store">تصفح أعمالي</a>
+    <nav class="nav-links" aria-label="التنقل الرئيسي">
+      <a href="store.html" data-nav aria-current="page">الرئيسية</a>
+      <a href="apps.html" data-nav>كل التطبيقات</a>
+      <a href="updates.html" data-nav>التحديثات</a><span class="dot" aria-hidden="true"></span>
+      <a href="developer.html" data-nav>عن المطور</a>
+      <a href="report.html" data-nav>إبلاغ</a>
+    </nav>
+    <div class="head-actions">
+      <a class="icon-btn" href="apps.html" aria-label="ابحث في المتجر">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </a>
+      <a class="btn sm primary" href="store.html#request">اطلب شغل</a>
+    </div>
   </div>
 </header>
-<main>
-  <section class="wrap hero" id="home">
-    <div class="hero-aurora"></div>
-    <div class="hero-dots"></div>
-    <div class="hero-ring"></div>
-    <div class="hero-inner">
-      <span class="eyebrow">✦ متجر المطوّر الرسمي</span>
-      <h1>اكتشف عوالمي<br><span>من الألعاب والتطبيقات</span></h1>
-      <p class="lead">كل مشاريعي في مكان واحد. تصفّح الألعاب والتطبيقات التي أطورها، ونزّل اللي يعجبك تطبيق حقيقي على تليفونك بضغطة، وافتحه من غير كروم.</p>
-      <div class="actions"><a class="btn primary" href="#store">استكشف المتجر　↓</a><a class="btn secondary" href="#about">اعرف المزيد</a></div>
-      <div class="hero-chips">
-        <span class="chip">ألعاب</span>
-        <span class="chip">تطبيقات</span>
-        <span class="chip">مشاريع</span>
-        <span class="chip ghost">PLAY • CREATE • INNOVATE</span>
-      </div>
-      <div class="hero-stats">
-        <div class="stat"><b>2</b><span>تطبيقات</span></div>
-        <div class="stat"><b>2.8</b><span>ميجا الحجم الكلي</span></div>
-        <div class="stat"><b>أوفلاين</b><span>بتشتغل من غير نت</span></div>
-      </div>
-    </div>
-  </section>
+<main id="main">
 
-  <section class="wrap section" id="store">
-    <div class="section-head">
-      <div><h2>مكتبتي</h2><div class="sub">تطبيقاتي المنشورة</div><p class="hint">«تحميل APK» بينزّل التطبيق نفسه ويتثبت على تليفونك ويفتح لوحده من غير كروم. «تثبيت» بيفتحه في المتصفح ويحطه على شاشتك الرئيسية.</p></div>
-      <div class="tools"><input class="search" id="search" type="search" placeholder="ابحث في مكتبتي..." aria-label="ابحث"></div>
+<section class="hero">
+  <div class="hero-aurora"></div><div class="hero-dots"></div><div class="hero-ring"></div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow">✦ متجر المطوّر الرسمي</span>
+    <h1>كل تطبيقاتي وألعابي<br><span>في متجر واحد</span></h1>
+    <p class="lead">حمّل التطبيق على تليفونك بضغطة، أو افتحه من المتصفح على طول — من غير حساب ولا تسجيل. كل تطبيق ليه صفحته وصوره وسجل تحديثاته.</p>
+    <div class="actions">
+      <a class="btn primary" href="apps.html">تصفح المتجر</a>
+      <a class="btn secondary" href="updates.html">آخر التحديثات</a>
     </div>
-    <div class="filters">
-      <button class="filter active" data-filter="all">الكل</button>
-      <button class="filter" data-filter="app">التطبيقات</button>
+    <div class="hero-chips">
+      <a class="chip" href="category-education.html">تعليمي</a><a class="chip" href="category-islamic.html">ديني</a><a class="chip" href="category-games.html">ألعاب</a>
     </div>
-    <div class="grid" id="grid"></div>
-    <noscript><div class="aboutbox" style="margin-top:6px">
-      <h2 style="font-size:20px">مكتبتي — بدون جافاسكريبت</h2>
-      <p style="margin:8px 0 0">الكروت بتترسم بالجافاسكريبت. من هنا تنزّل ملف التطبيق (APK) أو تفتحه على طول:</p>
-      <ul style="margin:12px 0 0;padding-inline-start:18px;color:#cfc4df;line-height:2.1;font-size:14px">
-        <li><a style="color:#c79bff;text-decoration:underline" href="https://ragabyoushkv-cpu.github.io/Youssef-Raga/downloads/moallem-1.0.apk" download>المعلم</a> — تطبيق · <span dir="ltr">1.57 MB</span> · <a style="color:#cfc4df;text-decoration:underline" href="https://ragabyoushkv-cpu.github.io/Youssef-Raga/">تثبيت</a></li>
-        <li><a style="color:#c79bff;text-decoration:underline" href="https://ragabyoushkv-cpu.github.io/Youssef-Raga/downloads/quran-1.0.apk" download>القرآن</a> — تطبيق · <span dir="ltr">1.24 MB</span> · <a style="color:#cfc4df;text-decoration:underline" href="https://ragabyoushkv-cpu.github.io/Youssef-Ragab/">تثبيت</a></li>
-              </ul>
-    </div></noscript>
-    <div class="empty" id="empty">مفيش نتائج مطابقة للبحث.</div>
-  </section>
+    <div class="hero-stats">
+      <div class="stat"><b>2</b><span>تطبيقات</span></div>
+      <div class="stat"><b dir="ltr">2.81 MB</b><span>الحجم الكلي</span></div>
+      <div class="stat"><b data-total-downloads>—</b><span>تحميل</span></div>
+    </div>
+  </div>
+</section>
 
-  <section class="wrap section" id="request">
-    <div class="section-head">
-      <div><h2>اطلب شغل</h2><div class="sub">اكتبلي عايز إيه، والطلب هيوصلني على واتساب على طول</div></div>
+<section class="wrap section">
+  <div class="section-head">
+    <div><h2><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg> جديد في المتجر</h2><div class="sub">آخر اللي نزل</div></div>
+    <a class="more" href="updates.html">كل التحديثات ←</a>
+  </div>
+  <div class="grid"><article class="card" data-slug="moallem" data-type="app" data-cat="education"
+    data-name="المعلم" data-search="المعلم مذاكرة تانية ثانوي أزهري درس درس، ومعاك مساعد بيشرحلك بالمصري. تطبيق مذاكرة الصف التاني الثانوي الأزهري. كل درس مقسوم خطوات صغيرة، ومعاك مساعد بيشرحلك بالمصري خطوة خطوة، وملخصات وامتحانات، ودرجاتك محفوظة. بيشتغل من غير نت بعد أول فتحة. تعليمي 16 مادة لتانية ثانوي أزهري — علمي وأدبي كل درس مقسوم خطوات صغيرة مع مساعد بيشرح بالمصري ملخصات وامتحانات على كل درس درجاتك وتقدمك محفوظين على تليفونك لعبة أسئلة على أي مادة بـ 3 مستويات صعوبة بيشتغل من غير نت بعد أول فتحة"
+    data-date="2026-12-25" data-dl="1648095">
+    <a class="card-main" href="app-moallem.html" aria-label="المعلم — تطبيق">
+      <div class="appicon"><img src="assets/icons/moallem.svg" alt="" width="96" height="96" loading="lazy" decoding="async"></div>
+      <div class="cardtop"><span class="tag ">تعليمي</span><span class="badge-new">جديد</span></div>
+      <h3>المعلم</h3>
+      <p class="carddesc">مذاكرة تانية ثانوي أزهري درس درس، ومعاك مساعد بيشرحلك بالمصري.</p>
+    </a>
+    <div class="cardmeta">
+      <span class="rating-line" data-rating="moallem"><span class="stars " role="img" aria-label="لسه مفيش تقييم"><span class="base">★★★★★</span><span class="fill" style="--pct:0.0%">★★★★★</span></span><span class="rc"></span></span>
+      <span class="dl-line" data-dl-line="moallem"></span>
     </div>
-    <div class="aboutbox orderbox">
-      <form class="orderform" id="orderForm" novalidate>
-        <label class="field"><span>اسمك</span><input id="ofName" type="text" maxlength="60" placeholder="اسمك (اختياري)" autocomplete="name"></label>
-        <label class="field"><span>نوع الشغل</span>
-          <select id="ofType">
-            <option value="تصميم">تصميم</option>
-            <option value="تطبيق">تطبيق</option>
-            <option value="موقع">موقع</option>
-            <option value="حاجة تانية">حاجة تانية</option>
-          </select>
-        </label>
-        <label class="field full"><span>تفاصيل الطلب</span><textarea id="ofDetails" maxlength="1000" placeholder="اكتبلي عايز إيه بالتفصيل: الفكرة، والمحتوى، وممكن لينكات تشبهك..."></textarea></label>
-        <label class="field"><span>الميزانية (اختياري)</span><input id="ofBudget" type="text" maxlength="60" placeholder="مثلاً ٢٠٠٠ جنيه"></label>
-        <p class="ordererr" id="ofErr"></p>
-        <button class="btn primary" type="submit">ابعت الطلب على واتساب</button>
-      </form>
+    <div class="cardfoot"><a class="download" href="downloads/moallem-1.0.apk" download data-dlhit="moallem">تحميل APK <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4.5v10.4M12 15l4.2-4.2M12 15l-4.2-4.2M5.5 19.5h13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="install" href="https://ragabyoushkv-cpu.github.io/Youssef-Raga/" target="_blank" rel="noopener">تثبيت</a></div>
+  </article>
+<article class="card" data-slug="quran" data-type="app" data-cat="islamic"
+    data-name="القرآن" data-search="القرآن المصحف كامل تقرأ وتسمع، ومعاه أذكار ومواقيت صلاة. المصحف الشريف كامل تقرأ وتسمع براحتك، ومعاه أذكار الصباح والمساء، ومواقيت الصلاة والقبلة والأذان، من غير إعلانات ولا حاجات تشتتك. الأذكار والمواقيت بتشتغل من غير نت. ديني المصحف كامل — 114 سورة، قراءة وسماع أكتر من قارئ تختار منهم أذكار الصباح والمساء وبعد الصلاة والنوم مواقيت الصلاة والقبلة والأذان راديو القرآن وقسم للتعليم والتسميع من غير إعلانات، والأذكار والمواقيت بتشتغل من غير نت"
+    data-date="2026-12-25" data-dl="1299935">
+    <a class="card-main" href="app-quran.html" aria-label="القرآن — تطبيق">
+      <div class="appicon"><img src="assets/icons/quran.png" alt="" width="96" height="96" loading="lazy" decoding="async"></div>
+      <div class="cardtop"><span class="tag ">ديني</span><span class="badge-new">جديد</span></div>
+      <h3>القرآن</h3>
+      <p class="carddesc">المصحف كامل تقرأ وتسمع، ومعاه أذكار ومواقيت صلاة.</p>
+    </a>
+    <div class="cardmeta">
+      <span class="rating-line" data-rating="quran"><span class="stars " role="img" aria-label="لسه مفيش تقييم"><span class="base">★★★★★</span><span class="fill" style="--pct:0.0%">★★★★★</span></span><span class="rc"></span></span>
+      <span class="dl-line" data-dl-line="quran"></span>
     </div>
-  </section>
+    <div class="cardfoot"><a class="download" href="downloads/quran-1.0.apk" download data-dlhit="quran">تحميل APK <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4.5v10.4M12 15l4.2-4.2M12 15l-4.2-4.2M5.5 19.5h13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="install" href="https://ragabyoushkv-cpu.github.io/Youssef-Ragab/" target="_blank" rel="noopener">تثبيت</a></div>
+  </article></div>
+</section>
 
-  <section class="wrap section" id="comments">
-    <div class="section-head">
-      <div><h2>التعليقات</h2><div class="sub">قول رأيك في التطبيقات، وكل حد داخل المتجر بيشوف تعليقاتك</div></div>
-    </div>
-    <div class="aboutbox commentsbox">
-      <div id="disqus_thread"></div>
-    </div>
-  </section>
+<section class="wrap section" style="padding-top:0">
+  <div class="section-head">
+    <div><h2><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M20.6 13.4 13 21a2 2 0 0 1-2.8 0L3 13.8V4h9.8l7.8 7.8a1.6 1.6 0 0 1 0 1.6Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 8h.01" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg> تصفح بالتصنيف</h2><div class="sub">اختار اللي يناسبك</div></div>
+  </div>
+  <div class="catgrid"><a class="catcard" href="category-education.html">
+      <span class="emo"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 5.2c2.4-.9 4.6-.9 8 0v13.6c-3.4-.9-5.6-.9-8 0z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 5.2c-2.4-.9-4.6-.9-8 0v13.6c3.4-.9 5.6-.9 8 0z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <b>تعليمي</b>
+      <span>تطبيقات مذاكرة ومناهج، معمولة على قد اللي محتاجه الطالب.</span>
+      <span class="n">1 تطبيق</span>
+    </a>
+<a class="catcard" href="category-islamic.html">
+      <span class="emo"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M5 20v-6.5a7 7 0 0 1 14 0V20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20h18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 4v2.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 14.5a2 2 0 0 1 2 2V20h-4v-3.5a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <b>ديني</b>
+      <span>القرآن والأذكار ومواقيت الصلاة.</span>
+      <span class="n">1 تطبيق</span>
+    </a>
+<a class="catcard" href="category-games.html">
+      <span class="emo"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M7.5 8h9a4.5 4.5 0 0 1 4.4 5.4l-.6 3A2.8 2.8 0 0 1 16 18l-1.6-1.6H9.6L8 18a2.8 2.8 0 0 1-4.3-1.6l-.6-3A4.5 4.5 0 0 1 7.5 8Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 11.5v2.4M6.3 12.7h2.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.6 12h.01M17.6 13.6h.01" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <b>ألعاب</b>
+      <span>ألعاب من صنعي — أسئلة وتحديات.</span>
+      <span class="n">قريبًا</span>
+    </a></div>
+</section>
 
-  <script>
-  var disqus_config = function () {
-    this.page.url = 'https://ragabyoushkv-cpu.github.io/Youssef-Raga/store.html';
-    this.page.identifier = 'youssef-raga-store';
-    this.language = 'ar';
-  };
-  (function () {
-    var d = document, s = d.createElement('script');
-    s.src = 'https://youssef-raga-store.disqus.com/embed.js';
-    s.setAttribute('data-timestamp', +new Date());
-    (d.head || d.body).appendChild(s);
-  })();
-  </script>
-
-  <section class="wrap section" id="about">
-    <div class="about">
-      <div class="aboutbox"><h2>عن Youssef Raga</h2><p>مساحة خاصة لعرض الألعاب والتطبيقات والمشاريع الرقمية التي أعمل عليها. يتم تحديث المتجر كلما تمت إضافة مشروع جديد.</p></div>
-      <div class="aboutbox"><h2>تحميل APK ولا تثبيت؟</h2><p>«تحميل APK» بينزّل ملف التطبيق الحقيقي، ويتثبت على تليفونك زي أي تطبيق، وبيفتح لوحده من غير كروم ولا شريط عنوان. أول مرة أندرويد هيسألك تسمح بالتثبيت من مصدر غير معروف، وبلاي بروتكت هيطلع تحذير لأنه مش من بلاي ستور — ده طبيعي، دوس «تثبيت على أي حال». «تثبيت» أسهل وأسرع: بيفتح التطبيق في المتصفح ويحطه على شاشتك الرئيسية من غير ما تنزّل حاجة. الاتنين من غير تسجيل حساب.</p></div>
+<section class="wrap section" style="padding-top:0">
+  <div class="section-head">
+    <div><h2><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 21c3.9 0 6.5-2.5 6.5-6 0-4.5-4.6-6.3-4-12-3 1.4-5 4.4-5 7 0 1.4.5 2.3.5 3 0 1-.7 1.6-1.5 1.6-1 0-1.6-.9-1.6-2.1C5 15 7.4 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg> الأكثر تحميلًا</h2><div class="sub">اللي الناس بتنزّله أكتر</div></div>
+    <a class="more" href="apps.html?sort=size">المكتبة كلها ←</a>
+  </div>
+  <div class="grid" id="top-grid"><article class="card" data-slug="moallem" data-type="app" data-cat="education"
+    data-name="المعلم" data-search="المعلم مذاكرة تانية ثانوي أزهري درس درس، ومعاك مساعد بيشرحلك بالمصري. تطبيق مذاكرة الصف التاني الثانوي الأزهري. كل درس مقسوم خطوات صغيرة، ومعاك مساعد بيشرحلك بالمصري خطوة خطوة، وملخصات وامتحانات، ودرجاتك محفوظة. بيشتغل من غير نت بعد أول فتحة. تعليمي 16 مادة لتانية ثانوي أزهري — علمي وأدبي كل درس مقسوم خطوات صغيرة مع مساعد بيشرح بالمصري ملخصات وامتحانات على كل درس درجاتك وتقدمك محفوظين على تليفونك لعبة أسئلة على أي مادة بـ 3 مستويات صعوبة بيشتغل من غير نت بعد أول فتحة"
+    data-date="2026-12-25" data-dl="1648095">
+    <a class="card-main" href="app-moallem.html" aria-label="المعلم — تطبيق">
+      <div class="appicon"><img src="assets/icons/moallem.svg" alt="" width="96" height="96" loading="lazy" decoding="async"></div>
+      <div class="cardtop"><span class="tag ">تعليمي</span><span class="badge-new">جديد</span></div>
+      <h3>المعلم</h3>
+      <p class="carddesc">مذاكرة تانية ثانوي أزهري درس درس، ومعاك مساعد بيشرحلك بالمصري.</p>
+    </a>
+    <div class="cardmeta">
+      <span class="rating-line" data-rating="moallem"><span class="stars " role="img" aria-label="لسه مفيش تقييم"><span class="base">★★★★★</span><span class="fill" style="--pct:0.0%">★★★★★</span></span><span class="rc"></span></span>
+      <span class="dl-line" data-dl-line="moallem"></span>
     </div>
-  </section>
+    <div class="cardfoot"><a class="download" href="downloads/moallem-1.0.apk" download data-dlhit="moallem">تحميل APK <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4.5v10.4M12 15l4.2-4.2M12 15l-4.2-4.2M5.5 19.5h13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="install" href="https://ragabyoushkv-cpu.github.io/Youssef-Raga/" target="_blank" rel="noopener">تثبيت</a></div>
+  </article>
+<article class="card" data-slug="quran" data-type="app" data-cat="islamic"
+    data-name="القرآن" data-search="القرآن المصحف كامل تقرأ وتسمع، ومعاه أذكار ومواقيت صلاة. المصحف الشريف كامل تقرأ وتسمع براحتك، ومعاه أذكار الصباح والمساء، ومواقيت الصلاة والقبلة والأذان، من غير إعلانات ولا حاجات تشتتك. الأذكار والمواقيت بتشتغل من غير نت. ديني المصحف كامل — 114 سورة، قراءة وسماع أكتر من قارئ تختار منهم أذكار الصباح والمساء وبعد الصلاة والنوم مواقيت الصلاة والقبلة والأذان راديو القرآن وقسم للتعليم والتسميع من غير إعلانات، والأذكار والمواقيت بتشتغل من غير نت"
+    data-date="2026-12-25" data-dl="1299935">
+    <a class="card-main" href="app-quran.html" aria-label="القرآن — تطبيق">
+      <div class="appicon"><img src="assets/icons/quran.png" alt="" width="96" height="96" loading="lazy" decoding="async"></div>
+      <div class="cardtop"><span class="tag ">ديني</span><span class="badge-new">جديد</span></div>
+      <h3>القرآن</h3>
+      <p class="carddesc">المصحف كامل تقرأ وتسمع، ومعاه أذكار ومواقيت صلاة.</p>
+    </a>
+    <div class="cardmeta">
+      <span class="rating-line" data-rating="quran"><span class="stars " role="img" aria-label="لسه مفيش تقييم"><span class="base">★★★★★</span><span class="fill" style="--pct:0.0%">★★★★★</span></span><span class="rc"></span></span>
+      <span class="dl-line" data-dl-line="quran"></span>
+    </div>
+    <div class="cardfoot"><a class="download" href="downloads/quran-1.0.apk" download data-dlhit="quran">تحميل APK <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4.5v10.4M12 15l4.2-4.2M12 15l-4.2-4.2M5.5 19.5h13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="install" href="https://ragabyoushkv-cpu.github.io/Youssef-Ragab/" target="_blank" rel="noopener">تثبيت</a></div>
+  </article></div>
+</section>
+
+<section class="wrap section" id="request">
+  <div class="section-head">
+    <div><h2><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-4.9a8.4 8.4 0 0 1-.9-3.9 8.4 8.4 0 0 1 8.4-8.4 8.4 8.4 0 0 1 8.6 8.4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg> اطلب شغل</h2><div class="sub">اكتبلي عايز إيه، والطلب هيوصلني على واتساب على طول</div></div>
+  </div>
+  <div class="panel">
+    <form class="form" id="orderForm" novalidate>
+      <label class="field"><span>اسمك</span><input id="ofName" type="text" maxlength="60" placeholder="اسمك (اختياري)" autocomplete="name"></label>
+      <label class="field"><span>نوع الشغل</span>
+        <select id="ofType"><option value="تصميم">تصميم</option><option value="تطبيق">تطبيق</option><option value="موقع">موقع</option><option value="حاجة تانية">حاجة تانية</option></select>
+      </label>
+      <label class="field full"><span>تفاصيل الطلب</span><textarea id="ofDetails" maxlength="1000" placeholder="اكتبلي عايز إيه بالتفصيل: الفكرة، والمحتوى، وممكن لينكات تشبهك..."></textarea></label>
+      <label class="field"><span>الميزانية (اختياري)</span><input id="ofBudget" type="text" maxlength="60" placeholder="مثلاً ٢٠٠٠ جنيه"></label>
+      <p class="formerr" id="ofErr"></p>
+      <button class="btn primary full" type="submit">ابعت الطلب على واتساب</button>
+    </form>
+  </div>
+</section>
+
+<section class="wrap section" id="about" style="padding-top:0">
+  <div class="panel" style="display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center">
+    <div>
+      <h2>عن المتجر</h2>
+      <p class="prose" style="margin-top:8px">مساحة أعرض فيها التطبيقات والألعاب اللي بعملها بنفسي. كل تطبيق ليه صفحة فيها صوره ووصفه وحجمه وإصداره وسجل تحديثاته، وتقدر تحمّله APK أو تفتحه من المتصفح. المتجر بيتحدث كل ما ينزل جديد.</p>
+    </div>
+    <a class="btn secondary" href="developer.html">عن المطور</a>
+  </div>
+</section>
 </main>
-<footer><div class="wrap foot"><span>© <span id="year"></span> YR STORE</span><span>صُنع بشغف ✦</span></div></footer>
-<script>
-  // أضف مشاريعك هنا: غيّر الاسم والوصف والرابط والنوع.
-  // اللوجو (logo) هو أيقونة التطبيق الحقيقية: المعلم و القرآن من icon-192.png في ريبوهاتهم، ولعبة الأسئلة من favicon بتاع game.html نفسه.
-  // الحجم (size) = حجم ملف الـAPK اللي بيترفع في downloads/، بتاريخ ٢٥ ديسمبر ٢٠٢٦، ١ ميجا = ١٠٤٨٥٧٦ بايت:
-  //   moallem-1.0.apk (1,648,095) · quran-1.0.apk (1,299,935) · quiz-1.0.apk (304,607)
-  // لازم تحدّثه بعد أي بناء جديد للـAPK.
-  // type: استخدم game للألعاب أو app للتطبيقات.
-  // apk = لينك ملف الـAPK في downloads/ · url = لينك التطبيق اللي بيشتغل من المتصفح (زرار تثبيت).
-  const projects = [
-    {name:"المعلم", type:"app", icon:"📚", size:"1.57 MB", logo:"https://ragabyoushkv-cpu.github.io/Youssef-Raga/icon-192.png", description:"تطبيق مذاكرة الصف التاني الثانوي الأزهري. كل درس مقسوم خطوات صغيرة، ومعاك مساعد بيشرحلك بالمصري خطوة خطوة، وملخصات وامتحانات، ودرجاتك محفوظة. بيشتغل من غير نت بعد أول فتحة.", version:"", url:"https://ragabyoushkv-cpu.github.io/Youssef-Raga/", apk:"https://ragabyoushkv-cpu.github.io/Youssef-Raga/downloads/moallem-1.0.apk"},
-    {name:"القرآن", type:"app", icon:"📖", size:"1.24 MB", logo:"https://ragabyoushkv-cpu.github.io/Youssef-Ragab/icon-192.png", description:"المصحف الشريف كامل تقرأ وتسمع براحتك، ومعاه أذكار الصباح والمساء، ومواقيت الصلاة والقبلة والأذان، من غير إعلانات ولا حاجات تشتتك. الأذكار والمواقيت بتشتغل من غير نت.", version:"", url:"https://ragabyoushkv-cpu.github.io/Youssef-Ragab/", apk:"https://ragabyoushkv-cpu.github.io/Youssef-Raga/downloads/quran-1.0.apk"},
-  ];
-  const grid=document.getElementById("grid"), search=document.getElementById("search"), empty=document.getElementById("empty");
-  let active="all";
-  function norm(s){return (s||"").toString().replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").toLowerCase().trim();}
-  function render(){
-    const q=norm(search.value);
-    const list=projects.filter(p=>(active==="all"||p.type===active)&&norm(`${p.name} ${p.description}`).includes(q));
-    grid.innerHTML=list.map(p=>`<article class="card">
-      <div class="appicon"><span class="appemoji">${p.icon||"✨"}</span>${p.logo?`<img class="applogo" src="${p.logo}" alt="" width="96" height="96" loading="lazy" decoding="async">`:""}</div>
-      <div class="cardtop"><span class="tag">${p.type==="game"?"لعبة":"تطبيق"}</span><span class="version" dir="ltr">${p.size||p.version||""}</span></div>
-      <h3>${p.name}</h3><p>${p.description}</p>
-      <div class="cardfoot">
-      ${p.apk?`<a class="download" href="${p.apk}" download>تحميل APK <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4.5v10.4M12 15l4.2-4.2M12 15l-4.2-4.2M5.5 19.5h13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`:`<button class="download" disabled style="opacity:.55;cursor:not-allowed">قريبًا</button>`}
-      ${p.url?`<a class="install" href="${p.url}" target="_blank" rel="noopener">تثبيت <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4.5h5.5V10M19.5 4.5 12 12M17.5 13.5V18a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 18V7.5A1.5 1.5 0 0 1 6 6h4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`:``}</div>
-      ${p.apk?`<div class="dlnote"><b>تحميل APK</b> (${p.size}) = تطبيق حقيقي بيتثبت على تليفونك ويفتح لوحده من غير كروم. <b>تثبيت</b> = يفتحه من المتصفح ويحطه على شاشتك الرئيسية.</div>`:``}
-      <div class="cardmeta">
-        <span class="version">YR</span>
-        <!-- [مؤقت] قول رأيك: بيفتح واتساب برسالة فيها اسم التطبيق. امسح السطر ده لما تتضاف التعليقات الحقيقية -->
-        <a class="review" href="https://wa.me/201141839518?text=${encodeURIComponent("رأيي في "+(p.type==="game"?"":"تطبيق ")+p.name+": ")}" target="_blank" rel="noopener">قول رأيك</a>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="store.html"><span class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><defs>
+<linearGradient id="ng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#39e7ff"/><stop offset=".5" stop-color="#b06bff"/><stop offset="1" stop-color="#ff2ea6"/></linearGradient>
+<filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<g filter="url(#gl)" fill="#0b0716" stroke="url(#ng)" stroke-width="2.6"><rect x="7" y="19" width="50" height="25" rx="12.5"/><circle cx="16.5" cy="42" r="9"/><circle cx="47.5" cy="42" r="9"/></g>
+<g stroke="#39e7ff" stroke-width="2.6" stroke-linecap="round"><path d="M21 27v8M17 31h8"/></g>
+<circle cx="41" cy="27" r="2.2" fill="#ff2ea6"/><circle cx="47" cy="32" r="2.2" fill="#39e7ff"/><circle cx="35" cy="32" r="2.2" fill="#b06bff"/><circle cx="41" cy="37" r="2.2" fill="#ffd666"/></svg></span><span>YR<small>GAMES &amp; APPS STORE</small></span></a>
+        <p style="margin-top:12px;line-height:1.9;max-width:320px">ألعاب وتطبيقات — تحميل مباشر، من غير حساب ولا تسجيل.</p>
       </div>
-    </article>`).join("");
-    empty.style.display=list.length?"none":"block";
-  }
-  document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");active=b.dataset.filter;render()}));
-  search.addEventListener("input",render);document.getElementById("year").textContent=new Date().getFullYear();render();
-
-  // فورم «اطلب شغل»: بيجمع اللي الزائر كتبه ويبعته على واتساب برسالة جاهزة.
-  const orderForm=document.getElementById("orderForm"),ofErr=document.getElementById("ofErr");
-  orderForm.addEventListener("submit",e=>{
-    e.preventDefault();
-    const name=document.getElementById("ofName").value.trim();
-    const type=document.getElementById("ofType").value;
-    const details=document.getElementById("ofDetails").value.trim();
-    const budget=document.getElementById("ofBudget").value.trim();
-    if(!details){ofErr.textContent="اكتبلي تفاصيل الطلب الأول عشان أقدر أرد عليك.";ofErr.style.display="block";document.getElementById("ofDetails").focus();return;}
-    ofErr.style.display="none";
-    const lines=["طلب شغل من المتجر","الاسم: "+(name||"بدون اسم"),"نوع الشغل: "+type,"التفاصيل: "+details];
-    if(budget)lines.push("الميزانية: "+budget);
-    window.open("https://wa.me/201141839518?text="+encodeURIComponent(lines.join("\n")),"_blank","noopener");
-  });
-
-  // شاشة الدخلة: بتتقفل لوحدها، أو بأي دوسة
-  (function(){
-    var b=document.getElementById('boot'); if(!b) return;
-    var bar=document.getElementById('bootBar');
-    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var hold=reduce?500:1450;
-    requestAnimationFrame(function(){ if(bar) bar.style.width='100%'; });
-    function close(){ if(b.classList.contains('done')) return; b.classList.add('done'); setTimeout(function(){ if(b.parentNode) b.parentNode.removeChild(b); },520); }
-    setTimeout(close,hold);
-    b.addEventListener('click',close);
-    b.addEventListener('touchstart',close,{passive:true});
-  })();
-</script>
+      <div>
+        <h4>المتجر</h4>
+        <ul>
+          <li><a href="apps.html">كل التطبيقات</a></li>
+          <li><a href="updates.html">آخر التحديثات</a></li>
+          <li><a href="updates.xml">تابع التحديثات (RSS)</a></li>
+          <li><a href="store.html#request">اطلب شغل</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>عن المتجر</h4>
+        <ul>
+          <li><a href="developer.html">عن المطوّر</a></li>
+          <li><a href="privacy.html">سياسة الخصوصية</a></li>
+          <li><a href="terms.html">شروط الاستخدام</a></li>
+          <li><a href="report.html">الإبلاغ عن مشكلة</a></li>
+          <li><a href="admin.html" rel="nofollow">لوحة التحكم</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 YR — كل الحقوق محفوظة</span>
+      <span>آخر تحديث للمتجر: 25 ديسمبر 2026 ✦ صُنع بشغف</span>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

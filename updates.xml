@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ar">
+  <title>YR — التحديثات</title>
+  <link href="https://ragabyoushkv-cpu.github.io/Youssef-Raga/updates.xml" rel="self"/>
+  <link href="https://ragabyoushkv-cpu.github.io/Youssef-Raga/store.html"/>
+  <updated>2026-12-25T00:00:00Z</updated>
+  <id>https://ragabyoushkv-cpu.github.io/Youssef-Raga/updates.xml</id>
+  <author><name>يوسف رجب</name></author>
+  <entry>
+    <title>المعلم — الإصدار 1.0</title>
+    <link href="https://ragabyoushkv-cpu.github.io/Youssef-Raga/app-moallem.html"/>
+    <id>https://ragabyoushkv-cpu.github.io/Youssef-Raga/app-moallem.html#1.0</id>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>أول إصدار على المتجر — ملف APK موقّع بيتثبت على أندرويد. · 16 مادة مقسومة دروس، مع مساعد بيشرح خطوة خطوة. · ملخصات وامتحانات ودرجات محفوظة على تليفونك. · لعبة أسئلة على أي مادة بـ 3 مستويات.</summary>
+  </entry>
+  <entry>
+    <title>القرآن — الإصدار 1.0</title>
+    <link href="https://ragabyoushkv-cpu.github.io/Youssef-Raga/app-quran.html"/>
+    <id>https://ragabyoushkv-cpu.github.io/Youssef-Raga/app-quran.html#1.0</id>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>أول إصدار على المتجر — ملف APK موقّع بيتثبت على أندرويد. · المصحف كامل قراءة وسماع بأكتر من قارئ. · أذكار الصباح والمساء وبعد الصلاة والنوم. · مواقيت الصلاة والقبلة والأذان.</summary>
+  </entry>
+</feed>

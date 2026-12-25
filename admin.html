@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة التحكم | YR</title>
+<link rel="icon" type="image/svg+xml" href="store-icon.svg">
+<link rel="stylesheet" href="assets/store.css?v=1">
+<style>
+  .adm{padding:26px 0 60px}
+  .adm h1{font-size:26px;margin:0 0 6px}
+  .field textarea{min-height:88px}
+  .field input[type="number"]{width:100%;background:#130f1d;border:1px solid var(--line);border-radius:12px;padding:11px 14px;color:#fff;font-family:inherit;font-size:13px}
+  .chipbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+  .ok{color:#8ee6a8}.bad{color:#ff9d9d}
+  .hidden-row{opacity:.55}
+</style>
+</head>
+<body data-page="admin">
+<header class="site-head">
+  <div class="wrap nav">
+    <a class="brand" href="store.html"><span>YR<small>ADMIN</small></span></a>
+    <div class="head-actions"><a class="btn sm secondary" href="store.html">المتجر</a></div>
+  </div>
+</header>
+
+<main class="wrap adm">
+  <h1>لوحة التحكم</h1>
+  <p class="sub">تعدّل التطبيقات هنا، وفي الآخر بتنزّل <b>apps.json</b> وترفعه على جيت هاب. المتجر بيقرأ منه كل حاجة: الكروت، الصفحات، التصنيفات، سجل التحديثات.</p>
+
+  <div class="note" style="margin:16px 0">
+    <b>إزاي النشر بيمشي؟</b>
+    <ol>
+      <li>عدّل اللي عايزه هنا، وفي الآخر دوس «تنزيل apps.json».</li>
+      <li>افتح الريبو على جيت هاب ← مجلد <code>data</code> ← «Add file» ← «Upload files» ← ارفع الملف الجديد فوق القديم ← Commit.</li>
+      <li>استنى دقيقة، وبعدين افتح المتجر. المتجر بيقرأ الملف على طول، فأي إضافة بتظهر للزوار فورًا (للي بيستخدم جافاسكريبت — يعني الكل تقريبًا).</li>
+      <li>لو عايز الصفحات الاستاتيكية (اللي بتشتغل من غير جافاسكريبت) تتحدث هي كمان، اطلب مني أعيد بناء الموقع وأبعتهولك ترفعه.</li>
+    </ol>
+  </div>
+
+  <div class="bar">
+    <button class="btn sm primary" id="addBtn" type="button">+ تطبيق جديد</button>
+    <button class="btn sm secondary" id="exportBtn" type="button">تنزيل apps.json</button>
+    <button class="btn sm secondary" id="copyBtn" type="button">نسخ JSON</button>
+    <button class="btn sm secondary" id="statsBtn" type="button">تحديث الأرقام</button>
+    <button class="btn sm secondary" id="checkBtn" type="button">افحص اللينكات</button>
+    <span class="sub" id="stateMsg" style="margin:0"></span>
+  </div>
+
+  <div class="admin-grid">
+    <div>
+      <div class="admin-list" id="list"></div>
+      <div class="panel" style="margin-top:12px">
+        <h2 style="font-size:14px">إحصائيات</h2>
+        <table class="tbl" id="statsTbl"><tbody><tr><td class="sub">دوس «تحديث الأرقام»</td></tr></tbody></table>
+      </div>
+      <div class="panel" style="margin-top:12px">
+        <h2 style="font-size:14px">حالة اللينكات</h2>
+        <table class="tbl" id="checkTbl"><tbody><tr><td class="sub">دوس «افحص اللينكات»</td></tr></tbody></table>
+      </div>
+    </div>
+
+    <div>
+      <div id="editor" class="panel" hidden>
+        <div class="bar">
+          <b id="edTitle" style="font-size:16px"></b>
+          <button class="btn sm secondary" id="delBtn" type="button" style="margin-inline-start:auto">حذف التطبيق</button>
+        </div>
+        <div class="row2">
+          <label class="field"><span>الاسم</span><input id="f_name" type="text"></label>
+          <label class="field"><span>الاسم الكامل</span><input id="f_fullName" type="text"></label>
+          <label class="field"><span>الرابط (slug) — بيبان في اسم الصفحة</span><input id="f_slug" type="text" dir="ltr" placeholder="moallem"></label>
+          <label class="field"><span>اسم الحزمة</span><input id="f_package" type="text" dir="ltr" placeholder="com.youssefraga.moallem"></label>
+          <label class="field"><span>النوع</span><select id="f_type"><option value="app">تطبيق</option><option value="game">لعبة</option></select></label>
+          <label class="field"><span>التصنيف</span><select id="f_category"></select></label>
+          <label class="field"><span>الإصدار</span><input id="f_version" type="text" dir="ltr" placeholder="1.0"></label>
+          <label class="field"><span>آخر تحديث</span><input id="f_updated" type="date"></label>
+          <label class="field"><span>الحجم (ميجا)</span><input id="f_sizeMB" type="number" step="0.01" dir="ltr" placeholder="1.57"></label>
+          <label class="field"><span>الحالة</span><select id="f_status"><option value="published">ظاهر في المتجر</option><option value="hidden">مخفي</option></select></label>
+          <label class="field full"><span>جملة قصيرة (بتظهر في الكارت)</span><input id="f_tagline" type="text"></label>
+          <label class="field full"><span>الوصف</span><textarea id="f_description"></textarea></label>
+          <label class="field full"><span>المميزات — سطر لكل ميزة</span><textarea id="f_features" placeholder="16 مادة&#10;ملخصات وامتحانات"></textarea></label>
+          <label class="field"><span>لينك الأيقونة</span><input id="f_icon" type="text" dir="ltr"></label>
+          <label class="field"><span>لينك APK</span><input id="f_apk" type="text" dir="ltr"></label>
+          <label class="field"><span>لينك النسخة اللي في المتصفح</span><input id="f_web" type="text" dir="ltr"></label>
+          <label class="field"><span>اسم زرار المتصفح</span><input id="f_webLabel" type="text"></label>
+          <label class="field full"><span>الصور — لينك في كل سطر</span><textarea id="f_screenshots" dir="ltr" placeholder="assets/shots/moallem-1.webp"></textarea></label>
+        </div>
+
+        <h2 style="font-size:15px;margin:18px 0 10px">سجل التحديثات</h2>
+        <div id="chList"></div>
+        <button class="btn sm secondary" id="addCh" type="button">+ إصدار</button>
+
+        <div class="bar" style="margin-top:18px">
+          <button class="btn sm primary" id="saveBtn" type="button">حفظ</button>
+          <span class="sub" id="saveMsg" style="margin:0"></span>
+        </div>
+      </div>
+      <div id="noSel" class="panel"><p class="sub" style="margin:0">اختار تطبيق من القائمة، أو دوس «+ تطبيق جديد».</p></div>
+    </div>
+  </div>
+</main>
+
+<script type="module">
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const CFG = { base: 'https://abacus.jasoncameron.dev', namespace: 'yrstore-v1' };
+let DATA = null, SEL = -1;
+
+const msg = (t, ok = true) => { const e = $('#stateMsg'); e.textContent = t; e.style.color = ok ? '#8ee6a8' : '#ff9d9d'; };
+const MB = (b) => ((Number(b) || 0) / 1048576);
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+async function load() {
+  const r = await fetch('data/apps.json', { cache: 'no-cache' });
+  DATA = await r.json();
+  DATA.apps = DATA.apps || [];
+  DATA.categories = DATA.categories || [];
+  renderList();
+  const sel = $('#f_category');
+  sel.innerHTML = DATA.categories.map(c => `<option value="${esc(c.slug)}">${esc(c.name)}</option>`).join('');
+  msg('البيانات اتحمّلت — ' + DATA.apps.length + ' تطبيق');
+}
+
+function renderList() {
+  $('#list').innerHTML = DATA.apps.map((a, i) => `
+    <button class="admin-item ${i === SEL ? 'sel' : ''}" data-i="${i}" type="button">
+      <img src="${esc(a.icon)}" alt="">
+      <span>${esc(a.name)}</span>
+      <span class="st ${a.status === 'published' ? '' : 'hidden'}">${a.status === 'published' ? 'ظاهر' : 'مخفي'}</span>
+    </button>`).join('') || '<p class="sub" style="padding:8px">مفيش تطبيقات</p>';
+  $$('.admin-item').forEach(b => b.onclick = () => select(+b.dataset.i));
+}
+
+function select(i) {
+  SEL = i;
+  const a = DATA.apps[i];
+  renderList();
+  $('#noSel').hidden = true;
+  $('#editor').hidden = false;
+  $('#edTitle').textContent = a.name;
+  const set = (id, v) => { const el = $(id); if (el) el.value = v ?? ''; };
+  set('#f_name', a.name); set('#f_fullName', a.fullName); set('#f_slug', a.slug); set('#f_package', a.package);
+  set('#f_type', a.type); set('#f_category', a.category); set('#f_version', a.version);
+  set('#f_updated', a.updated); set('#f_sizeMB', MB(a.sizeBytes).toFixed(2)); set('#f_status', a.status);
+  set('#f_tagline', a.tagline); set('#f_description', a.description);
+  set('#f_features', (a.features || []).join('\n'));
+  set('#f_icon', a.icon); set('#f_apk', a.apk); set('#f_web', a.web); set('#f_webLabel', a.webLabel);
+  set('#f_screenshots', (a.screenshots || []).map(s => s.src).join('\n'));
+  renderChangelog(a);
+}
+
+function renderChangelog(a) {
+  const box = $('#chList');
+  box.innerHTML = (a.changelog || []).map((r, i) => `
+    <div class="chrow" data-ci="${i}">
+      <input type="text" dir="ltr" value="${esc(r.version)}" data-ch="version" placeholder="1.0" aria-label="الإصدار">
+      <input type="date" value="${esc(r.date)}" data-ch="date" aria-label="التاريخ">
+      <textarea data-ch="notes" placeholder="سطر لكل تغيير">${esc((r.notes || []).join('\n'))}</textarea>
+      <button class="btn sm ghost" type="button" data-delch="${i}">✕</button>
+    </div>`).join('');
+  $$('[data-delch]', box).forEach(b => b.onclick = () => {
+    const i = +b.dataset.delch;
+    const app = DATA.apps[SEL];
+    app.changelog.splice(i, 1);
+    renderChangelog(app);
+  });
+}
+
+function readForm() {
+  const a = DATA.apps[SEL];
+  a.name = $('#f_name').value.trim();
+  a.fullName = $('#f_fullName').value.trim();
+  a.slug = $('#f_slug').value.trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
+  a.package = $('#f_package').value.trim();
+  a.type = $('#f_type').value;
+  a.category = $('#f_category').value;
+  a.version = $('#f_version').value.trim();
+  a.updated = $('#f_updated').value;
+  a.sizeBytes = Math.round((Number($('#f_sizeMB').value) || 0) * 1048576);
+  a.status = $('#f_status').value;
+  a.tagline = $('#f_tagline').value.trim();
+  a.description = $('#f_description').value.trim();
+  a.features = $('#f_features').value.split('\n').map(s => s.trim()).filter(Boolean);
+  a.icon = $('#f_icon').value.trim();
+  a.apk = $('#f_apk').value.trim();
+  a.web = $('#f_web').value.trim();
+  a.webLabel = $('#f_webLabel').value.trim();
+  a.screenshots = $('#f_screenshots').value.split('\n').map(s => s.trim()).filter(Boolean)
+    .map(src => ({ src, alt: a.name + ' — صورة' }));
+  const ch = [];
+  $$('.chrow').forEach(row => {
+    const version = $('[data-ch="version"]', row).value.trim();
+    const date = $('[data-ch="date"]', row).value;
+    const notes = $('[data-ch="notes"]', row).value.split('\n').map(s => s.trim()).filter(Boolean);
+    if (version) ch.push({ version, date, notes });
+  });
+  a.changelog = ch;
+  if (!a.ratingBase) a.ratingBase = { sum: 0, count: 0 };
+  return a;
+}
+
+$('#saveBtn').onclick = () => {
+  const a = readForm();
+  if (!a.slug || !a.name) { $('#saveMsg').textContent = 'الاسم والرابط لازم يكونوا موجودين'; $('#saveMsg').style.color = '#ff9d9d'; return; }
+  if (DATA.apps.filter(x => x.slug === a.slug).length > 1) { $('#saveMsg').textContent = 'في تطبيق تاني بنفس الرابط'; $('#saveMsg').style.color = '#ff9d9d'; return; }
+  DATA.version = new Date().toISOString().slice(0, 10) + '.' + Date.now().toString().slice(-4);
+  DATA.site.updated = new Date().toISOString().slice(0, 10);
+  renderList();
+  $('#saveMsg').textContent = 'اتحفظ في الذاكرة — نزّل الملف في الآخر';
+  $('#saveMsg').style.color = '#8ee6a8';
+  msg('فيه تعديلات مش متنزّلة');
+};
+
+$('#addBtn').onclick = () => {
+  const a = {
+    slug: 'app' + (DATA.apps.length + 1), name: 'تطبيق جديد', fullName: '', type: 'app',
+    category: (DATA.categories[0] || {}).slug || 'apps', package: '', version: '1.0', versionCode: 1,
+    updated: new Date().toISOString().slice(0, 10), sizeBytes: 0, icon: '', tagline: '', description: '',
+    features: [], screenshots: [], apk: '', web: '', webLabel: 'افتح في المتصفح', status: 'hidden',
+    featured: false, ratingBase: { sum: 0, count: 0 }, changelog: []
+  };
+  DATA.apps.push(a);
+  select(DATA.apps.length - 1);
+};
+
+$('#delBtn').onclick = () => {
+  const a = DATA.apps[SEL];
+  if (!confirm('تحذف «' + a.name + '» من الملف؟ (الملفات نفسها مش بتتمسح)')) return;
+  DATA.apps.splice(SEL, 1);
+  SEL = -1;
+  $('#editor').hidden = true;
+  $('#noSel').hidden = false;
+  renderList();
+  msg('اتشال — نزّل الملف عشان يتنشر');
+};
+
+$('#addCh').onclick = () => {
+  const a = DATA.apps[SEL];
+  a.changelog = a.changelog || [];
+  a.changelog.unshift({ version: '', date: new Date().toISOString().slice(0, 10), notes: [] });
+  renderChangelog(a);
+};
+
+function payload() {
+  return JSON.stringify(DATA, null, 2);
+}
+
+$('#exportBtn').onclick = () => {
+  const blob = new Blob([payload()], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'apps.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  msg('اتنزّل — ارفعه في مجلد data على جيت هاب');
+};
+
+$('#copyBtn').onclick = async () => {
+  try { await navigator.clipboard.writeText(payload()); msg('الـJSON اتنسخ'); }
+  catch { msg('المتصفح رفض النسخ — استخدم التنزيل', false); }
+};
+
+const get = async (slug, kind) => {
+  try {
+    const r = await fetch(`${CFG.base}/get/${CFG.namespace}/${slug}-${kind}`, { cache: 'no-store' });
+    const j = await r.json();
+    return Number(j && j.value) || 0;
+  } catch { return 0; }
+};
+
+$('#statsBtn').onclick = async () => {
+  const rows = [];
+  for (const a of DATA.apps) {
+    const [d, v, r1, r2, r3, r4, r5] = await Promise.all([
+      get(a.slug, 'downloads'), get(a.slug, 'views'),
+      get(a.slug, 'r1'), get(a.slug, 'r2'), get(a.slug, 'r3'), get(a.slug, 'r4'), get(a.slug, 'r5')
+    ]);
+    const c = r1 + r2 + r3 + r4 + r5;
+    const s = r1 + 2 * r2 + 3 * r3 + 4 * r4 + 5 * r5;
+    rows.push({ name: a.name, d, v, avg: c ? (s / c).toFixed(1) : '—', c });
+  }
+  $('#statsTbl').innerHTML = `<thead><tr><th>التطبيق</th><th>تحميل</th><th>مشاهدة</th><th>تقييم</th><th>عدد</th></tr></thead><tbody>
+    ${rows.map(r => `<tr><td>${esc(r.name)}</td><td dir="ltr">${r.d}</td><td dir="ltr">${r.v}</td><td dir="ltr">${r.avg}</td><td dir="ltr">${r.c}</td></tr>`).join('')}
+  </tbody>`;
+  msg('الأرقام اتحدثت');
+};
+
+$('#checkBtn').onclick = async () => {
+  const out = [];
+  for (const a of DATA.apps) {
+    for (const [label, url] of [['APK', a.apk], ['متصفح', a.web], ['أيقونة', a.icon]]) {
+      if (!url) { out.push([a.name, label, '—', 'فاضي']); continue; }
+      try {
+        const r = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+        out.push([a.name, label, url, r.ok ? 'شغال' : 'مش شغال (' + r.status + ')']);
+      } catch {
+        try { await fetch(url, { method: 'GET', mode: 'no-cors', cache: 'no-store' }); out.push([a.name, label, url, 'غالبًا شغال']); }
+        catch { out.push([a.name, label, url, 'مش شغال']); }
+      }
+    }
+  }
+  $('#checkTbl').innerHTML = `<tbody>${out.map(([n, l, u, s]) => `<tr><td>${esc(n)}</td><td>${esc(l)}</td><td class="${s === 'شغال' || s === 'غالبًا شغال' ? 'ok' : 'bad'}">${esc(s)}</td></tr>`).join('')}</tbody>`;
+};
+
+load().catch(e => msg('مش عارف أحمّل data/apps.json — ' + e.message, false));
+</script>
+</body>
+</html>

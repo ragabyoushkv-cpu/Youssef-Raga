@@ -1,0 +1,215 @@
+{
+  "version": "2026-12-25.1",
+  "site": {
+    "name": "YR",
+    "shortName": "YR",
+    "brand": "YR",
+    "tagline": "ألعاب وتطبيقات — تحميل مباشر، من غير حساب ولا تسجيل.",
+    "home": "store.html",
+    "baseUrl": "https://ragabyoushkv-cpu.github.io/Youssef-Raga/",
+    "lang": "ar",
+    "dir": "rtl",
+    "themeColor": "#05030a",
+    "updated": "2026-12-25",
+    "owner": {
+      "name": "يوسف رجب",
+      "nameEn": "Youssef Raga",
+      "whatsapp": "201141839518",
+      "whatsappText": "+20 114 183 9518",
+      "github": "https://github.com/ragabyoushkv-cpu",
+      "email": ""
+    },
+    "counters": {
+      "enabled": true,
+      "base": "https://abacus.jasoncameron.dev",
+      "namespace": "yrstore-v1"
+    },
+    "disqus": {
+      "enabled": true,
+      "shortname": "youssef-raga-store"
+    },
+    "title": "YR STORE",
+    "ogTitle": "YR — متجر التطبيقات والألعاب"
+  },
+  "categories": [
+    {
+      "slug": "education",
+      "name": "تعليمي",
+      "emoji": "📚",
+      "desc": "تطبيقات مذاكرة ومناهج، معمولة على قد اللي محتاجه الطالب.",
+      "hideWhenEmpty": false
+    },
+    {
+      "slug": "islamic",
+      "name": "ديني",
+      "emoji": "🕌",
+      "desc": "القرآن والأذكار ومواقيت الصلاة.",
+      "hideWhenEmpty": false
+    },
+    {
+      "slug": "games",
+      "name": "ألعاب",
+      "emoji": "🎮",
+      "desc": "ألعاب من صنعي — أسئلة وتحديات.",
+      "hideWhenEmpty": false
+    },
+    {
+      "slug": "tools",
+      "name": "أدوات",
+      "emoji": "🧰",
+      "desc": "حاجات صغيرة تسهّل يومك.",
+      "hideWhenEmpty": true
+    }
+  ],
+  "apps": [
+    {
+      "slug": "moallem",
+      "name": "المعلم",
+      "fullName": "المعلّم — فيزياء 2 ثانوي أزهري",
+      "type": "app",
+      "category": "education",
+      "package": "com.youssefraga.moallem",
+      "version": "1.0",
+      "versionCode": 1,
+      "updated": "2026-12-25",
+      "sizeBytes": 1648095,
+      "icon": "assets/icons/moallem.svg",
+      "tagline": "مذاكرة تانية ثانوي أزهري درس درس، ومعاك مساعد بيشرحلك بالمصري.",
+      "description": "تطبيق مذاكرة الصف التاني الثانوي الأزهري. كل درس مقسوم خطوات صغيرة، ومعاك مساعد بيشرحلك بالمصري خطوة خطوة، وملخصات وامتحانات، ودرجاتك محفوظة. بيشتغل من غير نت بعد أول فتحة.",
+      "features": [
+        "16 مادة لتانية ثانوي أزهري — علمي وأدبي",
+        "كل درس مقسوم خطوات صغيرة مع مساعد بيشرح بالمصري",
+        "ملخصات وامتحانات على كل درس",
+        "درجاتك وتقدمك محفوظين على تليفونك",
+        "لعبة أسئلة على أي مادة بـ 3 مستويات صعوبة",
+        "بيشتغل من غير نت بعد أول فتحة"
+      ],
+      "screenshots": [
+        {
+          "src": "assets/shots/moallem-1.webp",
+          "alt": "شاشة المواد في تطبيق المعلم"
+        },
+        {
+          "src": "assets/shots/moallem-2.webp",
+          "alt": "قايمة الدروس والفصول في تطبيق المعلم"
+        }
+      ],
+      "apk": "downloads/moallem-1.0.apk",
+      "web": "https://ragabyoushkv-cpu.github.io/Youssef-Raga/",
+      "webLabel": "افتح في المتصفح",
+      "status": "published",
+      "featured": true,
+      "ratingBase": {
+        "sum": 0,
+        "count": 0
+      },
+      "changelog": [
+        {
+          "version": "1.0",
+          "date": "2026-12-25",
+          "notes": [
+            "أول إصدار على المتجر — ملف APK موقّع بيتثبت على أندرويد.",
+            "16 مادة مقسومة دروس، مع مساعد بيشرح خطوة خطوة.",
+            "ملخصات وامتحانات ودرجات محفوظة على تليفونك.",
+            "لعبة أسئلة على أي مادة بـ 3 مستويات."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "quran",
+      "name": "القرآن",
+      "fullName": "نور القرآن",
+      "type": "app",
+      "category": "islamic",
+      "package": "com.youssefraga.quran",
+      "version": "1.0",
+      "versionCode": 1,
+      "updated": "2026-12-25",
+      "sizeBytes": 1299935,
+      "icon": "assets/icons/quran.png",
+      "tagline": "المصحف كامل تقرأ وتسمع، ومعاه أذكار ومواقيت صلاة.",
+      "description": "المصحف الشريف كامل تقرأ وتسمع براحتك، ومعاه أذكار الصباح والمساء، ومواقيت الصلاة والقبلة والأذان، من غير إعلانات ولا حاجات تشتتك. الأذكار والمواقيت بتشتغل من غير نت.",
+      "features": [
+        "المصحف كامل — 114 سورة، قراءة وسماع",
+        "أكتر من قارئ تختار منهم",
+        "أذكار الصباح والمساء وبعد الصلاة والنوم",
+        "مواقيت الصلاة والقبلة والأذان",
+        "راديو القرآن وقسم للتعليم والتسميع",
+        "من غير إعلانات، والأذكار والمواقيت بتشتغل من غير نت"
+      ],
+      "screenshots": [
+        {
+          "src": "assets/shots/quran-1.webp",
+          "alt": "الشاشة الرئيسية لتطبيق نور القرآن"
+        },
+        {
+          "src": "assets/shots/quran-2.webp",
+          "alt": "قايمة السور في تطبيق نور القرآن"
+        }
+      ],
+      "apk": "downloads/quran-1.0.apk",
+      "web": "https://ragabyoushkv-cpu.github.io/Youssef-Ragab/",
+      "webLabel": "افتح في المتصفح",
+      "status": "published",
+      "featured": true,
+      "ratingBase": {
+        "sum": 0,
+        "count": 0
+      },
+      "changelog": [
+        {
+          "version": "1.0",
+          "date": "2026-12-25",
+          "notes": [
+            "أول إصدار على المتجر — ملف APK موقّع بيتثبت على أندرويد.",
+            "المصحف كامل قراءة وسماع بأكتر من قارئ.",
+            "أذكار الصباح والمساء وبعد الصلاة والنوم.",
+            "مواقيت الصلاة والقبلة والأذان."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "quiz",
+      "name": "لعبة الأسئلة",
+      "fullName": "تحدي المعلّم — لعبة الأسئلة",
+      "type": "game",
+      "category": "games",
+      "package": "com.youssefraga.quiz",
+      "version": "1.0",
+      "versionCode": 1,
+      "updated": "2026-12-23",
+      "sizeBytes": 304607,
+      "icon": "assets/icons/quiz.png",
+      "tagline": "امتحن نفسك في أي مادة، 3 مستويات: سهل ومتوسط وصعب.",
+      "description": "لعبة أسئلة على مواد المعلم. تختار المادة والمستوى، وتجاوب، وتشوف نتيجتك في الآخر. نسخة الويب بتفتح على طول من المتصفح من غير تحميل.",
+      "features": [
+        "أسئلة على أي مادة من مواد المعلم",
+        "3 مستويات صعوبة: سهل، متوسط، صعب",
+        "نسخة ويب تفتح من المتصفح على طول",
+        "نسخة APK تتثبت على تليفونك"
+      ],
+      "screenshots": [],
+      "apk": "downloads/quiz-1.0.apk",
+      "web": "game.html",
+      "webLabel": "العب في المتصفح",
+      "status": "hidden",
+      "featured": false,
+      "ratingBase": {
+        "sum": 0,
+        "count": 0
+      },
+      "changelog": [
+        {
+          "version": "1.0",
+          "date": "2026-12-23",
+          "notes": [
+            "أول إصدار — نسخة ويب (game.html) ونسخة APK.",
+            "3 مستويات صعوبة على أي مادة."
+          ]
+        }
+      ]
+    }
+  ]
+}
