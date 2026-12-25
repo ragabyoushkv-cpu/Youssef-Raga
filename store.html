@@ -258,11 +258,14 @@
 <footer><div class="wrap foot"><span>© <span id="year"></span> YOUSSEF RAGA STORE</span><span>صُنع بشغف ✦</span></div></footer>
 <script>
   // أضف مشاريعك هنا: غيّر الاسم والوصف والرابط والنوع.
+  // الحجم (size) محسوب من الملفات الحية بتاريخ ٢٥ ديسمبر ٢٠٢٦، ١ ميجا = ١٠٤٨٥٧٦ بايت:
+  //   المعلم = Youssef-Raga/index.html (7,095,917) · القرآن = Youssef-Ragab/index.html (2,464,203) · لعبة الأسئلة = Youssef-Raga/game.html (923,318)
+  // لازم تحدّثه بعد أي بناء جديد للتطبيق.
   // type: استخدم game للألعاب أو app للتطبيقات.
   const projects = [
-    {name:"المعلم", type:"app", icon:"📚", description:"تطبيق مذاكرة الصف التاني الثانوي الأزهري. كل درس مقسوم خطوات صغيرة، ومعاك مساعد بيشرحلك بالمصري خطوة خطوة، وملخصات وامتحانات، ودرجاتك محفوظة. بيشتغل من غير نت بعد أول فتحة.", version:"", url:"https://ragabyoushkv-cpu.github.io/Youssef-Raga/"},
-    {name:"القرآن", type:"app", icon:"📖", description:"المصحف الشريف كامل تقرأ وتسمع براحتك، ومعاه أذكار الصباح والمساء، ومواقيت الصلاة والقبلة والأذان، من غير إعلانات ولا حاجات تشتتك. الأذكار والمواقيت بتشتغل من غير نت.", version:"", url:"https://ragabyoushkv-cpu.github.io/Youssef-Ragab/"},
-    {name:"لعبة الأسئلة", type:"game", icon:"🎮", description:"لعبة أسئلة سريعة على منهج تانية ثانوي أزهري، والأسئلة كلها من بنك تطبيق المعلّم (٢١٠٥ سؤال في ١٢ مادة). اكتب اسمك، جاوب أسرع من زمايلك، واعرف مين الأول في دقايق.", version:"", url:"https://ragabyoushkv-cpu.github.io/Youssef-Raga/game.html"}
+    {name:"المعلم", type:"app", icon:"📚", size:"6.8 MB", description:"تطبيق مذاكرة الصف التاني الثانوي الأزهري. كل درس مقسوم خطوات صغيرة، ومعاك مساعد بيشرحلك بالمصري خطوة خطوة، وملخصات وامتحانات، ودرجاتك محفوظة. بيشتغل من غير نت بعد أول فتحة.", version:"", url:"https://ragabyoushkv-cpu.github.io/Youssef-Raga/"},
+    {name:"القرآن", type:"app", icon:"📖", size:"2.4 MB", description:"المصحف الشريف كامل تقرأ وتسمع براحتك، ومعاه أذكار الصباح والمساء، ومواقيت الصلاة والقبلة والأذان، من غير إعلانات ولا حاجات تشتتك. الأذكار والمواقيت بتشتغل من غير نت.", version:"", url:"https://ragabyoushkv-cpu.github.io/Youssef-Ragab/"},
+    {name:"لعبة الأسئلة", type:"game", icon:"🎮", size:"0.9 MB", description:"لعبة أسئلة سريعة على منهج تانية ثانوي أزهري، والأسئلة كلها من بنك تطبيق المعلّم (٢١٠٥ سؤال في ١٢ مادة). اكتب اسمك، جاوب أسرع من زمايلك، واعرف مين الأول في دقايق.", version:"", url:"https://ragabyoushkv-cpu.github.io/Youssef-Raga/game.html"}
   ];
   const grid=document.getElementById("grid"), search=document.getElementById("search"), empty=document.getElementById("empty");
   let active="all";
@@ -272,7 +275,7 @@
     const list=projects.filter(p=>(active==="all"||p.type===active)&&norm(`${p.name} ${p.description}`).includes(q));
     grid.innerHTML=list.map(p=>`<article class="card">
       <div class="appicon">${p.icon||"✨"}</div>
-      <div class="cardtop"><span class="tag">${p.type==="game"?"لعبة":"تطبيق"}</span><span class="version">${p.version||""}</span></div>
+      <div class="cardtop"><span class="tag">${p.type==="game"?"لعبة":"تطبيق"}</span><span class="version" dir="ltr">${p.size||p.version||""}</span></div>
       <h3>${p.name}</h3><p>${p.description}</p>
       <div class="cardfoot"><span class="version">YOUSSEF RAGA</span>
       ${p.url?`<a class="download" href="${p.url}" target="_blank" rel="noopener">تثبيت</a>`:`<button class="download" disabled style="opacity:.55;cursor:not-allowed">قريبًا</button>`}</div>
