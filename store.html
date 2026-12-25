@@ -46,7 +46,8 @@
     .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
     .card{background:linear-gradient(155deg,#1a1428,#100d18);border:1px solid #ffffff12;border-radius:20px;padding:17px;transition:.2s;display:flex;flex-direction:column}
     .card:hover{transform:translateY(-4px);border-color:#a45cff88;box-shadow:0 15px 35px #0005}
-    .appicon{height:145px;border-radius:15px;background:linear-gradient(135deg,#37205b,#171126);display:grid;place-items:center;font-size:42px;margin-bottom:15px;border:1px solid #ffffff12}
+    .appicon{position:relative;height:145px;border-radius:15px;background:linear-gradient(135deg,#37205b,#171126);display:grid;place-items:center;font-size:42px;margin-bottom:15px;border:1px solid #ffffff12}
+    .applogo{position:absolute;inset:0;margin:auto;width:96px;height:96px;border-radius:24px;background:#0a0714;box-shadow:0 12px 28px #0008,0 0 0 1px #ffffff1f}
     .cardtop{display:flex;justify-content:space-between;align-items:center;gap:8px}.tag{font-size:11px;color:#d8baff;background:#9b5cff20;padding:5px 9px;border-radius:99px}
     .card h3{margin:12px 0 7px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.7;min-height:44px;flex:1}
     .cardfoot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px}.version{font-size:11px;color:#887e9b}
@@ -258,14 +259,15 @@
 <footer><div class="wrap foot"><span>© <span id="year"></span> YOUSSEF RAGA STORE</span><span>صُنع بشغف ✦</span></div></footer>
 <script>
   // أضف مشاريعك هنا: غيّر الاسم والوصف والرابط والنوع.
+  // اللوجو (logo) هو أيقونة التطبيق الحقيقية: المعلم و القرآن من icon-192.png في ريبوهاتهم، ولعبة الأسئلة من favicon بتاع game.html نفسه.
   // الحجم (size) محسوب من الملفات الحية بتاريخ ٢٥ ديسمبر ٢٠٢٦، ١ ميجا = ١٠٤٨٥٧٦ بايت:
   //   المعلم = Youssef-Raga/index.html (7,095,917) · القرآن = Youssef-Ragab/index.html (2,464,203) · لعبة الأسئلة = Youssef-Raga/game.html (923,318)
   // لازم تحدّثه بعد أي بناء جديد للتطبيق.
   // type: استخدم game للألعاب أو app للتطبيقات.
   const projects = [
-    {name:"المعلم", type:"app", icon:"📚", size:"6.8 MB", description:"تطبيق مذاكرة الصف التاني الثانوي الأزهري. كل درس مقسوم خطوات صغيرة، ومعاك مساعد بيشرحلك بالمصري خطوة خطوة، وملخصات وامتحانات، ودرجاتك محفوظة. بيشتغل من غير نت بعد أول فتحة.", version:"", url:"https://ragabyoushkv-cpu.github.io/Youssef-Raga/"},
-    {name:"القرآن", type:"app", icon:"📖", size:"2.4 MB", description:"المصحف الشريف كامل تقرأ وتسمع براحتك، ومعاه أذكار الصباح والمساء، ومواقيت الصلاة والقبلة والأذان، من غير إعلانات ولا حاجات تشتتك. الأذكار والمواقيت بتشتغل من غير نت.", version:"", url:"https://ragabyoushkv-cpu.github.io/Youssef-Ragab/"},
-    {name:"لعبة الأسئلة", type:"game", icon:"🎮", size:"0.9 MB", description:"لعبة أسئلة سريعة على منهج تانية ثانوي أزهري، والأسئلة كلها من بنك تطبيق المعلّم (٢١٠٥ سؤال في ١٢ مادة). اكتب اسمك، جاوب أسرع من زمايلك، واعرف مين الأول في دقايق.", version:"", url:"https://ragabyoushkv-cpu.github.io/Youssef-Raga/game.html"}
+    {name:"المعلم", type:"app", icon:"📚", size:"6.8 MB", logo:"https://ragabyoushkv-cpu.github.io/Youssef-Raga/icon-192.png", description:"تطبيق مذاكرة الصف التاني الثانوي الأزهري. كل درس مقسوم خطوات صغيرة، ومعاك مساعد بيشرحلك بالمصري خطوة خطوة، وملخصات وامتحانات، ودرجاتك محفوظة. بيشتغل من غير نت بعد أول فتحة.", version:"", url:"https://ragabyoushkv-cpu.github.io/Youssef-Raga/"},
+    {name:"القرآن", type:"app", icon:"📖", size:"2.4 MB", logo:"https://ragabyoushkv-cpu.github.io/Youssef-Ragab/icon-192.png", description:"المصحف الشريف كامل تقرأ وتسمع براحتك، ومعاه أذكار الصباح والمساء، ومواقيت الصلاة والقبلة والأذان، من غير إعلانات ولا حاجات تشتتك. الأذكار والمواقيت بتشتغل من غير نت.", version:"", url:"https://ragabyoushkv-cpu.github.io/Youssef-Ragab/"},
+    {name:"لعبة الأسئلة", type:"game", icon:"🎮", size:"0.9 MB", logo:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a2620'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23d9b45b'%3E%E2%98%85%3C/text%3E%3C/svg%3E", description:"لعبة أسئلة سريعة على منهج تانية ثانوي أزهري، والأسئلة كلها من بنك تطبيق المعلّم (٢١٠٥ سؤال في ١٢ مادة). اكتب اسمك، جاوب أسرع من زمايلك، واعرف مين الأول في دقايق.", version:"", url:"https://ragabyoushkv-cpu.github.io/Youssef-Raga/game.html"}
   ];
   const grid=document.getElementById("grid"), search=document.getElementById("search"), empty=document.getElementById("empty");
   let active="all";
@@ -274,7 +276,7 @@
     const q=norm(search.value);
     const list=projects.filter(p=>(active==="all"||p.type===active)&&norm(`${p.name} ${p.description}`).includes(q));
     grid.innerHTML=list.map(p=>`<article class="card">
-      <div class="appicon">${p.icon||"✨"}</div>
+      <div class="appicon"><span class="appemoji">${p.icon||"✨"}</span>${p.logo?`<img class="applogo" src="${p.logo}" alt="" width="96" height="96" loading="lazy" decoding="async">`:""}</div>
       <div class="cardtop"><span class="tag">${p.type==="game"?"لعبة":"تطبيق"}</span><span class="version" dir="ltr">${p.size||p.version||""}</span></div>
       <h3>${p.name}</h3><p>${p.description}</p>
       <div class="cardfoot"><span class="version">YOUSSEF RAGA</span>
