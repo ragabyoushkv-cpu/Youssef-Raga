@@ -89,6 +89,18 @@ a{color:var(--gold2);text-decoration:none}
 .tiny{font-size:11.5px;color:var(--muted)}
 .hr{height:1px;background:var(--line);margin:14px 0}
 
+/* ---------- سابورة السؤال المقالي ---------- */
+.wb-lbl{margin:14px 0 6px;opacity:.85}
+.wb{margin:0 0 10px;border:1px solid var(--line2);border-radius:16px;overflow:hidden;background:#fff}
+.wb-bar{display:flex;align-items:center;gap:6px;padding:7px 8px;background:#eef2f0;border-bottom:1px solid #dbe3df}
+.wb-bar .wb-ic{display:flex;align-items:center;color:#0d3028;opacity:.75}
+.wb-bar .wb-ic svg{width:16px;height:16px}
+.wb-bar .sp{flex:1}
+.wbtn{width:34px;height:30px;display:flex;align-items:center;justify-content:center;border:1px solid #d5dfda;background:#fff;border-radius:9px;color:#123b31;padding:0;cursor:pointer}
+.wbtn svg{width:17px;height:17px;display:block}
+.wbtn.on{background:#0d3028;border-color:#0d3028;color:#f3d79a}
+.wbcv{display:block;width:100%;height:210px;background:#fff;touch-action:none;cursor:crosshair}
+@media (max-width:400px){.wbcv{height:190px}}
 /* ---------- hero ---------- */
 .hero{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line2);margin-bottom:14px;min-height:196px;background:radial-gradient(125% 135% at 88% 0%,#1a5145 0%,#0d322a 46%,#051a15 100%)}
 /* نقش هندسي بدل أي صورة فيها ناس — نفس ألوان التطبيق */
@@ -42386,6 +42398,7 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
             .replace(/لو_([\u0621-\u064A\u0660-\u0669A-Za-z0-9]+)/g, 'لو<sub class="mlog">$1</sub>');
   }
   function mth(s) {
+    if (typeof s !== 'string') s = (s == null ? '' : String(s));
     var out = '', i = 0;
     while (i < s.length) {
       var a = s.indexOf('`', i);
@@ -42914,6 +42927,132 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
     return { html: h, active: 'chapters' };
   }
 
+  /* ---------- سابورة السؤال المقالي ---------- */
+  var BOARDS = {};
+  var BKEY = 'almoallem_boards_v1';
+  try { var _bs = localStorage.getItem(BKEY); if (_bs) BOARDS = JSON.parse(_bs) || {}; } catch (e) { BOARDS = {}; }
+  var bSaveT = null;
+  function bSave() {
+    if (bSaveT) clearTimeout(bSaveT);
+    bSaveT = setTimeout(function () {
+      try { var js = JSON.stringify(BOARDS); if (js.length < 1500000) localStorage.setItem(BKEY, js); } catch (e) {}
+    }, 700);
+  }
+  var WBSVG = {
+    pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l3.2-.6L20 6.6 17.4 4 4.6 16.8z"/><path d="M15.6 5.8l2.6 2.6"/></svg>',
+    eraser: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 20.5 3.2 16.2a2 2 0 010-2.8l9.6-9.6a2 2 0 012.8 0l4.8 4.8a2 2 0 010 2.8l-9 9"/><path d="M21 20.5H7.5"/><path d="M8 11l5.5 5.5"/></svg>',
+    undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 13.5L4 9l4.5-4.5"/><path d="M4 9h9.5a5.5 5.5 0 010 11H8"/></svg>',
+    clear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9.5 7V4.5h5V7"/><path d="M6.5 7l1 13h9l1-13"/></svg>'
+  };
+  function wbDot(r) {
+    return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="' + r + '" fill="currentColor"/></svg>';
+  }
+  function qkey(q) {
+    var t = String((q && q.q) || ''), h = 0;
+    for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0;
+    return 'k' + Math.abs(h).toString(36);
+  }
+  function boardHTML(bid, label) {
+    return (label ? '<div class="tiny wb-lbl">' + esc(label) + '</div>' : '') +
+      '<div class="wb" data-board="' + esc(bid) + '">' +
+      '<div class="wb-bar">' +
+      '<span class="wb-ic">' + WBSVG.pen + '</span>' +
+      '<button type="button" class="wbtn on" data-wt="size" data-ws="3" aria-label="قلم رفيع" title="قلم رفيع">' + wbDot(2.8) + '</button>' +
+      '<button type="button" class="wbtn" data-wt="size" data-ws="6" aria-label="قلم متوسط" title="قلم متوسط">' + wbDot(4.8) + '</button>' +
+      '<button type="button" class="wbtn" data-wt="size" data-ws="11" aria-label="قلم سميك" title="قلم سميك">' + wbDot(7) + '</button>' +
+      '<span class="sp"></span>' +
+      '<button type="button" class="wbtn" data-wt="erase" aria-label="ممحاة" title="ممحاة">' + WBSVG.eraser + '</button>' +
+      '<button type="button" class="wbtn" data-wt="undo" aria-label="تراجع" title="تراجع">' + WBSVG.undo + '</button>' +
+      '<button type="button" class="wbtn" data-wt="clear" aria-label="مسح الكل" title="مسح الكل">' + WBSVG.clear + '</button>' +
+      '</div><canvas class="wbcv"></canvas></div>';
+  }
+  function bindBoards() {
+    Array.prototype.forEach.call(app.querySelectorAll('.wb'), function (box) {
+      var bid = box.getAttribute('data-board');
+      var cv = box.querySelector('canvas');
+      if (!bid || !cv || !cv.getContext) return;
+      var ctx = cv.getContext('2d');
+      var st = BOARDS[bid] || (BOARDS[bid] = []);
+      var cur = { tool: 'pen', w: 3 };
+      var drawing = false, stroke = null;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      function box2() { return cv.getBoundingClientRect(); }
+      function ink(s, W) { return s.e ? '#ffffff' : '#101a16'; }
+      function drawStroke(s, W) {
+        var k = W ? W / (s.sw || W) : 1;
+        var p = s.p;
+        ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+        ctx.strokeStyle = ink(s, W); ctx.fillStyle = ink(s, W);
+        ctx.lineWidth = Math.max(0.6, s.w * k);
+        if (p.length < 4) { ctx.beginPath(); ctx.arc(p[0] * k, p[1] * k, ctx.lineWidth / 2, 0, 6.2832); ctx.fill(); return; }
+        ctx.beginPath();
+        ctx.moveTo(p[0] * k, p[1] * k);
+        for (var i = 2; i < p.length - 2; i += 2) {
+          var x1 = p[i] * k, y1 = p[i + 1] * k, x2 = p[i + 2] * k, y2 = p[i + 3] * k;
+          ctx.quadraticCurveTo(x1, y1, (x1 + x2) / 2, (y1 + y2) / 2);
+        }
+        ctx.lineTo(p[p.length - 2] * k, p[p.length - 1] * k);
+        ctx.stroke();
+      }
+      function redraw() {
+        var r = box2(), W = Math.max(1, Math.round(r.width)), H = Math.max(1, Math.round(r.height));
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+        if (!st.length) {
+          ctx.fillStyle = '#a9b6b1'; ctx.font = '13px system-ui,sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('اكتب هنا بإيدك', W / 2, H / 2 + 4);
+          return;
+        }
+        for (var i = 0; i < st.length; i++) drawStroke(st[i], W);
+      }
+      function fit() {
+        var r = box2();
+        var W = Math.max(1, Math.round(r.width)), H = Math.max(1, Math.round(r.height));
+        cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        redraw();
+      }
+      function at(e) { var r = box2(); return [e.clientX - r.left, e.clientY - r.top]; }
+      cv.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        e.preventDefault();
+        try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+        drawing = true;
+        var p = at(e);
+        stroke = { p: [p[0], p[1]], w: cur.tool === 'erase' ? 16 : cur.w, e: cur.tool === 'erase' ? 1 : 0, sw: Math.round(box2().width) };
+        st.push(stroke);
+        redraw();
+      });
+      cv.addEventListener('pointermove', function (e) {
+        if (!drawing || !stroke) return;
+        e.preventDefault();
+        var p = at(e), q = stroke.p, n = q.length;
+        if (Math.abs(p[0] - q[n - 2]) < 1.1 && Math.abs(p[1] - q[n - 1]) < 1.1) return;
+        stroke.p.push(p[0], p[1]);
+        redraw();
+      });
+      function done() { if (!drawing) return; drawing = false; stroke = null; bSave(); }
+      cv.addEventListener('pointerup', done);
+      cv.addEventListener('pointercancel', done);
+      cv.addEventListener('lostpointercapture', done);
+      function markOn(b) {
+        Array.prototype.forEach.call(box.querySelectorAll('.wbtn'), function (x) { x.classList.remove('on'); });
+        b.classList.add('on');
+      }
+      Array.prototype.forEach.call(box.querySelectorAll('[data-wt]'), function (b) {
+        b.addEventListener('click', function () {
+          var t = b.getAttribute('data-wt');
+          if (t === 'size') { cur.tool = 'pen'; cur.w = parseFloat(b.getAttribute('data-ws')) || 3; markOn(b); }
+          else if (t === 'erase') { cur.tool = 'erase'; markOn(b); }
+          else if (t === 'undo') { st.pop(); redraw(); bSave(); }
+          else if (t === 'clear') { st.length = 0; redraw(); bSave(); }
+        });
+      });
+      fit();
+      if (window.ResizeObserver) { try { new ResizeObserver(function () { fit(); }).observe(cv); } catch (err) {} }
+    });
+  }
+
   function viewPractice(lid, mode) {
     var l = LS_[lid];
     if (mode !== 'bookex' && (!P || P.lessonId !== lid || (mode === 'mistakes' && P.mode !== 'mistakes'))) startPractice(lid, mode || 'practice');
@@ -42949,10 +43088,12 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
     h += '<div class="card">';
     h += '<div class="qbox">' + mth(q.q) + '</div>';
     if (!isMcq) {
+      var bid = 'p|' + (P.mode === 'bookex' ? 'bx-' + P.cid : (P.lessonId || lid)) + '|' + (q.id || qkey(q));
+      h += boardHTML(bid, 'سابورتك — اكتب بإيدك براحتك، والإجابة النموذجية مش هتمسحها');
       if (!P.answered) {
         h += '<button class="btn" id="reveal">اعرض الإجابة النموذجية</button>';
       } else {
-        h += '<div class="fb ok">' + mth(q.a) + '</div>';
+        h += '<div class="fb ok">' + mth(q.a != null ? q.a : (q.ans || '')) + '</div>';
         if (q.w) h += '<div class="tiny" style="margin-top:8px">' + mth(q.w) + '</div>';
         if (P.self == null) {
           h += '<div class="btnrow" style="margin-top:14px"><button class="btn" data-self="1">✔ جبتها</button><button class="btn ghost" data-self="0">✘ فاتتني</button></div>';
@@ -42999,6 +43140,7 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
       h += '<div class="note">اكتب إجابتك هنا بالكيبورد. الإجابة النموذجية مش هتظهر غير بعد ما تسلّم الامتحان.</div>';
       h += '<textarea class="ansbox" id="ansbox" rows="6" placeholder="اكتب إجابتك هنا...">' + esc(draft) + '</textarea>';
       h += '<div class="tiny" id="anscount" style="margin-top:6px;opacity:.7">' + (draft ? 'إجابتك محفوظة تلقائيًا' : '') + '</div>';
+      h += boardHTML('e|' + X.id + '|' + (q.id || qkey(q)), 'سابورتك — مساحة بيضا تكتب فيها بإيدك');
     } else {
       q.options.forEach(function (o, i) {
         h += '<button class="opt' + (X.answers[X.i] === i ? ' correct' : '') + '" data-opt="' + i + '"><span class="k">' + 'أبجد'[i] + '</span><span class="ot">' + mth(o) + '</span></button>';
@@ -43750,6 +43892,7 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
         }
       });
     });
+    bindBoards();
     var rv = document.getElementById('reveal');
     if (rv) rv.addEventListener('click', function () { if (P && !P.done) { P.answered = true; render(); } });
     Array.prototype.forEach.call(document.querySelectorAll('[data-self]'), function (b) {
