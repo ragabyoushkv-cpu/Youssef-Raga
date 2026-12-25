@@ -144,7 +144,7 @@ h1 span{background:linear-gradient(90deg,#c59aff,#ef8bff);-webkit-background-cli
 .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 6px}
 .search-wrap{position:relative;flex:1 1 240px;min-width:200px}
 .search-wrap svg{position:absolute;inset-inline-start:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:#8b80a8}
-input[type="search"],input[type="text"],input[type="url"],select,textarea{
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="submit"]),select,textarea{
   width:100%;background:#130f1d;border:1px solid var(--line);border-radius:12px;padding:11px 14px;color:#fff;font-family:inherit;font-size:13px;outline:none}
 input[type="search"]{padding-inline-start:38px}
 input:focus,select:focus,textarea:focus{border-color:#a45cff}
@@ -294,6 +294,39 @@ footer{border-top:1px solid #ffffff12;padding:30px 0;color:var(--muted);font-siz
 .boot-bar{width:min(220px,70vw);height:6px;border-radius:99px;background:#ffffff12;border:1px solid #ffffff14;overflow:hidden}
 .boot-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#39e7ff,#b06bff,#ff2ea6);box-shadow:0 0 14px #b06bff;transition:width .9s cubic-bezier(.4,0,.2,1)}
 #boot.done{opacity:0;visibility:hidden}
+
+
+/* ---------- أسئلة شائعة ---------- */
+.faq details{border:1px solid var(--line);border-radius:14px;padding:0 15px;background:#ffffff06;margin-bottom:8px}
+.faq details:last-child{margin-bottom:0}
+.faq summary{cursor:pointer;padding:13px 0;font-size:14px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center;color:#efe7fb}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:#c79bff;font-size:19px;line-height:1;flex:0 0 auto}
+.faq details[open] summary::after{content:"\2212"}
+.faq details .prose{padding:0 0 14px;font-size:13.5px}
+.faq details[open] summary{color:#fff}
+
+/* ---------- تنبيهات (toast) ---------- */
+.toast-wrap{position:fixed;inset-inline:0;bottom:16px;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:9000;pointer-events:none;padding:0 14px}
+.toast{background:#1d1530f2;border:1px solid #a45cff66;color:#f0e9ff;padding:11px 18px;border-radius:99px;font-size:13px;
+  box-shadow:0 12px 34px #0009;backdrop-filter:blur(8px);animation:toastin .25s ease both;max-width:min(440px,92vw);text-align:center;line-height:1.6}
+@keyframes toastin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.toast.out{opacity:0;transform:translateY(6px);transition:.25s}
+
+/* ---------- شيت التحميل ---------- */
+.sheet{position:fixed;inset:0;z-index:9500;display:none;align-items:flex-end;justify-content:center;background:#000000a6;backdrop-filter:blur(3px)}
+.sheet.open{display:flex}
+.sheet-box{background:linear-gradient(160deg,#1d1530,#120f1b);border:1px solid #ffffff1a;border-radius:22px 22px 0 0;
+  padding:20px 20px 26px;width:min(540px,100%);max-height:88vh;overflow:auto;animation:sheetin .28s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sheetin{from{transform:translateY(30px);opacity:.65}to{transform:none;opacity:1}}
+.sheet h3{font-size:18px;margin:0 0 4px}
+.sheet .sub{margin-bottom:12px}
+.sheet ol{padding-inline-start:20px;color:var(--muted);font-size:13.5px;line-height:2;margin:0}
+.sheet ol b{color:#e8dcff}
+.sheet .actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.sheet .actions .btn{flex:1 1 140px}
+.sheet-close{position:absolute;inset-inline-end:14px;top:12px;background:none;border:0;color:#a397c9;font-size:22px;cursor:pointer;line-height:1}
+@media(min-width:761px){.sheet{align-items:center}.sheet-box{border-radius:22px;position:relative}}
 
 /* ---------- لوحة التحكم ---------- */
 .admin-grid{display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:start}

@@ -15,9 +15,36 @@
   .chipbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
   .ok{color:#8ee6a8}.bad{color:#ff9d9d}
   .hidden-row{opacity:.55}
+  .gate{position:fixed;inset:0;z-index:9800;display:grid;place-items:center;background:radial-gradient(ellipse at 70% -10%,#32165b 0,transparent 45%),#090711;padding:20px}
+  .gatebox{width:min(380px,100%);background:linear-gradient(160deg,#1b1429,#100d18);border:1px solid #ffffff1a;border-radius:22px;padding:26px 22px;text-align:center;box-shadow:0 24px 60px #0009}
+  .gatelogo{width:64px;height:64px;border-radius:20px;margin:0 auto 14px;display:grid;place-items:center;font-weight:900;font-size:22px;letter-spacing:1px;
+    background:linear-gradient(135deg,#9b5cff,#d65cff);box-shadow:0 0 30px #7a2bff66;color:#fff}
+  .gatebox h1{font-size:20px;margin:0 0 4px}
+  .gatebox input{margin-top:10px;text-align:center;letter-spacing:3px;font-size:15px}
+  .gatebox .btn{margin-top:12px;width:100%}
+  .gateerr{color:#ff9d9d;font-size:12px;margin:8px 0 0;display:none}
+  .gateerr.show{display:block}
+  .gateforgot{font-size:12px;margin-top:12px}
+  .gateforgot a{color:#c79bff;text-decoration:underline}
+  .gatenote{font-size:10.5px;color:#7d7391;line-height:1.9;margin-top:14px;text-align:start}
 </style>
 </head>
 <body data-page="admin">
+<div class="gate" id="gate">
+  <div class="gatebox">
+    <div class="gatelogo">YR</div>
+    <h1>لوحة التحكم</h1>
+    <p class="sub" id="gateMsg">ادخل الكود</p>
+    <form id="gateForm" autocomplete="off">
+      <input id="gatePin" type="password" inputmode="numeric" placeholder="الكود" aria-label="كود الدخول">
+      <input id="gatePin2" type="password" inputmode="numeric" placeholder="أكّد الكود" aria-label="تأكيد الكود" hidden>
+      <p class="gateerr" id="gateErr"></p>
+      <button class="btn primary full" type="submit" id="gateBtn">دخول</button>
+    </form>
+    <p class="gateforgot"><a href="#" id="gateForgot">نسيت الكود؟</a></p>
+    <p class="gatenote">القفل ده شكلي: بيخفي الواجهة على الجهاز ده بس. الأمان الحقيقي إن النشر على المتجر محتاج حساب جيت هاب بتاعك — حد تاني يقدر يفتح الصفحة ويعمل نسخة من بياناته، بس مش يقدر يغيّر المتجر.</p>
+  </div>
+</div>
 <header class="site-head">
   <div class="wrap nav">
     <a class="brand" href="store.html"><span>YR<small>ADMIN</small></span></a>
@@ -25,7 +52,7 @@
   </div>
 </header>
 
-<main class="wrap adm">
+<main class="wrap adm" id="app" hidden>
   <h1>لوحة التحكم</h1>
   <p class="sub">تعدّل التطبيقات هنا، وفي الآخر بتنزّل <b>apps.json</b> وترفعه على جيت هاب. المتجر بيقرأ منه كل حاجة: الكروت، الصفحات، التصنيفات، سجل التحديثات.</p>
 
@@ -45,6 +72,10 @@
     <button class="btn sm secondary" id="copyBtn" type="button">نسخ JSON</button>
     <button class="btn sm secondary" id="statsBtn" type="button">تحديث الأرقام</button>
     <button class="btn sm secondary" id="checkBtn" type="button">افحص اللينكات</button>
+    <button class="btn sm secondary" id="backupBtn" type="button">نسخة احتياطية</button>
+    <button class="btn sm secondary" id="restoreBtn" type="button">استرجاع</button>
+    <button class="btn sm ghost" id="lockBtn" type="button">اقفل</button>
+    <input id="restoreFile" type="file" accept="application/json,.json" hidden>
     <span class="sub" id="stateMsg" style="margin:0"></span>
   </div>
 
@@ -54,6 +85,10 @@
       <div class="panel" style="margin-top:12px">
         <h2 style="font-size:14px">إحصائيات</h2>
         <table class="tbl" id="statsTbl"><tbody><tr><td class="sub">دوس «تحديث الأرقام»</td></tr></tbody></table>
+      </div>
+      <div class="panel" style="margin-top:12px">
+        <h2 style="font-size:14px">زيارات الصفحات</h2>
+        <table class="tbl" id="pagesTbl"><tbody><tr><td class="sub">دوس «تحديث الأرقام»</td></tr></tbody></table>
       </div>
       <div class="panel" style="margin-top:12px">
         <h2 style="font-size:14px">حالة اللينكات</h2>
@@ -304,7 +339,120 @@ $('#checkBtn').onclick = async () => {
   $('#checkTbl').innerHTML = `<tbody>${out.map(([n, l, u, s]) => `<tr><td>${esc(n)}</td><td>${esc(l)}</td><td class="${s === 'شغال' || s === 'غالبًا شغال' ? 'ok' : 'bad'}">${esc(s)}</td></tr>`).join('')}</tbody>`;
 };
 
-load().catch(e => msg('مش عارف أحمّل data/apps.json — ' + e.message, false));
+/* ---------------- القفل ---------------- */
+const PINKEY = 'yr-admin-pin', SESSKEY = 'yr-admin-open', DRAFTKEY = 'yr-admin-draft';
+async function sha(t) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+function openPanel() {
+  const g = $('#gate'); if (g) g.remove();
+  $('#app').hidden = false;
+  load().then(offerDraft).catch(e => msg('مش عارف أحمّل data/apps.json — ' + e.message, false));
+}
+function gateInit() {
+  if (sessionStorage.getItem(SESSKEY) === '1') { openPanel(); return; }
+  const pin = localStorage.getItem(PINKEY);
+  const first = !pin;
+  $('#gatePin2').hidden = !first;
+  $('#gateMsg').textContent = first ? 'أول مرة: اختار كود للوحة (٤ حروف أو أرقام على الأقل)' : 'ادخل الكود';
+  $('#gateBtn').textContent = first ? 'تعيين الكود وفتح' : 'دخول';
+  $('#gateForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const v = $('#gatePin').value.trim();
+    const err = $('#gateErr');
+    if (v.length < 4) { err.textContent = 'الكود لازم ٤ حروف أو أرقام على الأقل'; err.classList.add('show'); return; }
+    if (first) {
+      if (v !== $('#gatePin2').value.trim()) { err.textContent = 'الكودين مش زي بعض'; err.classList.add('show'); return; }
+      localStorage.setItem(PINKEY, await sha(v));
+      sessionStorage.setItem(SESSKEY, '1');
+      openPanel();
+      return;
+    }
+    if (await sha(v) === pin) { sessionStorage.setItem(SESSKEY, '1'); openPanel(); }
+    else { err.textContent = 'الكود غلط'; err.classList.add('show'); $('#gatePin').select(); }
+  });
+  $('#gateForgot').addEventListener('click', (e) => {
+    e.preventDefault();
+    if (!confirm('تمسح الكود المحفوظ على الجهاز ده وتختار واحد جديد؟ (المتجر نفسه مش هيتأثر)')) return;
+    localStorage.removeItem(PINKEY);
+    location.reload();
+  });
+}
+$('#lockBtn').addEventListener('click', () => { sessionStorage.removeItem(SESSKEY); location.reload(); });
+
+/* ---------------- نسخة احتياطية واسترجاع ---------------- */
+function stamp() { return new Date().toISOString().slice(0, 10); }
+$('#backupBtn').addEventListener('click', () => {
+  const blob = new Blob([payload()], { type: 'application/json' });
+  const el = document.createElement('a');
+  el.href = URL.createObjectURL(blob);
+  el.download = 'apps-backup-' + stamp() + '.json';
+  el.click();
+  setTimeout(() => URL.revokeObjectURL(el.href), 4000);
+  try { localStorage.setItem(DRAFTKEY, payload()); } catch {}
+  msg('النسخة الاحتياطية اتنزلت');
+});
+$('#restoreBtn').addEventListener('click', () => $('#restoreFile').click());
+$('#restoreFile').addEventListener('change', (e) => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const d = JSON.parse(String(r.result));
+      if (!d || !Array.isArray(d.apps) || !d.categories) throw new Error('الملف مش ملف المتجر');
+      const bad = d.apps.find(a => !a.slug || !a.name);
+      if (bad) throw new Error('فيه تطبيق من غير اسم أو رابط');
+      if (!confirm('هيتم استرجاع ' + d.apps.length + ' تطبيق و' + d.categories.length + ' تصنيف من الملف. البيانات اللي في اللوحة دلوقتي هتتستبدل. تمام؟')) return;
+      DATA = d;
+      DATA.apps.forEach(a => { if (!a.ratingBase) a.ratingBase = { sum: 0, count: 0 }; });
+      SEL = -1;
+      $('#editor').hidden = true;
+      $('#noSel').hidden = false;
+      renderList();
+      const sel = $('#f_category');
+      sel.innerHTML = DATA.categories.map(c => `<option value="${esc(c.slug)}">${esc(c.name)}</option>`).join('');
+      msg('اتسترجع — راجع التعديلات ونزّل apps.json');
+    } catch (err) {
+      msg('الملف مش صالح: ' + err.message, false);
+    }
+  };
+  r.readAsText(f);
+  e.target.value = '';
+});
+function offerDraft() {
+  let raw = null;
+  try { raw = localStorage.getItem(DRAFTKEY); } catch {}
+  if (!raw) return;
+  try {
+    const d = JSON.parse(raw);
+    if (!d || !Array.isArray(d.apps)) return;
+    if (JSON.stringify(d.apps) === JSON.stringify(DATA.apps)) return;
+    if (!confirm('فيه مسودة محفوظة على الجهاز ده من ' + (d.version || 'قبل كده') + '. تحمّلها؟')) return;
+    DATA = d;
+    DATA.apps.forEach(a => { if (!a.ratingBase) a.ratingBase = { sum: 0, count: 0 }; });
+    renderList();
+    msg('المسودة اتحمّلت — نزّل apps.json عشان تتنشر');
+  } catch {}
+}
+
+const PAGES = ['store', 'apps', 'applications', 'games', 'updates', 'developer', 'support', 'request', 'report', 'privacy', 'terms'];
+const PAGE_NAMES = { store: 'الرئيسية', apps: 'المكتبة', applications: 'التطبيقات', games: 'الألعاب', updates: 'التحديثات', developer: 'عن المطور', support: 'الدعم', request: 'اطلب شغل', report: 'الإبلاغ', privacy: 'الخصوصية', terms: 'الشروط' };
+
+const oldStats = $('#statsBtn').onclick;
+$('#statsBtn').onclick = async () => {
+  await oldStats();
+  const rows = [];
+  for (const p of PAGES) rows.push([PAGE_NAMES[p] || p, await get(p, 'views')]);
+  rows.sort((a, b) => b[1] - a[1]);
+  $('#pagesTbl').innerHTML = '<thead><tr><th>الصفحة</th><th>زيارات</th></tr></thead><tbody>' +
+    rows.map(([n, v]) => `<tr><td>${esc(n)}</td><td dir="ltr">${v}</td></tr>`).join('') +
+    '</tbody>';
+};
+
+gateInit();
+
 </script>
 </body>
 </html>

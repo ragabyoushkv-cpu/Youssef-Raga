@@ -23,6 +23,49 @@ async function loadSite() {
   return SITE;
 }
 
+/* ---------------- تنبيهات وشيت التحميل ---------------- */
+function toast(text, ms = 3200) {
+  let wrap = document.querySelector('.toast-wrap');
+  if (!wrap) { wrap = document.createElement('div'); wrap.className = 'toast-wrap'; document.body.appendChild(wrap); }
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.setAttribute('role', 'status');
+  el.textContent = text;
+  wrap.appendChild(el);
+  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 300); }, ms);
+}
+
+function downloadSheet(appName) {
+  let sheet = document.getElementById('dl-sheet');
+  if (!sheet) {
+    sheet = document.createElement('div');
+    sheet.id = 'dl-sheet';
+    sheet.className = 'sheet';
+    sheet.innerHTML = `<div class="sheet-box" role="dialog" aria-modal="true" aria-labelledby="dl-title">
+      <button class="sheet-close" type="button" aria-label="إغلاق" data-sheet-close>×</button>
+      <h3 id="dl-title">بدأ التحميل</h3>
+      <p class="sub" data-sheet-app></p>
+      <ol>
+        <li>بعد ما الملف ينزل، افتحه من <b>الإشعارات</b> أو من مجلد <b>التنزيلات</b>.</li>
+        <li>لو أندرويد سألك، اسمح للي بتفتح منه (كروم/تليجرام/الملفات) إنه <b>يثبت تطبيقات</b>.</li>
+        <li>لو سامسونج منعت التثبيت: <b>الإعدادات ← الأمان والخصوصية ← Auto Blocker</b> ← اقفله.</li>
+        <li>لو بلاي بروتكت حذّرك إنه مش من بلاي ستور، دوس <b>«تثبيت على أي حال»</b>.</li>
+      </ol>
+      <div class="actions">
+        <button class="btn primary" type="button" data-sheet-close>تمام</button>
+        <a class="btn secondary" href="support.html">عندي مشكلة</a>
+      </div>
+    </div>`;
+    document.body.appendChild(sheet);
+    sheet.addEventListener('click', (e) => {
+      if (e.target === sheet || e.target.closest('[data-sheet-close]')) sheet.classList.remove('open');
+    });
+  }
+  const nameEl = sheet.querySelector('[data-sheet-app]');
+  if (nameEl) nameEl.textContent = appName ? `التطبيق: ${appName}` : '';
+  sheet.classList.add('open');
+}
+
 /* ---------------- شاشة الدخلة ---------------- */
 (function boot() {
   const b = $('#boot');
@@ -172,8 +215,28 @@ function idle(fn) {
 /* ---------------- تسجيل التحميلات والمشاهدات ---------------- */
 document.addEventListener('click', (e) => {
   const a = e.target.closest('[data-dlhit]');
-  if (a) counterHit(a.dataset.dlhit, 'downloads');
+  if (!a) return;
+  counterHit(a.dataset.dlhit, 'downloads');
+  const card = a.closest('.card, [data-app-slot]');
+  const name = card ? (card.querySelector('h3, h1') || {}).textContent : '';
+  toast('بيتحمّل… استنى شوية');
+  try {
+    if (!sessionStorage.getItem('yr-dlsheet')) {
+      sessionStorage.setItem('yr-dlsheet', '1');
+      setTimeout(() => downloadSheet(name), 600);
+    }
+  } catch {}
 });
+
+(function countPageView() {
+  const key = (location.pathname.split('/').pop() || 'store.html').replace(/\.html$/, '') || 'store';
+  try {
+    const k = 'yr:pv:' + key;
+    if (sessionStorage.getItem(k)) return;
+    sessionStorage.setItem(k, '1');
+  } catch {}
+  idle(() => counterHit(key, 'views'));
+})();
 
 (function countView() {
   if (PAGE !== 'app' || !SLUG) return;
@@ -360,6 +423,29 @@ function initForms() {
       wa(lines.join('\n'));
     });
   }
+  const request = $('#requestForm');
+  if (request) {
+    request.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const err = $('#rqErr');
+      const idea = $('#rqIdea').value.trim();
+      if (idea.length < 10) {
+        if (err) { err.textContent = 'اكتب فكرة المشروع في سطرين على الأقل عشان أقدر أرد عليك.'; err.classList.add('show'); }
+        $('#rqIdea').focus();
+        return;
+      }
+      if (err) err.classList.remove('show');
+      const v = (id) => { const el = $(id); return el ? el.value.trim() : ''; };
+      const lines = ['طلب مشروع من متجر YR', 'الاسم: ' + (v('#rqName') || 'بدون اسم'), 'نوع الشغل: ' + v('#rqType'), 'الفكرة: ' + idea];
+      if (v('#rqFeatures')) lines.push('المميزات المطلوبة: ' + v('#rqFeatures').split('\n').filter(Boolean).join(' / '));
+      if (v('#rqBudget')) lines.push('الميزانية: ' + v('#rqBudget'));
+      if (v('#rqWhen')) lines.push('ميعاد يتمناه: ' + v('#rqWhen'));
+      if (v('#rqContact')) lines.push('يرد عليّ على: ' + v('#rqContact'));
+      toast('بنجهز رسالتك على واتساب…');
+      wa(lines.join('\n'));
+    });
+  }
+
   const order = $('#orderForm');
   if (order) {
     order.addEventListener('submit', (e) => {

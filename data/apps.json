@@ -47,10 +47,10 @@
       "hideWhenEmpty": false
     },
     {
-      "slug": "games",
-      "name": "ألعاب",
-      "emoji": "🎮",
-      "desc": "ألعاب من صنعي — أسئلة وتحديات.",
+      "slug": "entertainment",
+      "name": "ترفيه",
+      "emoji": "🎬",
+      "desc": "حاجات تتفرج عليها أو تلعبها بسرعة.",
       "hideWhenEmpty": false
     },
     {
@@ -59,6 +59,13 @@
       "emoji": "🧰",
       "desc": "حاجات صغيرة تسهّل يومك.",
       "hideWhenEmpty": true
+    },
+    {
+      "slug": "games",
+      "name": "ألعاب",
+      "emoji": "🎮",
+      "desc": "ألعاب من صنعي — أسئلة وتحديات.",
+      "hideWhenEmpty": false
     }
   ],
   "apps": [
@@ -194,8 +201,8 @@
       "apk": "downloads/quiz-1.0.apk",
       "web": "game.html",
       "webLabel": "العب في المتصفح",
-      "status": "hidden",
-      "featured": false,
+      "status": "published",
+      "featured": true,
       "ratingBase": {
         "sum": 0,
         "count": 0
