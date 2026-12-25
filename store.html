@@ -3,7 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090711">
+  <meta name="theme-color" content="#05030a">
+  <link rel="manifest" href="store.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="store-icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="store-favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="store-favicon-48.png">
+  <link rel="apple-touch-icon" href="store-apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="متجر يوسف رجب">
   <meta name="description" content="صفحة يوسف رجب: كل تطبيقاتي وألعابي في مكان واحد، بتشتغل من المتصفح على طول من غير تحميل ولا تسجيل حساب. عجبك أي تطبيق؟ دوس «تثبيت» يتحط على شاشتك الرئيسية ويفتح من غير نت.">
   <meta property="og:title" content="متجر يوسف رجب — ألعاب وتطبيقات من غير تحميل">
   <meta property="og:description" content="صفحة يوسف رجب: كل تطبيقاتي وألعابي في مكان واحد، بتشتغل من المتصفح على طول من غير تحميل ولا تسجيل حساب. عجبك أي تطبيق؟ دوس «تثبيت» يتحط على شاشتك الرئيسية ويفتح من غير نت.">
@@ -19,7 +27,7 @@
     header{position:sticky;top:0;z-index:5;background:#0b0812dd;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12}
     .nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px}
     .brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.5px}
-    .logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--purple),var(--pink));box-shadow:0 6px 25px #9b5cff55;font-size:19px}
+    .logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#0a0714;border:1px solid #b06bff66;box-shadow:0 0 18px #7a2bff55,inset 0 0 14px #7a2bff33;font-size:19px}.logo svg{width:26px;height:26px;filter:drop-shadow(0 0 6px #b06bff88)}
     .brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:3px}
     nav{display:flex;gap:22px;color:#d4cbe2;font-size:14px}nav a:hover{color:#c79bff}
     .eyebrow{display:inline-flex;gap:8px;align-items:center;color:#d7baff;background:#a45cff18;border:1px solid #a45cff55;padding:8px 13px;border-radius:99px;font-size:12px}
@@ -86,13 +94,76 @@
       .hero-chips{margin-top:26px;gap:7px}
       .chip{padding:6px 12px;font-size:11px}
     }
+
+    /* ===== شاشة الدخلة — ستايل جيمينج (أسود ونيون) ===== */
+    #boot{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#05030a;overflow:hidden;transition:opacity .45s ease,visibility .45s ease}
+    #boot:before{content:"";position:absolute;inset:-15%;pointer-events:none;background:radial-gradient(circle at 50% 44%,#7a2bff40 0,transparent 52%),radial-gradient(circle at 12% 88%,#00e5ff24 0,transparent 42%),radial-gradient(circle at 88% 10%,#ff2ea624 0,transparent 42%)}
+    #boot:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#b06bff16 1px,transparent 1px),linear-gradient(90deg,#b06bff16 1px,transparent 1px);background-size:42px 42px;-webkit-mask-image:radial-gradient(ellipse 72% 62% at 50% 50%,#000 10%,transparent 78%);mask-image:radial-gradient(ellipse 72% 62% at 50% 50%,#000 10%,transparent 78%);animation:bootgrid 7s linear infinite}
+    @keyframes bootgrid{to{background-position:0 42px,42px 0}}
+    .boot-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:0 22px}
+    .boot-mark{width:110px;height:110px;border-radius:30px;display:grid;place-items:center;background:#0a0714;border:1px solid #b06bff66;box-shadow:0 0 0 1px #39e7ff1f,0 0 46px #7a2bff77,inset 0 0 26px #7a2bff40;animation:bootpulse 1.8s ease-in-out infinite}
+    .boot-mark svg{width:70px;height:70px;filter:drop-shadow(0 0 10px #b06bffaa)}
+    @keyframes bootpulse{0%,100%{transform:scale(1);box-shadow:0 0 0 1px #39e7ff1f,0 0 40px #7a2bff66,inset 0 0 26px #7a2bff33}50%{transform:scale(1.045);box-shadow:0 0 0 1px #39e7ff33,0 0 62px #b06bff99,inset 0 0 30px #7a2bff55}}
+    .boot-title{font-weight:900;font-size:clamp(21px,6.6vw,30px);letter-spacing:3px;color:#fff;text-shadow:0 0 12px #b06bff,0 0 32px #7a2bffaa;margin-top:4px}
+    .boot-sub{font-size:10px;letter-spacing:5px;color:#a397c9}
+    .boot-bar{width:min(232px,72vw);height:6px;border-radius:99px;background:#ffffff12;border:1px solid #ffffff14;overflow:hidden;margin-top:6px}
+    .boot-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#39e7ff,#b06bff,#ff2ea6);box-shadow:0 0 14px #b06bff;transition:width 1.05s cubic-bezier(.4,0,.2,1)}
+    .boot-note{font-size:11px;color:#8b80a8;letter-spacing:1px}
+    #boot.done{opacity:0;visibility:hidden}
+    @media(prefers-reduced-motion:reduce){#boot:after,.boot-mark{animation:none}.boot-bar i{transition:width .3s linear}}
   </style>
 </head>
 <body>
+<noscript><style>#boot{display:none}</style></noscript>
+<div id="boot" role="status" aria-live="polite" aria-label="جاري فتح المتجر">
+  <div class="boot-in">
+    <div class="boot-mark"><svg viewBox="0 0 64 64" aria-hidden="true">  <defs>
+    <linearGradient id="ng" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#39e7ff"/><stop offset=".5" stop-color="#b06bff"/><stop offset="1" stop-color="#ff2ea6"/>
+    </linearGradient>
+    <filter id="gl" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#gl)" fill="#0b0716" stroke="url(#ng)" stroke-width="2.6">
+    <rect x="7" y="19" width="50" height="25" rx="12.5"/>
+    <circle cx="16.5" cy="42" r="9"/>
+    <circle cx="47.5" cy="42" r="9"/>
+  </g>
+  <g stroke="#39e7ff" stroke-width="2.6" stroke-linecap="round">
+    <path d="M21 27v8M17 31h8"/>
+  </g>
+  <circle cx="41" cy="27" r="2.2" fill="#ff2ea6"/><circle cx="47" cy="32" r="2.2" fill="#39e7ff"/>
+  <circle cx="35" cy="32" r="2.2" fill="#b06bff"/><circle cx="41" cy="37" r="2.2" fill="#ffd666"/>
+</svg></div>
+    <div class="boot-title">YOUSSEF RAGA</div>
+    <div class="boot-sub">GAMES &amp; APPS STORE</div>
+    <div class="boot-bar"><i id="bootBar"></i></div>
+    <div class="boot-note">جاري الدخول للمتجر…</div>
+  </div>
+</div>
 <header>
   <div class="wrap nav">
     <a class="brand" href="#">
-      <span class="logo">YR</span>
+      <span class="logo"><svg viewBox="0 0 64 64" aria-hidden="true">  <defs>
+    <linearGradient id="ng" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#39e7ff"/><stop offset=".5" stop-color="#b06bff"/><stop offset="1" stop-color="#ff2ea6"/>
+    </linearGradient>
+    <filter id="gl" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#gl)" fill="#0b0716" stroke="url(#ng)" stroke-width="2.6">
+    <rect x="7" y="19" width="50" height="25" rx="12.5"/>
+    <circle cx="16.5" cy="42" r="9"/>
+    <circle cx="47.5" cy="42" r="9"/>
+  </g>
+  <g stroke="#39e7ff" stroke-width="2.6" stroke-linecap="round">
+    <path d="M21 27v8M17 31h8"/>
+  </g>
+  <circle cx="41" cy="27" r="2.2" fill="#ff2ea6"/><circle cx="47" cy="32" r="2.2" fill="#39e7ff"/>
+  <circle cx="35" cy="32" r="2.2" fill="#b06bff"/><circle cx="41" cy="37" r="2.2" fill="#ffd666"/>
+</svg></span>
       <span>YOUSSEF RAGA<small>GAMES & APPS STORE</small></span>
     </a>
     <nav><a href="#store">المتجر</a><a href="#about">عن المتجر</a></nav>
@@ -230,6 +301,19 @@
     if(budget)lines.push("الميزانية: "+budget);
     window.open("https://wa.me/201141839518?text="+encodeURIComponent(lines.join("\n")),"_blank","noopener");
   });
+
+  // شاشة الدخلة: بتتقفل لوحدها، أو بأي دوسة
+  (function(){
+    var b=document.getElementById('boot'); if(!b) return;
+    var bar=document.getElementById('bootBar');
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var hold=reduce?500:1450;
+    requestAnimationFrame(function(){ if(bar) bar.style.width='100%'; });
+    function close(){ if(b.classList.contains('done')) return; b.classList.add('done'); setTimeout(function(){ if(b.parentNode) b.parentNode.removeChild(b); },520); }
+    setTimeout(close,hold);
+    b.addEventListener('click',close);
+    b.addEventListener('touchstart',close,{passive:true});
+  })();
 </script>
 </body>
 </html>
