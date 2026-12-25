@@ -217,8 +217,8 @@
         <span class="chip ghost">PLAY • CREATE • INNOVATE</span>
       </div>
       <div class="hero-stats">
-        <div class="stat"><b>3</b><span>تطبيقات وألعاب</span></div>
-        <div class="stat"><b>3.1</b><span>ميجا الحجم الكلي</span></div>
+        <div class="stat"><b>2</b><span>تطبيقات</span></div>
+        <div class="stat"><b>2.8</b><span>ميجا الحجم الكلي</span></div>
         <div class="stat"><b>أوفلاين</b><span>بتشتغل من غير نت</span></div>
       </div>
     </div>
@@ -226,12 +226,11 @@
 
   <section class="wrap section" id="store">
     <div class="section-head">
-      <div><h2>مكتبتي</h2><div class="sub">ألعابي وتطبيقاتي المنشورة</div><p class="hint">«تحميل APK» بينزّل التطبيق نفسه ويتثبت على تليفونك ويفتح لوحده من غير كروم. «تثبيت» بيفتحه في المتصفح ويحطه على شاشتك الرئيسية.</p></div>
-      <div class="tools"><input class="search" id="search" type="search" placeholder="ابحث عن لعبة أو تطبيق..." aria-label="ابحث"></div>
+      <div><h2>مكتبتي</h2><div class="sub">تطبيقاتي المنشورة</div><p class="hint">«تحميل APK» بينزّل التطبيق نفسه ويتثبت على تليفونك ويفتح لوحده من غير كروم. «تثبيت» بيفتحه في المتصفح ويحطه على شاشتك الرئيسية.</p></div>
+      <div class="tools"><input class="search" id="search" type="search" placeholder="ابحث في مكتبتي..." aria-label="ابحث"></div>
     </div>
     <div class="filters">
       <button class="filter active" data-filter="all">الكل</button>
-      <button class="filter" data-filter="game">الألعاب</button>
       <button class="filter" data-filter="app">التطبيقات</button>
     </div>
     <div class="grid" id="grid"></div>
@@ -241,8 +240,7 @@
       <ul style="margin:12px 0 0;padding-inline-start:18px;color:#cfc4df;line-height:2.1;font-size:14px">
         <li><a style="color:#c79bff;text-decoration:underline" href="https://ragabyoushkv-cpu.github.io/Youssef-Raga/downloads/moallem-1.0.apk" download>المعلم</a> — تطبيق · <span dir="ltr">1.57 MB</span> · <a style="color:#cfc4df;text-decoration:underline" href="https://ragabyoushkv-cpu.github.io/Youssef-Raga/">تثبيت</a></li>
         <li><a style="color:#c79bff;text-decoration:underline" href="https://ragabyoushkv-cpu.github.io/Youssef-Raga/downloads/quran-1.0.apk" download>القرآن</a> — تطبيق · <span dir="ltr">1.24 MB</span> · <a style="color:#cfc4df;text-decoration:underline" href="https://ragabyoushkv-cpu.github.io/Youssef-Ragab/">تثبيت</a></li>
-        <li><a style="color:#c79bff;text-decoration:underline" href="https://ragabyoushkv-cpu.github.io/Youssef-Raga/downloads/quiz-1.0.apk" download>لعبة الأسئلة</a> — لعبة · <span dir="ltr">0.29 MB</span> · <a style="color:#cfc4df;text-decoration:underline" href="https://ragabyoushkv-cpu.github.io/Youssef-Raga/game.html">تثبيت</a></li>
-      </ul>
+              </ul>
     </div></noscript>
     <div class="empty" id="empty">مفيش نتائج مطابقة للبحث.</div>
   </section>
@@ -312,7 +310,6 @@
   const projects = [
     {name:"المعلم", type:"app", icon:"📚", size:"1.57 MB", logo:"https://ragabyoushkv-cpu.github.io/Youssef-Raga/icon-192.png", description:"تطبيق مذاكرة الصف التاني الثانوي الأزهري. كل درس مقسوم خطوات صغيرة، ومعاك مساعد بيشرحلك بالمصري خطوة خطوة، وملخصات وامتحانات، ودرجاتك محفوظة. بيشتغل من غير نت بعد أول فتحة.", version:"", url:"https://ragabyoushkv-cpu.github.io/Youssef-Raga/", apk:"https://ragabyoushkv-cpu.github.io/Youssef-Raga/downloads/moallem-1.0.apk"},
     {name:"القرآن", type:"app", icon:"📖", size:"1.24 MB", logo:"https://ragabyoushkv-cpu.github.io/Youssef-Ragab/icon-192.png", description:"المصحف الشريف كامل تقرأ وتسمع براحتك، ومعاه أذكار الصباح والمساء، ومواقيت الصلاة والقبلة والأذان، من غير إعلانات ولا حاجات تشتتك. الأذكار والمواقيت بتشتغل من غير نت.", version:"", url:"https://ragabyoushkv-cpu.github.io/Youssef-Ragab/", apk:"https://ragabyoushkv-cpu.github.io/Youssef-Raga/downloads/quran-1.0.apk"},
-    {name:"لعبة الأسئلة", type:"game", icon:"🎮", size:"0.29 MB", logo:"data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'16'%20fill%3D'%230a2620'%2F%3E%3Ccircle%20cx%3D'32'%20cy%3D'32'%20r%3D'22'%20fill%3D'%230f3a2e'%2F%3E%3Cpath%20d%3D'M32.00%2013.00L36.47%2025.85L50.07%2026.13L39.23%2034.35L43.17%2047.37L32.00%2039.60L20.83%2047.37L24.77%2034.35L13.93%2026.13L27.53%2025.85Z'%20fill%3D'%23d9b45b'%2F%3E%3C%2Fsvg%3E", description:"لعبة أسئلة سريعة على منهج تانية ثانوي أزهري، والأسئلة كلها من بنك تطبيق المعلّم (٢١٠٥ سؤال في ١٢ مادة). اكتب اسمك، جاوب أسرع من زمايلك، واعرف مين الأول في دقايق.", version:"", url:"https://ragabyoushkv-cpu.github.io/Youssef-Raga/game.html", apk:"https://ragabyoushkv-cpu.github.io/Youssef-Raga/downloads/quiz-1.0.apk"}
   ];
   const grid=document.getElementById("grid"), search=document.getElementById("search"), empty=document.getElementById("empty");
   let active="all";
