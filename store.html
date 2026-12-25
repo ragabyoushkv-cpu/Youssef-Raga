@@ -75,7 +75,17 @@
     footer{border-top:1px solid #ffffff12;padding:25px 0;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     @media(max-width:760px){nav{display:none}.grid{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}.orderform{grid-template-columns:1fr}.orderform .btn{grid-column:1/-1;justify-self:stretch}.commentsbox{padding:12px}#disqus_thread{border-radius:12px;min-height:150px}.section-head{align-items:start;flex-direction:column}}
     @media(max-width:480px){.grid{grid-template-columns:1fr}.search{width:100%}.tools{width:100%}h1{font-size:39px}}
-    .hero{position:relative;padding:88px 0 72px;text-align:center;overflow:hidden;isolation:isolate}
+    .hero{position:relative;padding:74px 0 62px;text-align:center;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - 74px);min-height:calc(100svh - 74px)}
+    .hero-aurora{position:absolute;inset:-12% -12% 0;z-index:0;pointer-events:none;background:radial-gradient(38% 40% at 20% 24%,#7a2bff5c,transparent 72%),radial-gradient(34% 36% at 80% 20%,#ff2ea640,transparent 72%),radial-gradient(48% 44% at 50% 92%,#39e7ff26,transparent 74%);animation:aurora 18s ease-in-out infinite alternate}
+    @keyframes aurora{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(2%,2%,0) scale(1.1)}}
+    .hero h1 span{filter:drop-shadow(0 0 28px #b06bff66)}
+    .hero .primary{animation:ctaglow 3.4s ease-in-out infinite}
+    @keyframes ctaglow{0%,100%{box-shadow:0 8px 28px #9b5cff44}50%{box-shadow:0 12px 46px #b06bff99,0 0 0 1px #ffffff22}}
+    .hero-stats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:30px}
+    .stat{min-width:108px;background:#ffffff08;border:1px solid #ffffff14;border-radius:16px;padding:12px 18px;backdrop-filter:blur(6px)}
+    .stat b{display:block;font-size:23px;line-height:1.2;background:linear-gradient(180deg,#fff,#c9a6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .stat span{font-size:11px;color:#9d92b8;letter-spacing:.2px}
+    @media(prefers-reduced-motion:reduce){.hero-aurora,.hero .primary{animation:none}}
     .hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
     .hero-inner .lead{margin:0 auto}
     .hero .actions{justify-content:center}
@@ -90,7 +100,7 @@
     .chip{font-size:12px;color:#dcc8ff;background:#a45cff14;border:1px solid #a45cff3d;border-radius:99px;padding:7px 15px}
     .chip.ghost{color:#8f84a6;background:transparent;border-color:#ffffff14;letter-spacing:2px;font-size:10px}
     @media(max-width:760px){
-      .hero{padding:58px 0 52px}
+      .hero{padding:48px 0 44px;min-height:calc(100svh - 74px)}
       .hero-ring{top:-110px;width:min(460px,124vw);height:min(460px,124vw)}
       .hero-chips{margin-top:26px;gap:7px}
       .chip{padding:6px 12px;font-size:11px}
@@ -105,18 +115,29 @@
     .boot-mark{width:110px;height:110px;border-radius:30px;display:grid;place-items:center;background:#0a0714;border:1px solid #b06bff66;box-shadow:0 0 0 1px #39e7ff1f,0 0 46px #7a2bff77,inset 0 0 26px #7a2bff40;animation:bootpulse 1.8s ease-in-out infinite}
     .boot-mark svg{width:70px;height:70px;filter:drop-shadow(0 0 10px #b06bffaa)}
     @keyframes bootpulse{0%,100%{transform:scale(1);box-shadow:0 0 0 1px #39e7ff1f,0 0 40px #7a2bff66,inset 0 0 26px #7a2bff33}50%{transform:scale(1.045);box-shadow:0 0 0 1px #39e7ff33,0 0 62px #b06bff99,inset 0 0 30px #7a2bff55}}
-    .boot-title{font-weight:900;font-size:clamp(40px,13vw,58px);letter-spacing:8px;color:#fff;text-shadow:0 0 12px #b06bff,0 0 32px #7a2bffaa;margin-top:4px}
+    .boot-title{font-weight:900;font-size:clamp(40px,13vw,58px);letter-spacing:8px;margin-top:4px;background:linear-gradient(180deg,#fff 20%,#d9c6ff 65%,#9b6bff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px #b06bffcc) drop-shadow(0 0 40px #7a2bff88);animation:boottitle 1s cubic-bezier(.2,.8,.2,1) both}
+    @keyframes boottitle{from{letter-spacing:22px;opacity:0}to{letter-spacing:8px;opacity:1}}
     .boot-sub{font-size:10px;letter-spacing:5px;color:#a397c9}
     .boot-bar{width:min(232px,72vw);height:6px;border-radius:99px;background:#ffffff12;border:1px solid #ffffff14;overflow:hidden;margin-top:6px}
     .boot-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#39e7ff,#b06bff,#ff2ea6);box-shadow:0 0 14px #b06bff;transition:width 1.05s cubic-bezier(.4,0,.2,1)}
     .boot-note{font-size:11px;color:#8b80a8;letter-spacing:1px}
+    .boot-halo{position:absolute;width:330px;height:330px;border-radius:50%;background:conic-gradient(from 0deg,transparent,#39e7ff00 8%,#39e7ff99 22%,#b06bff00 42%,#ff2ea699 62%,#b06bff00 82%,transparent);filter:blur(16px);opacity:.5;animation:spin 9s linear infinite;pointer-events:none}
+    .boot-scan{position:absolute;left:0;right:0;height:110px;pointer-events:none;background:linear-gradient(180deg,transparent,#b06bff1a 44%,#39e7ff33 50%,#b06bff1a 56%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);animation:bootscan 5s ease-in-out infinite}
+    @keyframes bootscan{0%{transform:translateY(-180px)}100%{transform:translateY(105vh)}}
+    .boot-in{animation:bootin .75s cubic-bezier(.2,.8,.2,1) both}
+    @keyframes bootin{from{opacity:0;transform:translateY(16px) scale(.94);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+    .boot-bar i{position:relative;overflow:hidden}
+    .boot-bar i:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#ffffffaa,transparent);animation:bootshine 1.2s linear infinite}
+    @keyframes bootshine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
     #boot.done{opacity:0;visibility:hidden}
-    @media(prefers-reduced-motion:reduce){#boot:after,.boot-mark{animation:none}.boot-bar i{transition:width .3s linear}}
+    @media(prefers-reduced-motion:reduce){#boot:after,.boot-mark,.boot-halo,.boot-scan,.boot-in,.boot-title,.boot-bar i:after{animation:none!important}.boot-bar i{transition:width .3s linear}}
   </style>
 </head>
 <body>
 <noscript><style>#boot{display:none}</style></noscript>
 <div id="boot" role="status" aria-live="polite" aria-label="جاري فتح المتجر">
+  <div class="boot-halo"></div>
+  <div class="boot-scan"></div>
   <div class="boot-in">
     <div class="boot-mark"><svg viewBox="0 0 64 64" aria-hidden="true">  <defs>
     <linearGradient id="ng" x1="0" y1="0" x2="1" y2="1">
@@ -173,6 +194,7 @@
 </header>
 <main>
   <section class="wrap hero" id="home">
+    <div class="hero-aurora"></div>
     <div class="hero-dots"></div>
     <div class="hero-ring"></div>
     <div class="hero-inner">
@@ -185,6 +207,11 @@
         <span class="chip">تطبيقات</span>
         <span class="chip">مشاريع</span>
         <span class="chip ghost">PLAY • CREATE • INNOVATE</span>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>3</b><span>تطبيقات وألعاب</span></div>
+        <div class="stat"><b>10.0</b><span>ميجا الحجم الكلي</span></div>
+        <div class="stat"><b>بدون</b><span>تحميل أو تسجيل</span></div>
       </div>
     </div>
   </section>
@@ -200,6 +227,15 @@
       <button class="filter" data-filter="app">التطبيقات</button>
     </div>
     <div class="grid" id="grid"></div>
+    <noscript><div class="aboutbox" style="margin-top:6px">
+      <h2 style="font-size:20px">مكتبتي — بدون جافاسكريبت</h2>
+      <p style="margin:8px 0 0">الكروت بتترسم بالجافاسكريبت. افتح أي تطبيق من اللينكات دي على طول:</p>
+      <ul style="margin:12px 0 0;padding-inline-start:18px;color:#cfc4df;line-height:2.1;font-size:14px">
+        <li><a style="color:#c79bff;text-decoration:underline" href="https://ragabyoushkv-cpu.github.io/Youssef-Raga/">المعلم</a> — تطبيق · <span dir="ltr">6.8 MB</span></li>
+        <li><a style="color:#c79bff;text-decoration:underline" href="https://ragabyoushkv-cpu.github.io/Youssef-Ragab/">القرآن</a> — تطبيق · <span dir="ltr">2.4 MB</span></li>
+        <li><a style="color:#c79bff;text-decoration:underline" href="https://ragabyoushkv-cpu.github.io/Youssef-Raga/game.html">لعبة الأسئلة</a> — لعبة · <span dir="ltr">0.9 MB</span></li>
+      </ul>
+    </div></noscript>
     <div class="empty" id="empty">مفيش نتائج مطابقة للبحث.</div>
   </section>
 
