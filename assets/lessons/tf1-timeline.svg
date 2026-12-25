@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-label="ترتيب نزول سورة الملك">
+  <rect width="800" height="360" rx="26" fill="#0b2b23"/>
+  <g stroke="#d9b96a" stroke-width="2" opacity=".35">
+    <path d="M70 250h660"/>
+  </g>
+  <g font-family="system-ui, sans-serif" fill="#f2ede1" text-anchor="middle">
+    <g>
+      <circle cx="170" cy="250" r="12" fill="#0b2b23" stroke="#d9b96a" stroke-width="3"/>
+      <text x="170" y="205" font-size="26" fill="#d9b96a">المؤمنون</text>
+      <text x="170" y="300" font-size="21" opacity=".8">قبلها</text>
+    </g>
+    <g>
+      <circle cx="400" cy="250" r="18" fill="#d9b96a"/>
+      <text x="400" y="180" font-size="34" fill="#f7e6bd">سورة الملك</text>
+      <text x="400" y="305" font-size="23" fill="#d9b96a">٣٠ آية · مكية</text>
+    </g>
+    <g>
+      <circle cx="630" cy="250" r="12" fill="#0b2b23" stroke="#d9b96a" stroke-width="3"/>
+      <text x="630" y="205" font-size="26" fill="#d9b96a">الحاقة</text>
+      <text x="630" y="300" font-size="21" opacity=".8">بعدها</text>
+    </g>
+  </g>
+  <text x="400" y="70" font-family="system-ui, sans-serif" font-size="24" fill="#9fc3b4" text-anchor="middle">ترتيب النزول بين السور</text>
+</svg>

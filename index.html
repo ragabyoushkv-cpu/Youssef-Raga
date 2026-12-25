@@ -89,6 +89,89 @@ a{color:var(--gold2);text-decoration:none}
 .tiny{font-size:11.5px;color:var(--muted)}
 .hr{height:1px;background:var(--line);margin:14px 0}
 
+/* ---------- الدروس المنسّقة ---------- */
+.lb-title{margin:2px 0 2px;font-size:21px}
+.lb-edit{display:inline-flex;align-items:center;gap:5px;color:var(--gold)}
+.lb-edit svg{width:15px;height:15px}
+.lb-body{margin-top:14px}
+.lb-h2{margin:20px 0 8px;font-size:18px;color:var(--gold2);border-bottom:1px solid var(--line);padding-bottom:7px}
+.lb-h3{margin:16px 0 6px;font-size:15.5px;color:#dfe9e4}
+.lb-p{margin:0 0 11px;line-height:2.05;color:#cfe0d8;font-size:14.5px}
+.lb-p b,.lb-list b,.lb-a b,.lb-note b,.lb-table b{color:#f7e6bd;font-weight:700}
+.lb-p mark,.lb-list mark,.lb-a mark,.lb-note mark,.lb-table mark{background:#f3d79a;color:#0b2b23;padding:0 4px;border-radius:5px}
+.lb-list{margin:0 0 12px;padding-inline-start:20px;line-height:2.05;color:#cfe0d8;font-size:14.5px}
+.lb-list li{margin-bottom:5px}
+.lb-note{display:flex;gap:9px;align-items:flex-start;margin:12px 0;padding:11px 12px;border-radius:14px;line-height:1.95;font-size:14px;border:1px solid var(--line2)}
+.lb-note .lb-ni{flex:0 0 auto;margin-top:2px}
+.lb-note .lb-ni svg{width:17px;height:17px;display:block}
+.lb-note.info{background:#0d2a24;color:#cfe0d8}
+.lb-note.info .lb-ni{color:#8fd3b8}
+.lb-note.warn{background:#2a2113;border-color:#4a3a1c;color:#f0e2c4}
+.lb-note.warn .lb-ni{color:#e8bd63}
+.lb-note.ok{background:#12281c;border-color:#20452f;color:#d3ead9}
+.lb-note.ok .lb-ni{color:#7fd39a}
+.lb-tw{overflow-x:auto;margin:12px 0 6px;border:1px solid var(--line2);border-radius:14px;-webkit-overflow-scrolling:touch}
+.lb-table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:280px}
+.lb-table th,.lb-table td{padding:9px 11px;text-align:right;border-bottom:1px solid var(--line);color:#cfe0d8;line-height:1.8}
+.lb-table th{background:#0d2a24;color:var(--gold2);font-weight:700;white-space:nowrap}
+.lb-table tr:last-child td{border-bottom:0}
+.lb-cap{margin:6px 0 12px;font-size:12px;color:#9db4ab;line-height:1.8}
+.lb-fig{margin:12px 0}
+.lb-fig img,.lb-fig video{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line2);background:#08201a}
+.lb-empty{display:flex;flex-direction:column;align-items:center;gap:4px;margin:12px 0;padding:16px 12px;border:1px dashed var(--line2);border-radius:14px;color:#8fa8a0;font-size:12.5px;text-align:center}
+.lb-empty svg{width:22px;height:22px;color:var(--gold);opacity:.85}
+.lb-empty b{color:#cfe0d8;font-size:13px}
+.lb-pdf{display:flex;align-items:center;gap:10px;margin:12px 0;padding:12px;border:1px solid var(--line2);border-radius:14px;background:#0d2a24;color:#cfe0d8;text-decoration:none}
+.lb-pdf svg{width:22px;height:22px;color:var(--gold);flex:0 0 auto}
+.lb-pdf b{display:block;font-size:14px}
+.lb-pdf .tiny{display:block;opacity:.75;margin-top:2px}
+.lb-qa{margin:10px 0;border:1px solid var(--line2);border-radius:14px;background:#0b2620;overflow:hidden}
+.lb-qa summary{display:flex;align-items:center;gap:8px;padding:11px 12px;cursor:pointer;list-style:none;font-size:14px;color:#e6f0eb}
+.lb-qa summary::-webkit-details-marker{display:none}
+.lb-q{flex:1;line-height:1.85}
+.lb-chev{flex:0 0 auto;color:var(--gold);transition:transform .18s}
+.lb-chev svg{width:16px;height:16px;display:block}
+.lb-qa[open] .lb-chev{transform:rotate(180deg)}
+.lb-a{padding:0 12px 12px;line-height:2;color:#cfe0d8;font-size:14px;border-top:1px solid var(--line);padding-top:10px}
+.lb-nav{display:flex;gap:8px;margin:14px 0}
+.lb-nav .btn,.lb-nav button{flex:1;margin:0}
+.lb-cta{display:flex;gap:8px;margin:6px 0 18px}
+.lb-cta .btn{flex:1;margin:0}
+.lb-hint{margin:8px 0 14px;padding:10px 12px;border-radius:12px;background:#0d2a24;border:1px solid var(--line2);color:#b9cfc7;font-size:12.5px;line-height:1.9}
+.lb-hint b{color:var(--gold2)}
+.btn svg,.tile svg{width:16px;height:16px;vertical-align:-3px;margin-inline-end:5px}
+.nav a .ic svg{width:20px;height:20px;display:block;margin:0 auto}
+/* ---------- محرر الدروس ---------- */
+.eb-list{margin:10px 0}
+.eb{border:1px solid var(--line2);border-radius:14px;background:#0b2620;margin-bottom:10px;overflow:hidden}
+.eb-top{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 9px;background:#0d2a24;border-bottom:1px solid var(--line)}
+.eb-t{font-size:12px;color:var(--gold2)}
+.eb-acts{display:flex;gap:4px}
+.eb-a{width:30px;height:28px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line2);background:#0b2620;border-radius:8px;color:#cfe0d8;padding:0;cursor:pointer;text-decoration:none}
+.eb-a svg{width:15px;height:15px;display:block}
+.eb-a:active{background:#123c32}
+.eb-in{display:block;width:100%;box-sizing:border-box;margin:0;padding:10px 11px;background:#08201a;border:0;border-top:1px solid var(--line);color:#e6f0eb;font:inherit;font-size:13.5px;line-height:1.85;resize:vertical}
+.eb-in:focus{outline:0;background:#0a2820}
+.eb-one{border-top:1px solid var(--line)}
+.eb-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border-top:1px solid var(--line)}
+.eb-sel{flex:1;background:#08201a;color:#e6f0eb;border:1px solid var(--line2);border-radius:9px;padding:7px 9px;font:inherit;font-size:13px}
+.eb-chk{display:flex;align-items:center;gap:7px;padding:9px 10px;border-top:1px solid var(--line);font-size:13px;color:#cfe0d8}
+.eb-chk input{width:17px;height:17px;accent-color:#d9b96a}
+.eb-file{display:block;padding:9px 10px;border-top:1px solid var(--line)}
+.eb-pick{display:inline-block;margin-top:8px;position:relative;overflow:hidden}
+.eb-pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.eb-pick .btn{margin:0;pointer-events:none}
+.lb-add{margin:14px 0}
+.lb-addg{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:7px}
+.lb-addb{display:flex;align-items:center;gap:6px;padding:10px;border:1px dashed var(--line2);border-radius:11px;background:transparent;color:#cfe0d8;font:inherit;font-size:13px;cursor:pointer}
+.lb-addb svg{width:15px;height:15px;color:var(--gold);flex:0 0 auto}
+.lb-exp{margin:14px 0 22px;border:1px solid var(--line2);border-radius:12px;padding:10px 12px;background:#0b2620}
+.lb-exp summary{font-size:13px;color:var(--gold2);cursor:pointer}
+.lb-exp .eb-in{margin-top:8px;border:1px solid var(--line);border-radius:10px}
+.ed-row{display:flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid var(--line);border-radius:12px;margin-bottom:7px;background:#0b2620}
+.ed-t{flex:1;font-size:13.5px;color:#dfe9e4;line-height:1.6}
+.ed-a{display:flex;align-items:center;gap:5px}
+.ed-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block}
 /* ---------- سابورة السؤال المقالي ---------- */
 .wb-lbl{margin:14px 0 6px;opacity:.85}
 .wb{margin:0 0 10px;border:1px solid var(--line2);border-radius:16px;overflow:hidden;background:#fff}
@@ -42270,6 +42353,405 @@ var TSAY = {
   ],
 };
 
+/* ==== blocks.js ==== */
+/* ==== نظام الدروس المنسّقة + محرر الدروس ==== */
+(function () {
+  'use strict';
+  var K = 'almoallem_blocks_v1';
+  var STORE = {};
+  try { var raw = localStorage.getItem(K); if (raw) STORE = JSON.parse(raw) || {}; } catch (e) { STORE = {}; }
+
+  var TYPES = [
+    ['h2', 'عنوان رئيسي'], ['h3', 'عنوان فرعي'], ['p', 'فقرة'], ['note', 'تنبيه ملوّن'],
+    ['list', 'قائمة'], ['table', 'جدول'], ['img', 'صورة'], ['video', 'فيديو'],
+    ['pdf', 'ملف PDF'], ['qa', 'سؤال وجواب']
+  ];
+  var TNAME = {};
+  TYPES.forEach(function (x) { TNAME[x[0]] = x[1]; });
+
+  var IC = {
+    up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>',
+    down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A2.5 2.5 0 0012.5 3H6a2 2 0 00-2 2v6.5A2.5 2.5 0 006.5 14"/></svg>',
+    trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9.5 7V4.5h5V7"/><path d="M6.5 7l1 13h9l1-13"/></svg>',
+    plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>',
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6v.6"/></svg>',
+    warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 21 20H3z"/><path d="M12 9.5v4.5"/><path d="M12 17.2v.4"/></svg>',
+    ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.6"/></svg>',
+    video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 11l5-3v8l-5-3z"/></svg>',
+    pdf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5"/><path d="M9 17v-4h1.6a1.2 1.2 0 010 2.4H9"/></svg>',
+    img: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="10" r="1.6"/><path d="M4 17l4.5-4.5L13 17l3-3 4 4"/></svg>',
+    edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l3.2-.6L20 6.6 17.4 4 4.6 16.8z"/></svg>',
+    eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.6"/></svg>'
+  };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function rtext(s) {
+    var h = esc(s);
+    h = h.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+    h = h.replace(/==([^=]+)==/g, '<mark>$1</mark>');
+    h = h.replace(/`([^`]+)`/g, '<span class="mth" dir="ltr">$1</span>');
+    return h.replace(/\n/g, '<br>');
+  }
+
+  /* ---------- بيانات الدروس ---------- */
+  function lesson(lid) {
+    var cs = window.CHAPTERS || [];
+    for (var i = 0; i < cs.length; i++) {
+      var ls = cs[i].lessons || [];
+      for (var j = 0; j < ls.length; j++) if (ls[j].id === lid) return ls[j];
+    }
+    return null;
+  }
+  function order() {
+    var out = [];
+    (window.CHAPTERS || []).forEach(function (c) {
+      (c.lessons || []).forEach(function (l) { if (!l.stub) out.push(l.id); });
+    });
+    return out;
+  }
+  function neighbours(lid) {
+    var o = order(), i = o.indexOf(lid);
+    return { prev: i > 0 ? o[i - 1] : null, next: (i >= 0 && i < o.length - 1) ? o[i + 1] : null };
+  }
+
+  /* درس تلقائي مبني من نصّ الدرس نفسه (شرحه وملخصه وأسئلته) — من غير أي معلومة جديدة */
+  function autoBlocks(lid) {
+    var l = lesson(lid);
+    if (!l) return [];
+    var b = [];
+    if (l.xl) b.push({ t: 'note', k: 'info', x: l.xl });
+    (l.explain || []).forEach(function (p) {
+      b.push({ t: 'h3', x: p.h + (p.f ? ' — ص ' + p.f : '') });
+      b.push({ t: 'p', x: p.p });
+    });
+    if ((l.sum || []).length) {
+      b.push({ t: 'h2', x: 'ملخص الدرس' });
+      b.push({ t: 'list', ord: true, items: l.sum.slice() });
+    }
+    var qa = (l.exam || []).filter(function (q) { return q && q.q; }).slice(0, 4);
+    if (qa.length) {
+      b.push({ t: 'h2', x: 'أسئلة للتثبيت' });
+      qa.forEach(function (q) { b.push({ t: 'qa', q: q.q, a: q.ans || q.a || '' }); });
+    }
+    return b;
+  }
+
+  /* درس نموذجي جاهز بكل أنواع البلوكات (محتواه من نصّ الدرس نفسه) */
+  var SEED = {
+    tf1l1: [
+      { t: 'note', k: 'info', x: 'الدرس ده في **سورة الملك** (ص ٥–٨): أسماء السورة وفضلها، ثم تفسير الآيات ١–٤.' },
+      { t: 'h2', x: 'أولًا: بين يدي السورة' },
+      { t: 'table', cap: 'السورة في جدول واحد (ص ٥)', head: ['البند', 'المعلومة'], rows: [
+        ['أسماؤها', 'تبارك · المانعة · المنجية · المجادلة'],
+        ['عدد آياتها', 'ثلاثون آية'],
+        ['زمان نزولها', 'مكية، بعد سورة المؤمنون وقبل الحاقة']
+      ] },
+      { t: 'img', src: 'assets/lessons/tf1-timeline.svg', cap: 'ترتيب نزول سورة الملك بين السور (ص ٥)' },
+      { t: 'h2', x: 'ثانيًا: تفسير الآيات ١–٤' },
+      { t: 'p', x: '==تبارك== تعالى وتعاظم عن صفات المخلوقين وكثر خيره ودام، و==بيده الملك== أي بتصرفه الملك والاستيلاء على كل موجود، و==قدير== قادر على الإيجاد والإمداد والإشقاء والإسعاد.' },
+      { t: 'note', k: 'warn', x: '**نقطة يغلط فيها الطلبة:** «أحسن عملًا» مش معناها الأكثر عددًا، لكن **أخلصه وأصوبه**: خالص لوجه الله، وعلى سنة رسول الله ﷺ.' },
+      { t: 'h3', x: 'خلق الموت والحياة — ص ٦–٧' },
+      { t: 'list', ord: true, items: [
+        'الحياة تعلق الروح بالبدن، والموت ضدها.',
+        'خلقهما ليمتحنكم بأمره ونهيه، فيظهر منكم ما علمه على علمكم.',
+        'قدّم الموت على الحياة لأن أقوى داعي للعمل أن يضع الإنسان موته بين عينيه.'
+      ] },
+      { t: 'h3', x: 'خلق السماوات طباقًا — ص ٨' },
+      { t: 'p', x: '==سبع سماوات طباقًا== يعني مطابقة بعضها فوق بعض، و==ما ترى في خلق الرحمن من تفاوت== يعني مفيش اختلاف ولا اضطراب، و==فارجع البصر هل ترى من فطور== يعني شقوقًا.' },
+      { t: 'qa', q: 'إيه الفرق بين «التفاوت» و«الفطور» في الآية؟', a: 'التفاوت: عدم التناسب والاختلاف والاضطراب. والفطور: الشقوق، جمع فطر.' },
+      { t: 'video', src: '', cap: 'مساحة فيديو للدرس — ضيف ملف الفيديو من المحرر (assets/videos/...).' },
+      { t: 'pdf', src: '', label: 'ملف PDF للدرس — ضيف مساره من المحرر.' }
+    ]
+  };
+
+  function blocksOf(lid) {
+    if (STORE[lid]) return STORE[lid];
+    if (SEED[lid]) return SEED[lid];
+    return autoBlocks(lid);
+  }
+  function isCustom(lid) { return !!STORE[lid]; }
+  var saveT = null;
+  function persist() {
+    if (saveT) clearTimeout(saveT);
+    saveT = setTimeout(function () {
+      try { localStorage.setItem(K, JSON.stringify(STORE)); } catch (e) {}
+    }, 400);
+  }
+  function setBlocks(lid, arr) { STORE[lid] = arr; persist(); }
+
+  /* ---------- عرض البلوكات ---------- */
+  function rb(b) {
+    var t = b.t;
+    if (t === 'h2') return '<h2 class="lb-h2">' + rtext(b.x) + '</h2>';
+    if (t === 'h3') return '<h3 class="lb-h3">' + rtext(b.x) + '</h3>';
+    if (t === 'p') return '<p class="lb-p">' + rtext(b.x) + '</p>';
+    if (t === 'note') {
+      var k = b.k === 'warn' ? 'warn' : (b.k === 'ok' ? 'ok' : 'info');
+      return '<div class="lb-note ' + k + '"><span class="lb-ni">' + (IC[k] || IC.info) + '</span><div>' + rtext(b.x) + '</div></div>';
+    }
+    if (t === 'list') {
+      var items = (b.items || []).filter(function (x) { return String(x).trim() !== ''; });
+      if (!items.length) return '';
+      var tag = b.ord ? 'ol' : 'ul';
+      return '<' + tag + ' class="lb-list">' + items.map(function (x) { return '<li>' + rtext(x) + '</li>'; }).join('') + '</' + tag + '>';
+    }
+    if (t === 'table') {
+      var head = b.head || [], rows = b.rows || [];
+      if (!head.length && !rows.length) return '';
+      var h = '<div class="lb-tw"><table class="lb-table">';
+      if (head.length) h += '<thead><tr>' + head.map(function (c) { return '<th>' + rtext(c) + '</th>'; }).join('') + '</tr></thead>';
+      h += '<tbody>' + rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + rtext(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+      if (b.cap) h += '<div class="lb-cap">' + rtext(b.cap) + '</div>';
+      return h;
+    }
+    if (t === 'img') {
+      if (!b.src) return '<div class="lb-empty">' + IC.img + '<b>مساحة صورة</b><span>ضيف مسار الصورة من المحرر</span></div>';
+      return '<figure class="lb-fig"><img src="' + esc(b.src) + '" alt="' + esc(b.cap || '') + '" loading="lazy">' +
+        (b.cap ? '<figcaption class="lb-cap">' + rtext(b.cap) + '</figcaption>' : '') + '</figure>';
+    }
+    if (t === 'video') {
+      if (!b.src) return '<div class="lb-empty">' + IC.video + '<b>مساحة فيديو</b><span>ضيف مسار الفيديو من المحرر</span></div>';
+      return '<figure class="lb-fig"><video controls playsinline preload="metadata" src="' + esc(b.src) + '"></video>' +
+        (b.cap ? '<figcaption class="lb-cap">' + rtext(b.cap) + '</figcaption>' : '') + '</figure>';
+    }
+    if (t === 'pdf') {
+      if (!b.src) return '<div class="lb-empty">' + IC.pdf + '<b>مساحة ملف PDF</b><span>ضيف مسار الملف من المحرر</span></div>';
+      return '<a class="lb-pdf" href="' + esc(b.src) + '" target="_blank" rel="noopener">' + IC.pdf +
+        '<span><b>' + rtext(b.label || 'ملف PDF') + '</b><span class="tiny">اضغط لفتح الملف</span></span></a>';
+    }
+    if (t === 'qa') {
+      if (!b.q) return '';
+      return '<details class="lb-qa"><summary><span class="lb-q">' + rtext(b.q) + '</span><span class="lb-chev">' + IC.down + '</span></summary>' +
+        '<div class="lb-a">' + rtext(b.a) + '</div></details>';
+    }
+    return '';
+  }
+
+  function view(lid) {
+    var l = lesson(lid);
+    if (!l) return null;
+    var bl = blocksOf(lid);
+    var nb = neighbours(lid);
+    var h = '<div class="wrap"><a class="back" href="#/lesson/' + esc(lid) + '">‹ رجوع للدرس</a>';
+    h += '<div class="row between"><span class="tiny" style="color:var(--gold)">درس منسّق</span>' +
+      '<a class="tiny lb-edit" href="#/lesson/' + esc(lid) + '/editor">' + IC.edit + 'تعديل</a></div>';
+    h += '<h1 class="lb-title">' + esc(l.title) + '</h1>';
+    h += '<div class="tiny" style="opacity:.8">ص ' + esc(l.pages) + '</div>';
+    h += '<div class="lb-body">' + bl.map(rb).join('') + '</div>';
+    h += '<div class="lb-nav">' +
+      (nb.prev ? '<a class="btn ghost" href="#/lesson/' + nb.prev + '/blocks">‹ الدرس السابق</a>' : '<span></span>') +
+      (nb.next ? '<a class="btn" href="#/lesson/' + nb.next + '/blocks">الدرس اللي بعده ›</a>' : '') + '</div>';
+    h += '<div class="lb-cta"><a class="btn ghost" href="#/lesson/' + esc(lid) + '/practice">تدريب فوري</a>' +
+      '<a class="btn ghost" href="#/lesson/' + esc(lid) + '/exam">امتحان الدرس</a></div>';
+    h += '</div>';
+    return { html: h, active: 'chapters' };
+  }
+
+  /* ---------- المحرر ---------- */
+  function field(i, k, val, ph, rows) {
+    return '<textarea class="eb-in" data-lb-f="' + i + '" data-lb-k="' + k + '" rows="' + (rows || 3) + '" placeholder="' + esc(ph || '') + '">' + esc(val == null ? '' : val) + '</textarea>';
+  }
+  function inline(i, k, val, ph) {
+    return '<input class="eb-in eb-one" data-lb-f="' + i + '" data-lb-k="' + k + '" value="' + esc(val == null ? '' : val) + '" placeholder="' + esc(ph || '') + '">';
+  }
+  function act(k, i, icon, label) {
+    return '<button type="button" class="eb-a" data-lb-' + k + '="' + i + '" aria-label="' + label + '" title="' + label + '">' + icon + '</button>';
+  }
+  function blockEditor(b, i) {
+    var h = '<div class="eb" data-eb="' + i + '">';
+    h += '<div class="eb-top"><span class="eb-t">' + esc(TNAME[b.t] || b.t) + '</span><span class="eb-acts">' +
+      act('up', i, IC.up, 'لأعلى') + act('down', i, IC.down, 'لأسفل') +
+      act('dup', i, IC.copy, 'تكرار') + act('del', i, IC.trash, 'حذف') + '</span></div>';
+    if (b.t === 'h2' || b.t === 'h3' || b.t === 'p') h += field(i, 'x', b.x, 'النص… وشوية تنسيق: **عريض** و==مهم==', b.t === 'p' ? 4 : 2);
+    else if (b.t === 'note') {
+      h += '<div class="eb-row"><label class="tiny">نوع التنبيه</label><select class="eb-sel" data-lb-f="' + i + '" data-lb-k="k">' +
+        [['info', 'معلومة'], ['warn', 'تحذير'], ['ok', 'تأكيد']].map(function (o) {
+          return '<option value="' + o[0] + '"' + ((b.k || 'info') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
+        }).join('') + '</select></div>' + field(i, 'x', b.x, 'نص التنبيه', 3);
+    }
+    else if (b.t === 'list') {
+      h += '<label class="eb-chk"><input type="checkbox" data-lb-f="' + i + '" data-lb-k="ord"' + (b.ord ? ' checked' : '') + '> قائمة مرقّمة</label>';
+      h += field(i, 'items', (b.items || []).join('\n'), 'كل بند في سطر', 6);
+    }
+    else if (b.t === 'table') {
+      h += '<div class="tiny">الصف الأول = رؤوس الأعمدة، وكل سطر بعده = صف، والفاصل بين الخلايا |</div>';
+      h += field(i, 'head', (b.head || []).join(' | '), 'اسم | المعلومة', 2);
+      h += field(i, 'rows', (b.rows || []).map(function (r) { return r.join(' | '); }).join('\n'), 'خلية | خلية', 5);
+      h += inline(i, 'cap', b.cap, 'تعليق تحت الجدول (اختياري)');
+    }
+    else if (b.t === 'img' || b.t === 'video' || b.t === 'pdf') {
+      h += inline(i, 'src', b.src, b.t === 'video' ? 'assets/videos/lesson.mp4' : (b.t === 'pdf' ? 'assets/pdf/lesson.pdf' : 'assets/lessons/pic.svg'));
+      h += inline(i, b.t === 'pdf' ? 'label' : 'cap', b.t === 'pdf' ? b.label : b.cap, b.t === 'pdf' ? 'اسم الملف اللي هيظهر' : 'تعليق تحت الصورة/الفيديو');
+      if (b.t !== 'video') {
+        h += '<div class="eb-file"><span class="tiny">أو اختار ملف من جهازك (بيتحوّل لنصّ جوّه التطبيق — للصور والملفات الصغيرة لحد ٩٠٠ كيلو)</span>' +
+          '<label class="eb-pick"><input type="file" accept="' + (b.t === 'img' ? 'image/*' : 'application/pdf') + '" data-lb-file="' + i + '">' +
+          '<span class="btn sm ghost">اختار ملف</span></label></div>';
+      } else {
+        h += '<div class="tiny" style="opacity:.75">الفيديو بيتحط في مجلد <b>assets/videos/</b> جوه الريبو ويكتب مساره هنا.</div>';
+      }
+    }
+    else if (b.t === 'qa') {
+      h += field(i, 'q', b.q, 'السؤال', 2) + field(i, 'a', b.a, 'الإجابة', 3);
+    }
+    h += '</div>';
+    return h;
+  }
+
+  function editor(lid) {
+    var l = lesson(lid);
+    if (!l) return null;
+    var bl = blocksOf(lid).slice();
+    var h = '<div class="wrap"><a class="back" href="#/lesson/' + esc(lid) + '/blocks">‹ معاينة الدرس</a>';
+    h += '<div class="row between"><span class="tiny" style="color:var(--gold)">محرر الدرس</span>' +
+      '<span class="tiny">' + bl.length + ' بلوك</span></div>';
+    h += '<h1 class="lb-title">' + esc(l.title) + '</h1>';
+    h += '<div class="lb-hint">كل تعديل بيتحفظ تلقائيًا على الجهاز. عشان التعديلات توصل لكل الطلبة، اعمل <b>تصدير</b> وابعت الملف مع البناء الجاي.</div>';
+    h += '<div class="eb-list" data-lb-list="' + esc(lid) + '">' + bl.map(blockEditor).join('') + '</div>';
+    h += '<div class="lb-add"><div class="tiny">ضيف بلوك</div><div class="lb-addg">' +
+      TYPES.map(function (x) { return '<button type="button" class="lb-addb" data-lb-add="' + x[0] + '">' + IC.plus + x[1] + '</button>'; }).join('') +
+      '</div></div>';
+    h += '<div class="lb-nav"><a class="btn ghost" href="#/lesson/' + esc(lid) + '/blocks">معاينة</a>' +
+      '<button type="button" class="btn" data-lb-reset="1">رجّع الدرس الأصلي</button></div>';
+    h += '<details class="lb-exp"><summary>تصدير / استيراد بيانات الدرس</summary>' +
+      '<div class="tiny">انسخ النصّ ده واحفظه، أو الصق نصّ درس واعمل استيراد.</div>' +
+      '<textarea class="eb-in" id="lbjson" rows="8">' + esc(JSON.stringify(bl, null, 1)) + '</textarea>' +
+      '<div class="lb-nav"><button type="button" class="btn ghost" data-lb-copy="1">انسخ</button>' +
+      '<button type="button" class="btn" data-lb-import="1">استيراد</button></div>' +
+      '<div class="tiny" id="lbmsg"></div></details>';
+    h += '</div>';
+    return { html: h, active: 'chapters' };
+  }
+
+  function newBlock(t) {
+    if (t === 'h2' || t === 'h3' || t === 'p') return { t: t, x: '' };
+    if (t === 'note') return { t: 'note', k: 'info', x: '' };
+    if (t === 'list') return { t: 'list', ord: false, items: [] };
+    if (t === 'table') return { t: 'table', head: ['', ''], rows: [['', '']] };
+    if (t === 'img') return { t: 'img', src: '', cap: '' };
+    if (t === 'video') return { t: 'video', src: '', cap: '' };
+    if (t === 'pdf') return { t: 'pdf', src: '', label: '' };
+    if (t === 'qa') return { t: 'qa', q: '', a: '' };
+    return { t: 'p', x: '' };
+  }
+
+  function bindEditor(lid) {
+    var list = document.querySelector('[data-lb-list]');
+    if (!list) return;
+    var bl = blocksOf(lid).slice();
+    var rerender = function () { if (window.__lbRender) window.__lbRender(); };
+
+    function commit(next) { bl = next; setBlocks(lid, bl); rerender(); }
+
+    list.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null;
+      if (!b) return;
+      var g = function (k) { return b.getAttribute('data-lb-' + k); };
+      if (g('del') != null) { var i = +g('del'); bl.splice(i, 1); return commit(bl); }
+      if (g('up') != null) { var i2 = +g('up'); if (i2 > 0) { var t = bl[i2 - 1]; bl[i2 - 1] = bl[i2]; bl[i2] = t; commit(bl); } return; }
+      if (g('down') != null) { var i3 = +g('down'); if (i3 < bl.length - 1) { var t2 = bl[i3 + 1]; bl[i3 + 1] = bl[i3]; bl[i3] = t2; commit(bl); } return; }
+      if (g('dup') != null) { var i4 = +g('dup'); bl.splice(i4 + 1, 0, JSON.parse(JSON.stringify(bl[i4]))); return commit(bl); }
+    });
+
+    list.addEventListener('input', function (e) {
+      var el = e.target;
+      var fi = el.getAttribute('data-lb-f'), k = el.getAttribute('data-lb-k');
+      if (fi == null || !k) return;
+      var i = +fi;
+      if (!bl[i]) return;
+      var v = el.value;
+      if (k === 'items') bl[i].items = v.split('\n');
+      else if (k === 'head') bl[i].head = v.split('|').map(function (s) { return s.trim(); });
+      else if (k === 'rows') bl[i].rows = v.split('\n').filter(function (s) { return s.trim() !== ''; }).map(function (r) { return r.split('|').map(function (s) { return s.trim(); }); });
+      else if (k === 'ord') bl[i].ord = !!el.checked;
+      else bl[i][k] = v;
+      setBlocks(lid, bl);
+    });
+    list.addEventListener('change', function (e) {
+      var el = e.target;
+      var fi = el.getAttribute('data-lb-f'), k = el.getAttribute('data-lb-k');
+      if (fi != null && k === 'ord') { bl[+fi].ord = !!el.checked; setBlocks(lid, bl); return; }
+      if (fi != null && k === 'k') { bl[+fi].k = el.value; setBlocks(lid, bl); return; }
+      var fl = el.getAttribute('data-lb-file');
+      if (fl != null && el.files && el.files[0]) {
+        var i = +fl, f = el.files[0];
+        if (f.size > 900 * 1024) { alert('الملف أكبر من ٩٠٠ كيلو. حطّه في مجلد assets واكتب مساره بدل ما ترفعه هنا.'); return; }
+        var fr = new FileReader();
+        fr.onload = function () { bl[i].src = String(fr.result); setBlocks(lid, bl); rerender(); };
+        fr.readAsDataURL(f);
+      }
+    });
+
+    var addBox = document.querySelector('.lb-addg');
+    if (addBox) addBox.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-lb-add]') : null;
+      if (!b) return;
+      bl.push(newBlock(b.getAttribute('data-lb-add')));
+      setBlocks(lid, bl);
+      rerender();
+      window.scrollTo(0, document.body.scrollHeight);
+    });
+    var rst = document.querySelector('[data-lb-reset]');
+    if (rst) rst.addEventListener('click', function () {
+      if (!confirm('هيرجع الدرس لنسخته الأصلية وهتخسر تعديلاتك عليه. تكمل؟')) return;
+      delete STORE[lid]; persist(); rerender();
+    });
+    var cp = document.querySelector('[data-lb-copy]');
+    if (cp) cp.addEventListener('click', function () {
+      var ta = document.getElementById('lbjson'), msg = document.getElementById('lbmsg');
+      if (!ta) return;
+      try {
+        ta.select();
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value);
+        else document.execCommand('copy');
+        if (msg) msg.textContent = 'اتنسخ ✔';
+      } catch (err) { if (msg) msg.textContent = 'اختار النصّ وانسخه بإيدك'; }
+    });
+    var im = document.querySelector('[data-lb-import]');
+    if (im) im.addEventListener('click', function () {
+      var ta = document.getElementById('lbjson'), msg = document.getElementById('lbmsg');
+      if (!ta) return;
+      try {
+        var arr = JSON.parse(ta.value);
+        if (!Array.isArray(arr)) throw new Error('مش قائمة');
+        setBlocks(lid, arr);
+        rerender();
+      } catch (err) { if (msg) msg.textContent = 'النصّ مش JSON صحيح'; }
+    });
+  }
+
+  /* ---------- لوحة التحكم ---------- */
+  function dashboard() {
+    var cs = window.CHAPTERS || [];
+    var h = '<div class="wrap"><a class="back" href="#/">‹ المواد</a>';
+    h += '<h1 class="lb-title">محرر الدروس</h1>';
+    h += '<div class="lb-hint">اختار أي درس وشوفه منسّق، أو عدّله بلوك بلوك. أي درس لسه ما اتعدّلش بيتولّد تلقائيًا من نصّه.</div>';
+    cs.forEach(function (c) {
+      var ls = (c.lessons || []).filter(function (l) { return !l.stub; });
+      if (!ls.length) return;
+      h += '<div class="sec-title" style="margin-top:16px"><h2>' + esc(c.title) + '</h2><span>' + ls.length + '</span></div>';
+      ls.forEach(function (l) {
+        h += '<div class="ed-row"><span class="ed-t">' + esc(l.title) + '</span>' +
+          '<span class="ed-a">' + (isCustom(l.id) ? '<span class="ed-dot"></span>' : '') +
+          '<a class="eb-a" href="#/lesson/' + esc(l.id) + '/blocks" aria-label="معاينة">' + IC.eye + '</a>' +
+          '<a class="eb-a" href="#/lesson/' + esc(l.id) + '/editor" aria-label="تعديل">' + IC.edit + '</a></span></div>';
+      });
+    });
+    h += '</div>';
+    return { html: h, active: 'chapters' };
+  }
+
+  window.LB = {
+    view: view, editor: editor, bindEditor: bindEditor, dashboard: dashboard,
+    blocksOf: blocksOf, setBlocks: setBlocks, autoBlocks: autoBlocks, lesson: lesson,
+    neighbours: neighbours
+  };
+})();
+
 /* ==== app.js ==== */
 /* المعلم — app logic (vanilla, no deps) */
 (function () {
@@ -42584,8 +43066,16 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
       '<button class="ibx" data-install-close="1" aria-label="إغلاق"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>' +
       '</div>';
   }
+  /* أيقونات SVG (مفيش إيموجي في الواجهة) */
+  var SVG = {
+    home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.2 12 4l8 7.2"/><path d="M6.5 10.5V20h11v-9.5"/></svg>',
+    star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"/></svg>',
+    book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.4 5.2 8.3 4.6 5 4.6v13.2c3.3 0 5.4.6 7 1.9 1.6-1.3 3.7-1.9 7-1.9V4.6c-3.3 0-5.4.6-7 1.9z"/><path d="M12 6.5v13.2"/></svg>',
+    play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.6l6 3.4-6 3.4z"/></svg>',
+    rows: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h13"/></svg>'
+  };
   function nav(active) {
-    var items = [['#/', 'home', '\u2302', 'المواد'], ['#/scores', 'scores', '\u2605', 'درجاتي'], ['#/books', 'books', '\uD83D\uDCDA', 'الكتب']];
+    var items = [['#/', 'home', SVG.home, 'المواد'], ['#/scores', 'scores', SVG.star, 'درجاتي'], ['#/books', 'books', SVG.book, 'الكتب']];
     var n = mistakesCount();
     return '<nav class="nav three">' + items.map(function (it) {
       var b = (it[1] === 'scores' && n) ? '<span class="nb">' + n + '</span>' : '';
@@ -42790,7 +43280,14 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
     h += '</div>';
     if (exm.length) h += '<a class="btn" href="#/lesson/' + lid + '/exam">امتحان الدرس (' + (exm.length === 1 ? 'سؤال واحد' : iso(exm.length) + ' أسئلة') + ')</a>';
     if (sumOf(l).length) h += '<a class="btn ghost" href="#/lesson/' + lid + '/summary">ملخص الدرس (' + iso(sumOf(l).length) + ' نقاط)</a>';
-    if (ex.length) h += '<a class="btn" href="#/lesson/' + lid + '/teacher">🎬 مساعدك الذكي</a>';
+    h += '<a class="btn" href="#/lesson/' + lid + '/blocks">' + SVG.rows + 'الدرس المنسّق</a>';
+    if (ex.length) h += '<a class="btn ghost" href="#/lesson/' + lid + '/teacher">' + SVG.play + 'مساعدك الذكي</a>';
+    var _nb = (window.LB ? LB.neighbours(lid) : { prev: null, next: null });
+    if (_nb.prev || _nb.next) {
+      h += '<div class="lb-nav" style="margin-top:12px">' +
+        (_nb.prev ? '<a class="btn ghost" href="#/lesson/' + _nb.prev + '">‹ الدرس السابق</a>' : '<span></span>') +
+        (_nb.next ? '<a class="btn ghost" href="#/lesson/' + _nb.next + '">الدرس اللي بعده ›</a>' : '') + '</div>';
+    }
     if (exm.length && l.xl) h += '<div class="tiny" style="margin-top:-2px;color:var(--gold)">' + bd(l.xl) + '</div>';
     if ((l.skip || []).length) h += '<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line)"><div class="tiny" style="color:var(--gold)">في الكتاب ومش هنا</div>' +
       l.skip.map(function (s) {
@@ -43802,6 +44299,8 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
       else if (p[2] === 'summary') v = viewLessonSummary(p[1]);
       else if (p[2] === 'teacher') v = viewTeacher(p[1]);
       else if (p[2] === 'practice') v = viewPractice(p[1], p[3]);
+      else if (p[2] === 'blocks') v = (window.LB ? LB.view(p[1]) : null) || viewLesson(p[1]);
+      else if (p[2] === 'editor') v = (window.LB ? LB.editor(p[1]) : null) || viewLesson(p[1]);
       else if (p[2] === 'exam') { if (!X || X.id !== p[1] || X.submitted === undefined) startExam('lesson', p[1]); v = viewExam(); }
       else v = viewLesson(p[1]);
     }
@@ -43812,6 +44311,7 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
     else if (p[0] === 'scores') v = viewScores(p[1]);
     else if (p[0] === 'weak' || p[0] === 'mistakes') v = viewScores();
     else if (p[0] === 'track') { S.track = p[1] === 'art' ? 'art' : 'sci'; save(); v = viewHome(); }
+    else if (p[0] === 'editor') v = (window.LB ? LB.dashboard() : null) || viewHome();
     else if (p[0] === 'books') v = viewBooks();
     else if (p[0] === 'exams') v = viewExams();
     else if (p[0] === 'about') v = viewAbout();
@@ -43892,6 +44392,8 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
         }
       });
     });
+    window.__lbRender = render;
+    if (p[0] === 'lesson' && p[2] === 'editor' && window.LB) LB.bindEditor(p[1]);
     bindBoards();
     var rv = document.getElementById('reveal');
     if (rv) rv.addEventListener('click', function () { if (P && !P.done) { P.answered = true; render(); } });

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380" role="img" aria-label="أقسام الحكم العقلي">
+  <rect width="800" height="380" rx="26" fill="#0b2b23"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle">
+    <text x="400" y="60" font-size="26" fill="#9fc3b4">الحكم العقلي ثلاثة</text>
+    <g>
+      <circle cx="160" cy="200" r="86" fill="none" stroke="#d9b96a" stroke-width="3"/>
+      <text x="160" y="192" font-size="27" fill="#f7e6bd">واجب</text>
+      <text x="160" y="226" font-size="19" fill="#9fc3b4">لا يتصور عدمه</text>
+    </g>
+    <g>
+      <circle cx="400" cy="200" r="86" fill="none" stroke="#d9b96a" stroke-width="3"/>
+      <text x="400" y="192" font-size="27" fill="#f7e6bd">جائز</text>
+      <text x="400" y="226" font-size="19" fill="#9fc3b4">يقبل الوجود والعدم</text>
+    </g>
+    <g>
+      <circle cx="640" cy="200" r="86" fill="none" stroke="#d9b96a" stroke-width="3"/>
+      <text x="640" y="192" font-size="27" fill="#f7e6bd">مستحيل</text>
+      <text x="640" y="226" font-size="19" fill="#9fc3b4">لا يتصور وجوده</text>
+    </g>
+    <text x="400" y="340" font-size="19" fill="#9fc3b4">وهو ما لا يقبل النقيضين، ولا يخفى على عاقل</text>
+  </g>
+</svg>

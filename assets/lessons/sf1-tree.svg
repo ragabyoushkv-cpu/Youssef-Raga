@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="أقسام الفعل في الصرف">
+  <rect width="800" height="420" rx="26" fill="#0b2b23"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle">
+    <rect x="300" y="40" width="200" height="70" rx="16" fill="#d9b96a"/>
+    <text x="400" y="86" font-size="32" fill="#0b2b23">الفعل</text>
+    <g stroke="#d9b96a" stroke-width="2.5" fill="none" opacity=".8">
+      <path d="M400 110v40M400 150H200v40M400 150h200v40"/>
+    </g>
+    <rect x="90" y="190" width="220" height="64" rx="14" fill="none" stroke="#9fc3b4" stroke-width="2.5"/>
+    <text x="200" y="231" font-size="27" fill="#f2ede1">صحيح</text>
+    <rect x="490" y="190" width="220" height="64" rx="14" fill="none" stroke="#9fc3b4" stroke-width="2.5"/>
+    <text x="600" y="231" font-size="27" fill="#f2ede1">معتل</text>
+    <g stroke="#9fc3b4" stroke-width="2" fill="none" opacity=".7">
+      <path d="M200 254v30M120 284h160M120 284v30M280 284v30"/>
+      <path d="M600 254v30M520 284h160M520 284v30M680 284v30"/>
+    </g>
+    <text x="120" y="345" font-size="22" fill="#d9b96a">سالم</text>
+    <text x="280" y="345" font-size="22" fill="#d9b96a">مهموز · مضعّف</text>
+    <text x="520" y="345" font-size="22" fill="#d9b96a">مثال · أجوف</text>
+    <text x="680" y="345" font-size="22" fill="#d9b96a">ناقص · لفيف</text>
+    <text x="400" y="398" font-size="20" fill="#9fc3b4">التقسيم بحسب حروف العلة في أصول الفعل</text>
+  </g>
+</svg>
