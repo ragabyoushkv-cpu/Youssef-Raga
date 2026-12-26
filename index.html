@@ -285,6 +285,8 @@ a{color:var(--gold2);text-decoration:none}
   background:rgba(217,180,91,.12);color:var(--gold2);font-size:11.5px;font-weight:700;margin-top:2px
 }
 .opt .ot{text-align:right;min-width:0}
+.opt.short .ot{text-align:center;font-size:19px;font-weight:800;color:var(--text);letter-spacing:.5px}
+.opt.short{padding:13px}
 .opt.correct{border-color:rgba(57,185,138,.7);background:rgba(57,185,138,.12)}
 .opt.correct .k{background:var(--ok);color:#04120e}
 .opt.wrong{border-color:rgba(226,104,95,.7);background:rgba(226,104,95,.12)}
@@ -10328,7 +10330,7 @@ window.INSTINCT_LINK = 'https://app.instinct.com';
 window.FULL_EXAMS = window.FULL_EXAMS || [];
 window.FULL_EXAMS.push({
   id: 'real1', subject: 'physics', real: true,
-  title: 'نموذج 1',
+  title: 'نموذج ١',
   source: 'من ملف نماذج امتحان الفيزياء — الصف الثاني الثانوي الأزهري، ترم أول 2026 (إعداد: مدكور محمد سلامة). الزمن في الورقة: ساعة ونصف.',
   minutes: 90,
   questions: [
@@ -42388,7 +42390,7 @@ var TSAY = {
      والملفات اسمها <id>_p1.mp4 و<id>_p2.mp4).
      اللينك بيتولّد من (tag المادة + id الدرس) — مفيش فهرس أسماء ملفات.
      رفعت درس جديد؟ ضيف سطره هنا وبس: `ad1l17: 1` أو `ad1l18: 2` للجزئين.
-     الحساب الحالي: 16 مادة · 228 درس · 231 ملف. */
+     الحساب الحالي: 16 مادة · 238 درس · 241 ملف. */
   var HAVE = {
     'videos-physics': {
       c1l1:1, c1l2:1, c1l3:1, c2l1:1, c2l2:1, c2l3:1, c3l1:1, c3l2:1, c3l3:1, c4l1:1,
@@ -42408,7 +42410,8 @@ var TSAY = {
       ap1l3:1, ap1l4:1, ap1l5:1, ap1l6:1, ap2l1:1, ap2l2:1, ap2l3:1, ap2l4:1, ap2l5:1
     },
     'videos-nahw': {
-      nh1l1:1, nh2l9:1
+      nh1l1:1, nh1l2:1, nh1l3:1, nh2l1:1, nh2l2:1, nh2l3:1, nh2l4:1, nh2l5:1, nh2l6:1, nh2l7:1,
+      nh2l8:1, nh2l9:1
     },
     'videos-sarf': {
       sf1l1:1, sf1l2:1, sf1l3:1, sf2l1:1, sf3l5:1
@@ -42528,6 +42531,8 @@ var TSAY = {
       return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
     });
   }
+
+  function toAr(v) { return String(v == null ? '' : v).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); }); }
   function rtext(s) {
     var h = esc(s);
     h = h.replace(/\*\*(?=\S)([^*]+?)(?<=\S)\*\*/g, '<b>$1</b>');
@@ -42565,7 +42570,7 @@ var TSAY = {
     if (l.xl) b.push({ t: 'note', k: 'info', x: l.xl });
     var vus = (window.videoUrls ? videoUrls(lid) : []);
     vus.forEach(function (u, i) {
-      b.push({ t: 'video', src: u, cap: 'فيديو الدرس — أونلاين' + (vus.length > 1 ? ' (الجزء ' + (i + 1) + ' من ' + vus.length + ')' : '') });
+      b.push({ t: 'video', src: u, cap: 'فيديو الدرس — أونلاين' + (vus.length > 1 ? ' (الجزء ' + toAr(i + 1) + ' من ' + toAr(vus.length) + ')' : '') });
     });
     (l.explain || []).forEach(function (p) {
       b.push({ t: 'h3', x: p.h + (p.f ? ' — ص ' + p.f : '') });
@@ -42752,7 +42757,7 @@ var TSAY = {
     var bl = blocksOf(lid).slice();
     var h = '<div class="wrap"><a class="back" href="#/lesson/' + esc(lid) + '/blocks">‹ معاينة الدرس</a>';
     h += '<div class="row between"><span class="tiny" style="color:var(--gold)">محرر الدرس</span>' +
-      '<span class="tiny">' + bl.length + ' بلوك</span></div>';
+      '<span class="tiny">' + toAr(bl.length) + ' بلوك</span></div>';
     h += '<h1 class="lb-title">' + esc(l.title) + '</h1>';
     h += '<div class="lb-hint">كل تعديل بيتحفظ تلقائيًا على الجهاز. عشان التعديلات توصل لكل الطلبة، اعمل <b>تصدير</b> وابعت الملف مع البناء الجاي.</div>';
     h += '<div class="eb-list" data-lb-list="' + esc(lid) + '">' + bl.map(blockEditor).join('') + '</div>';
@@ -42877,7 +42882,7 @@ var TSAY = {
     cs.forEach(function (c) {
       var ls = (c.lessons || []).filter(function (l) { return !l.stub; });
       if (!ls.length) return;
-      h += '<div class="sec-title" style="margin-top:16px"><h2>' + esc(c.title) + '</h2><span>' + ls.length + '</span></div>';
+      h += '<div class="sec-title" style="margin-top:16px"><h2>' + esc(c.title) + '</h2><span>' + toAr(ls.length) + '</span></div>';
       ls.forEach(function (l) {
         h += '<div class="ed-row"><span class="ed-t">' + esc(l.title) + '</span>' +
           '<span class="ed-a">' + (isCustom(l.id) ? '<span class="ed-dot"></span>' : '') +
@@ -42993,8 +42998,17 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
     });
   }
   function bd(s) { return esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>'); }
-  function ar(n) { return String(n); }
-  function iso(x) { return '<span dir="ltr" style="unicode-bidi:isolate">' + esc(x) + '</span>'; }
+  /* الأرقام في الواجهة عربي-هندي زي باقي التطبيق */
+  function toAr(v) {
+    return String(v == null ? '' : v).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); });
+  }
+  function ar(n) { return toAr(n); }
+  /* الأرقام العربية بتترتّب صح لوحدها في سياق RTL؛ العزل LTR للحاجات اللي فيها لاتيني بس */
+  function iso(x) {
+    var t = toAr(x);
+    if (/[A-Za-z]/.test(t)) return '<span dir="ltr" style="unicode-bidi:isolate">' + esc(t) + '</span>';
+    return esc(t);
+  }
   /* الرموز الرياضية بين علامتين `...`: التعبير كله (من أوله لآخره) بيتحط في عنصر واحد
      اتجاهه من الشمال لليمين، ومكتوب بترتيبه الرياضي زي كتاب المدرسة، فالمعادلة بتتقري
      صح وهي جوه الجملة العربي، والجملة العربي حواليه هي اللي بتتقري من اليمين. */
@@ -43039,6 +43053,11 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
       i = b + 1;
     }
     return out;
+  }
+  /* الاختيار لو قصير (رقم أو كلمة واحدة) بيتوسّط الصف ويتكبّر عشان يبان إنه اختيار */
+  function oShort(s) {
+    var t = String(s == null ? '' : s).replace(/[`*]/g, '').trim();
+    return t.length <= 2 ? ' short' : '';
   }
   function pct(c, t) { return t ? Math.round((c / t) * 100) : 0; }
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
@@ -43233,9 +43252,9 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
     var d = Math.floor(ms / 86400000), h = Math.floor(ms % 86400000 / 3600000), m = Math.floor(ms % 3600000 / 60000);
     var cls = 'cd' + (ms < 3 * 86400000 ? ' urgent' : '');
     return '<div class="' + cls + '">' +
-      '<div class="u"><b class="num">' + d + '</b><span>يوم</span></div>' +
-      '<div class="u"><b class="num">' + h + '</b><span>ساعة</span></div>' +
-      '<div class="u"><b class="num">' + m + '</b><span>دقيقة</span></div>' +
+      '<div class="u"><b class="num">' + toAr(d) + '</b><span>يوم</span></div>' +
+      '<div class="u"><b class="num">' + toAr(h) + '</b><span>ساعة</span></div>' +
+      '<div class="u"><b class="num">' + toAr(m) + '</b><span>دقيقة</span></div>' +
       '</div>';
   }
   /* ---------- views ---------- */
@@ -43381,7 +43400,7 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
         (BOOK_EX[c.id].dropped ? '<div class="tiny" style="margin-top:8px;opacity:.75">' + esc(BOOK_EX[c.id].dropped) + '</div>' : '') + '</div>';
     }
     if (c.lessons.some(function (l) { return !l.stub; })) h += '<a class="btn ghost" href="#/summary/' + c.id + '">ملخص الباب — قراءة سريعة قبل الامتحان</a>';
-    h += '<div class="sec-title"><h2>الدروس</h2><span>' + c.lessons.length + '</span></div>';
+    h += '<div class="sec-title"><h2>الدروس</h2><span>' + ar(c.lessons.length) + '</span></div>';
     c.lessons.forEach(function (l, i) {
       var s = st[l.id];
       var meta;
@@ -43389,13 +43408,13 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
         meta = 'ص ' + iso(l.pages) + ' في الكتاب' + (l.ex ? ' · التدريبات ص ' + iso(l.ex) : '') + ' · المحتوى بيتنقل من الكتاب';
       } else {
         var bits = [];
-        if ((l.explain || []).length) bits.push((l.explain || []).length + ' أجزاء شرح');
-        if ((l.practice || []).length) bits.push((l.practice || []).length + ' تدريب');
-        if ((l.exam || []).length) bits.push((l.exam || []).length + ' امتحان');
+        if ((l.explain || []).length) bits.push(ar((l.explain || []).length) + ' أجزاء شرح');
+        if ((l.practice || []).length) bits.push(ar((l.practice || []).length) + ' تدريب');
+        if ((l.exam || []).length) bits.push(ar((l.exam || []).length) + ' امتحان');
         if (!bits.length) bits.push('فاضي');
         meta = bits.join(' · ') + (s ? ' · ' + s.p + '٪' : '');
       }
-      h += '<a class="item" href="#/lesson/' + l.id + '"><span class="n">' + (i + 1) + '</span>' +
+      h += '<a class="item" href="#/lesson/' + l.id + '"><span class="n">' + ar(i + 1) + '</span>' +
         '<span class="grow"><b>' + esc(l.title) + '</b><span>' + meta + '</span></span><span class="go">›</span></a>';
     });
     h += '</div>';
@@ -43443,8 +43462,8 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
     }
     var ex = l.explain || [], pr = l.practice || [], exm = l.exam || [];
     h += '<div class="card"><div class="grid" style="gap:8px">';
-    if (ex.length) h += '<a class="tile" href="#/lesson/' + lid + '/explain" style="background:linear-gradient(180deg,#0d3028,#081f19)"><span class="ic">✦</span><b>الشرح</b><span>' + ex.length + ' أجزاء</span></a>';
-    if (pr.length) h += '<a class="tile" href="#/lesson/' + lid + '/practice" style="background:linear-gradient(180deg,#0d3028,#081f19)"><span class="ic">✎</span><b>تدريب</b><span>' + pr.length + ' أسئلة فورية</span></a>';
+    if (ex.length) h += '<a class="tile" href="#/lesson/' + lid + '/explain" style="background:linear-gradient(180deg,#0d3028,#081f19)"><span class="ic">✦</span><b>الشرح</b><span>' + ar(ex.length) + ' أجزاء</span></a>';
+    if (pr.length) h += '<a class="tile" href="#/lesson/' + lid + '/practice" style="background:linear-gradient(180deg,#0d3028,#081f19)"><span class="ic">✎</span><b>تدريب</b><span>' + ar(pr.length) + ' أسئلة فورية</span></a>';
     h += '</div>';
     if (exm.length) h += '<a class="btn" href="#/lesson/' + lid + '/exam">امتحان الدرس (' + (exm.length === 1 ? 'سؤال واحد' : iso(exm.length) + ' أسئلة') + ')</a>';
     if (sumOf(l).length) h += '<a class="btn ghost" href="#/lesson/' + lid + '/summary">ملخص الدرس (' + iso(sumOf(l).length) + ' نقاط)</a>';
@@ -43515,7 +43534,7 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
     var c = CH[cid]; if (!c) return viewSubject();
     var rows = chapterSum(cid);
     var h = '<div class="wrap"><a class="back" href="#/chapter/' + c.id + '">‹ ' + esc(c.title) + '</a>';
-    h += '<div class="sec-title"><h2>ملخص ' + esc(c.title) + '</h2><span>' + rows.length + ' دروس</span></div>';
+    h += '<div class="sec-title"><h2>ملخص ' + esc(c.title) + '</h2><span>' + ar(rows.length) + ' دروس</span></div>';
     if (!rows.length) {
       h += '<div class="empty"><span class="ic">✎</span>الملخصات بتتجهّز مع كل درس.</div></div>';
       return { html: h, active: 'chapters' };
@@ -43534,7 +43553,7 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
       });
     });
     if (terms.length) {
-      h += '<div class="sec-title"><h2>المصطلحات والموضوعات</h2><span>' + terms.length + '</span></div>' +
+      h += '<div class="sec-title"><h2>المصطلحات والموضوعات</h2><span>' + ar(terms.length) + '</span></div>' +
         '<div class="card flat"><div class="chips">' + terms.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join('') + '</div></div>';
     }
     h += '</div>';
@@ -43561,10 +43580,10 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
     var c = CH[cid]; if (!c) return viewSubject();
     var rows = chapterSum(cid);
     var h = '<div class="wrap"><a class="back" href="#/summary/' + c.id + '">‹ ملخص ' + esc(c.title) + '</a>';
-    h += '<div class="sec-title"><h2>ذاكرة سريعة — ' + esc(c.title) + '</h2><span>' + rows.length + ' دروس</span></div>';
+    h += '<div class="sec-title"><h2>ذاكرة سريعة — ' + esc(c.title) + '</h2><span>' + ar(rows.length) + ' دروس</span></div>';
     h += '<div class="tiny" style="margin:-4px 0 10px;opacity:.8">اقراها ورا بعض قبل الامتحان. النقاط دي من نص الدروس نفسها.</div>';
     rows.forEach(function (r, i) {
-      h += '<div class="card flat"><div class="tiny" style="color:var(--gold)">درس ' + (i + 1) + '</div>' +
+      h += '<div class="card flat"><div class="tiny" style="color:var(--gold)">درس ' + ar(i + 1) + '</div>' +
         '<b style="display:block;font-size:15px;margin-bottom:6px">' + esc(r.l.title) + '</b>' +
         sumBlock(r.pts, r.l.sumkey) + '</div>';
     });
@@ -43737,7 +43756,7 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
     if (P.done) {
       var p = pct(P.correct, P.qs.length);
       h += '<div class="card"><div class="scorebig"><div class="v num">' + p + '٪</div>' +
-        '<div class="d">' + P.correct + ' صح من ' + P.qs.length + '</div></div>';
+        '<div class="d">' + ar(P.correct) + ' صح من ' + ar(P.qs.length) + '</div></div>';
       h += '<div class="hr"></div><div class="tiny">' + (p >= 80 ? 'ممتاز، الدرس ده تمام. جرب الامتحان عليه.' : p >= 50 ? 'كويس، بس فيه حاجات محتاجة تركيز. راجع الشرح وأعد التدريب.' : 'محتاج ترجع للشرح تاني قبل الامتحان.') + '</div></div>';
       if (P.mode === 'bookex') {
         h += '<a class="btn" href="#/bookex/' + P.cid + '/write">أسئلة المقال من الكتاب ›</a>';
@@ -43773,7 +43792,7 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
       return { html: h, active: P.mode === 'mistakes' ? 'scores' : 'chapters' };
     }
     q.options.forEach(function (o, i) {
-      var cls = 'opt';
+      var cls = 'opt' + oShort(o);
       if (P.answered) {
         if (i === q.a) cls += ' correct';
         else if (i === P.chosen) cls += ' wrong';
@@ -43799,7 +43818,7 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
     var h = '<div class="wrap">';
     h += '<div class="timer' + (left < 60000 ? ' low' : '') + '"><span>' + esc(X.title) + ' · ' + iso(X.i + 1) + ' من ' + iso(X.qs.length) +
       (X.kind === 'full' ? ' · ' + iso(X.qs[X.i].marks) + ' درجة' : '') + '</span>' +
-      '<b class="num" id="tval">' + pad(mm) + ':' + pad(ss) + '</b></div>';
+      '<b class="num" id="tval">' + toAr(pad(mm) + ':' + pad(ss)) + '</b></div>';
     var xl = (X.kind === 'lesson' && LS_[X.id] && LS_[X.id].xl) ? LS_[X.id].xl : '';
     h += '<div class="card">' + (xl ? '<div class="tiny" style="color:var(--gold);margin-bottom:8px">' + bd(xl) + '</div>' : '') + '<div class="qbox">' + mth(q.q) + '</div>';
     if (q.type === 'write') {
@@ -43810,7 +43829,7 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
       h += boardHTML('e|' + X.id + '|' + (q.id || qkey(q)), 'سابورتك — مساحة بيضا تكتب فيها بإيدك');
     } else {
       q.options.forEach(function (o, i) {
-        h += '<button class="opt' + (X.answers[X.i] === i ? ' correct' : '') + '" data-opt="' + i + '"><span class="k">' + 'أبجد'[i] + '</span><span class="ot">' + mth(o) + '</span></button>';
+        h += '<button class="opt' + oShort(o) + (X.answers[X.i] === i ? ' correct' : '') + '" data-opt="' + i + '"><span class="k">' + 'أبجد'[i] + '</span><span class="ot">' + mth(o) + '</span></button>';
       });
     }
     h += '<div class="hr"></div><div class="row between">' +
@@ -43914,7 +43933,7 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
     if (weak.length) {
       h += '<div class="sec-title"><h2>ضعيف في</h2><span>دوس للتدريب</span></div>';
       weak.forEach(function (x) {
-        h += '<a class="item weak" href="#/lesson/' + x.id + '/practice"><span class="n">' + x.p + '٪</span>' +
+        h += '<a class="item weak" href="#/lesson/' + x.id + '/practice"><span class="n">' + ar(x.p) + '٪</span>' +
           '<span class="grow"><b>' + esc(x.l.title) + '</b><span>' + esc(CH[x.l.chapterId].title) + '</span></span><span class="go">›</span></a>';
       });
     } else if (arr.length) {
@@ -43988,14 +44007,14 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
 
   function viewBooks() {
     var h = '<div class="wrap"><a class="back" href="#/">‹ رجوع</a>';
-    h += '<div class="sec-title"><h2>الكتب والنماذج</h2><span>' + BOOKS.length + ' ملف</span></div>';
+    h += '<div class="sec-title"><h2>الكتب والنماذج</h2><span>' + ar(BOOKS.length) + ' ملف</span></div>';
     if (!BOOKS.length) {
       h += '<div class="empty"><span class="ic">📚</span>مفيش ملفات لسه.<br><span class="tiny">الملفات بتتحط في فولدر <code class="k">books</code> جنب التطبيق.</span></div>';
     } else {
       var groups = {};
       BOOKS.forEach(function (b) { (groups[b.subject] = groups[b.subject] || []).push(b); });
       Object.keys(groups).forEach(function (sub) {
-        h += '<div class="sec-title"><h2>' + esc(sub) + '</h2><span>' + groups[sub].length + '</span></div><div class="list">';
+        h += '<div class="sec-title"><h2>' + esc(sub) + '</h2><span>' + ar(groups[sub].length) + '</span></div><div class="list">';
         groups[sub].forEach(function (b) {
           h += '<a class="lrow" href="' + esc(b.file) + '" target="_blank" rel="noopener">' +
             '<span class="grow"><b>' + esc(b.title) + '</b><div class="tiny">' + esc(b.file) + '</div></span><span class="go" style="color:var(--gold)">↗</span></a>';
@@ -44184,7 +44203,7 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
     var h = '<div class="pg-board">';
     r.slice(0, limit || 10).forEach(function (p, i) {
       h += '<div class="pg-row' + (p.name === me ? ' me' : '') + '">' +
-        '<span class="pg-rk">' + (i + 1) + '</span>' +
+        '<span class="pg-rk">' + ar(i + 1) + '</span>' +
         '<span class="pg-nm">' + esc(p.name) + (p.name === me ? ' <span class="tiny" style="color:var(--gold)">(أنت)</span>' : '') + '</span>' +
         '<span class="tiny">' + esc(gLName(p.xp)) + '</span>' +
         '<b class="num">' + iso(p.best || 0) + '</b></div>';
@@ -44245,7 +44264,7 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
     h += '<div class="pg-track"><span id="pgt" class="pg-bar" style="width:100%"></span></div>';
     h += '<div class="card" style="margin-top:12px"><b style="font-size:17px;display:block;line-height:1.9">' + mth(q.q) + '</b></div>';
     h += '<div class="pg-opts">' + q.o.map(function (o, i) {
-      var cls = 'opt';
+      var cls = 'opt' + oShort(o);
       if (GP.chosen !== -1) {
         if (i === q.a) cls += ' correct';
         else if (i === GP.chosen) cls += ' wrong';
@@ -44306,7 +44325,7 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
     var say = (typeof TSAY !== 'undefined' && TSAY[l.id]) || null;
     (l.explain || []).forEach(function (b, i) {
       out.push({
-        h: String(b.h || 'خطوة ' + (i + 1)),
+        h: String(b.h || 'خطوة ' + ar(i + 1)),
         p: String(b.p || '').replace(/[«»]/g, '').replace(/\s+/g, ' ').trim(),
         s: say && say[i] ? String(say[i]).replace(/\s+/g, ' ').trim() : '',
         f: b.f || ''
@@ -44641,7 +44660,7 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
         var t = document.getElementById('tval');
         if (t) {
           var mm = Math.max(0, Math.floor(left / 60000)), ss = Math.max(0, Math.floor(left % 60000 / 1000));
-          t.textContent = pad(mm) + ':' + pad(ss);
+          t.textContent = toAr(pad(mm) + ':' + pad(ss));
           if (left < 60000 && t.parentNode) t.parentNode.classList.add('low');
         }
         if (left <= 0) { submitExam(true); render(); }
