@@ -472,6 +472,14 @@ sup{font-size:.8em;vertical-align:super;line-height:0;padding:0 1.5px;letter-spa
 .rbtn.on{background:#d8b46a;color:#08211c;border-color:#d8b46a}
 
 /* شريط تثبيت التطبيق */
+.wn{margin:10px 0 12px;padding:12px 13px;border-radius:16px;background:linear-gradient(180deg,#0f3329,#0a241d);
+  border:1px solid var(--line2);box-shadow:0 10px 24px -18px #000}
+.wn-banner{margin-top:2px}
+.wn .wn-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+.wn .wn-h b{font-size:14px;color:var(--gold2)}
+.wn .wnx{background:none;border:0;color:var(--muted);padding:2px;cursor:pointer;line-height:0;flex:0 0 auto}
+.wn .wn-i{position:relative;padding-right:14px;font-size:12px;line-height:1.85;color:var(--text);opacity:.92}
+.wn .wn-i::before{content:"";position:absolute;right:3px;top:9px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
 .instbar{display:flex;align-items:center;gap:10px;margin:10px 0 4px;padding:10px 12px;border-radius:16px;
   background:linear-gradient(180deg,#0d3028,#081f19);border:1px solid var(--line2);box-shadow:0 10px 24px -18px #000}
 .instbar .ibico{width:34px;height:34px;flex:0 0 auto;border-radius:11px;display:grid;place-items:center;color:var(--gold2);
@@ -43288,6 +43296,27 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
       if (btn) btn.disabled = false;
     });
   }
+  /* ---------- «الجديد في النسخة» ---------- */
+  var WN_KEY = 'almoallem.whatsnew', WN_VER = '2026-12-26';
+  function wnSeen() { try { return localStorage.getItem(WN_KEY) === WN_VER; } catch (e) { return false; } }
+  function wnLines() {
+    return [
+      '٣٠١ درس بقى ليهم فيديو — شرح بالصوت والصورة، بتفتحه من زرار «شوف الفيديو» جوه الدرس (محتاج نت).',
+      'زرار «تحديث» فوق في الهيدر: بيجيب آخر نسخة على طول، من غير ما تقفل التطبيق وتفتحه.',
+      'الأرقام كلها بقت عربي-هندي زي باقي التطبيق.',
+      'اختيارات الامتحان والتدريب بقت تبان بنصّها — كانت بتطلع فاضية.',
+      'اللي لسه من غير فيديو: فصول الترم التاني.'
+    ];
+  }
+  function whatsNewCard(kind) {
+    var close = kind === 'banner'
+      ? '<button class="wnx" type="button" data-wn-close="1" aria-label="إغلاق"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>'
+      : '';
+    return '<div class="wn' + (kind === 'banner' ? ' wn-banner' : '') + '">' +
+      '<div class="wn-h"><b>الجديد في النسخة</b>' + close + '</div>' +
+      wnLines().map(function (t) { return '<div class="wn-i">' + t + '</div>'; }).join('') +
+      '</div>';
+  }
   /* ---------- شريط تثبيت التطبيق ---------- */
   var INSTALL_EVT = null, INSTALL_OFF = false;
   function installBar() {
@@ -43335,6 +43364,7 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
     var h = '';
     var shown = SUBJECTS.filter(inTrack);
     h += '<div class="wrap">';
+    if (!wnSeen()) h += whatsNewCard('banner');
     h += '<a class="card pg-cta" href="#/play"><span class="pg-cta-ic">\uD83C\uDFAE</span><span><b>العب</b><span class="tiny">امتحن أي مادة على ٣ مستويات — سهل ومتوسط وصعب</span></span><span class="pg-cta-go">\u203A</span></a>';
     h += '<div class="sec-title"><h2>المواد</h2><span>' + iso(shown.length) + ' مواد</span></div>';
     h += '<div class="card flat" style="border-color:var(--line2);margin-bottom:12px">' +
@@ -44103,6 +44133,7 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
   function viewAbout() {
     var h = '<div class="wrap"><a class="back" href="#/">‹ رجوع</a>';
     h += '<div class="sec-title"><h2>المصادر والمنهج</h2><span>v1 · فيزياء</span></div>';
+    h += whatsNewCard('card');
     h += '<div class="card"><b style="color:var(--gold2);font-size:14px">نسخة التطبيق</b>' +
       '<p class="muted" style="margin:6px 0 10px">لو نزّلنا نسخة جديدة، اضغط الزرار ده — بيجيب آخر نسخة من السيرفر ويفتحها على طول، مش محتاج تقفل التطبيق وتفتحه.</p>' +
       '<button class="btn" type="button" data-update="1">تحديث التطبيق دلوقتي</button></div>';
@@ -44595,6 +44626,8 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
       if (ev) { try { ev.prompt(); } catch (err) {} }
       render();
     });
+    var wnx = app.querySelector('[data-wn-close]');
+    if (wnx) wnx.addEventListener('click', function () { try { localStorage.setItem(WN_KEY, WN_VER); } catch (e) {} render(); });
     Array.prototype.forEach.call(app.querySelectorAll('[data-update]'), function (b) {
       b.addEventListener('click', function () { doUpdate(b); });
     });
