@@ -141,6 +141,10 @@ a{color:var(--gold2);text-decoration:none}
 .lb-hint b{color:var(--gold2)}
 .btn svg,.tile svg{width:16px;height:16px;vertical-align:-3px;margin-inline-end:5px}
 .nav a .ic svg{width:20px;height:20px;display:block;margin:0 auto}
+.vfig{margin:6px 0 8px}
+.vfig video{max-height:60vh;background:#000}
+.vnote{margin:0 0 12px;opacity:.8;line-height:1.85}
+.lb-edit svg{vertical-align:-3px}
 /* ---------- محرر الدروس ---------- */
 .eb-list{margin:10px 0}
 .eb{border:1px solid var(--line2);border-radius:14px;background:#0b2620;margin-bottom:10px;overflow:hidden}
@@ -42353,6 +42357,54 @@ var TSAY = {
   ],
 };
 
+/* ==== videos.js ==== */
+/* ==== فيديوهات الدروس — GitHub Releases (أونلاين) ==== */
+(function () {
+  'use strict';
+  var BASE = 'https://github.com/ragabyoushkv-cpu/Youssef-Raga/releases/download/';
+
+  /* tag كل مادة */
+  var TAG = { physics: 'videos-physics', chem: 'videos-chem', math: 'videos-puremath' };
+
+  /* اللي ليه فيديو فعلًا: لكل tag، رقم أقصى درس في كل باب.
+     اللينك بيتولّد من (tag المادة + id الدرس) — مفيش فهرس أسماء.
+     لو رفعت باب جديد أو دروس زيادة، زوّد السطر هنا وبس. */
+  var HAVE = {
+    'videos-physics': { c1: 3, c2: 3, c3: 3, c4: 3, c5: 4, c6: 4, _no: ['c5l1'] },
+    'videos-chem': { cb1: 4, cb2: 5, cb3: 8 },
+    'videos-puremath': { pm1: 5, pm2: 3, pm10: 2 }
+  };
+
+  function chapterOf(lid) {
+    var m = /^([a-z]+\d+)l(\d+)/.exec(lid || '');
+    return m ? { ch: m[1], n: parseInt(m[2], 10) } : null;
+  }
+  function subjectOf(lid) {
+    var cs = window.CHAPTERS || [];
+    for (var i = 0; i < cs.length; i++) {
+      var ls = cs[i].lessons || [];
+      for (var j = 0; j < ls.length; j++) if (ls[j].id === lid) return cs[i].subject || '';
+    }
+    return '';
+  }
+  function urlFor(lid, subject) {
+    if (!lid) return '';
+    var sub = subject || subjectOf(lid);
+    var tag = TAG[sub];
+    if (!tag) return '';
+    var rule = HAVE[tag];
+    if (!rule) return '';
+    if ((rule._no || []).indexOf(lid) >= 0) return '';
+    var p = chapterOf(lid);
+    if (!p || !rule[p.ch]) return '';
+    if (p.n > rule[p.ch]) return '';
+    return BASE + tag + '/' + lid + '.mp4';
+  }
+  window.VIDEO_TAG = TAG;
+  window.VIDEO_HAVE = HAVE;
+  window.videoFor = urlFor;
+})();
+
 /* ==== blocks.js ==== */
 /* ==== نظام الدروس المنسّقة + محرر الدروس ==== */
 (function () {
@@ -42425,6 +42477,8 @@ var TSAY = {
     if (!l) return [];
     var b = [];
     if (l.xl) b.push({ t: 'note', k: 'info', x: l.xl });
+    var vu = (window.videoFor ? videoFor(lid) : '');
+    if (vu) b.push({ t: 'video', src: vu, cap: 'فيديو الدرس — أونلاين' });
     (l.explain || []).forEach(function (p) {
       b.push({ t: 'h3', x: p.h + (p.f ? ' — ص ' + p.f : '') });
       b.push({ t: 'p', x: p.p });
@@ -42538,8 +42592,10 @@ var TSAY = {
     var bl = blocksOf(lid);
     var nb = neighbours(lid);
     var h = '<div class="wrap"><a class="back" href="#/lesson/' + esc(lid) + '">‹ رجوع للدرس</a>';
-    h += '<div class="row between"><span class="tiny" style="color:var(--gold)">درس منسّق</span>' +
-      '<a class="tiny lb-edit" href="#/lesson/' + esc(lid) + '/editor">' + IC.edit + 'تعديل</a></div>';
+    var _vu = (window.videoFor ? videoFor(lid) : '');
+    h += '<div class="row between"><span class="tiny" style="color:var(--gold)">درس منسّق</span><span class="row" style="gap:10px">' +
+      (_vu ? '<a class="tiny lb-edit" href="#/lesson/' + esc(lid) + '/video">' + IC.video + 'الفيديو</a>' : '') +
+      '<a class="tiny lb-edit" href="#/lesson/' + esc(lid) + '/editor">' + IC.edit + 'تعديل</a></span></div>';
     h += '<h1 class="lb-title">' + esc(l.title) + '</h1>';
     h += '<div class="tiny" style="opacity:.8">ص ' + esc(l.pages) + '</div>';
     h += '<div class="lb-body">' + bl.map(rb).join('') + '</div>';
@@ -43258,6 +43314,23 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
     return { html: h, active: 'chapters' };
   }
 
+  function viewVideo(lid) {
+    var l = LS_[lid] || {};
+    var u = (window.videoFor ? videoFor(lid, l.subject) : '');
+    var h = '<div class="wrap"><a class="back" href="#/lesson/' + esc(lid) + '">‹ رجوع للدرس</a>';
+    h += '<div class="sec-title"><h2>' + esc(l.title || 'فيديو الدرس') + '</h2></div>';
+    if (!u) {
+      h += '<div class="empty"><span class="ic">!</span>مفيش فيديو للدرس ده لسه.</div></div>';
+      return { html: h, active: 'chapters' };
+    }
+    h += '<figure class="lb-fig vfig"><video controls playsinline preload="metadata" src="' + esc(u) + '"></video></figure>';
+    h += '<div class="tiny vnote">الفيديو أونلاين — محتاج اتصال بالنت. تقدر توقف وتكمّل من نفس اللحظة، أو تسحب الشريط.</div>';
+    h += '<a class="btn ghost" href="' + esc(u) + '" target="_blank" rel="noopener">افتح الفيديو في تاب جديد</a>';
+    h += '<a class="btn" href="#/lesson/' + esc(lid) + '">رجوع للدرس</a>';
+    h += '</div>';
+    return { html: h, active: 'chapters' };
+  }
+
   function viewLesson(lid) {
     var l = LS_[lid]; if (!l) return viewSubject();
     var c = CH[l.chapterId];
@@ -43280,6 +43353,8 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
     h += '</div>';
     if (exm.length) h += '<a class="btn" href="#/lesson/' + lid + '/exam">امتحان الدرس (' + (exm.length === 1 ? 'سؤال واحد' : iso(exm.length) + ' أسئلة') + ')</a>';
     if (sumOf(l).length) h += '<a class="btn ghost" href="#/lesson/' + lid + '/summary">ملخص الدرس (' + iso(sumOf(l).length) + ' نقاط)</a>';
+    var _vu = (window.videoFor ? videoFor(lid, l.subject) : '');
+    if (_vu) h += '<a class="btn" href="#/lesson/' + lid + '/video">' + SVG.play + 'شوف الفيديو</a>';
     h += '<a class="btn" href="#/lesson/' + lid + '/blocks">' + SVG.rows + 'الدرس المنسّق</a>';
     if (ex.length) h += '<a class="btn ghost" href="#/lesson/' + lid + '/teacher">' + SVG.play + 'مساعدك الذكي</a>';
     var _nb = (window.LB ? LB.neighbours(lid) : { prev: null, next: null });
@@ -44300,6 +44375,7 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
       else if (p[2] === 'teacher') v = viewTeacher(p[1]);
       else if (p[2] === 'practice') v = viewPractice(p[1], p[3]);
       else if (p[2] === 'blocks') v = (window.LB ? LB.view(p[1]) : null) || viewLesson(p[1]);
+      else if (p[2] === 'video') v = viewVideo(p[1]);
       else if (p[2] === 'editor') v = (window.LB ? LB.editor(p[1]) : null) || viewLesson(p[1]);
       else if (p[2] === 'exam') { if (!X || X.id !== p[1] || X.submitted === undefined) startExam('lesson', p[1]); v = viewExam(); }
       else v = viewLesson(p[1]);
