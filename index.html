@@ -144,6 +144,7 @@ a{color:var(--gold2);text-decoration:none}
 .vfig{margin:6px 0 8px}
 .vfig video{max-height:60vh;background:#000}
 .vnote{margin:0 0 12px;opacity:.8;line-height:1.85}
+.vpart{margin:10px 0 2px;color:var(--gold);font-weight:700;letter-spacing:.2px}
 .lb-edit svg{vertical-align:-3px}
 /* ---------- محرر الدروس ---------- */
 .eb-list{margin:10px 0}
@@ -42363,22 +42364,96 @@ var TSAY = {
   'use strict';
   var BASE = 'https://github.com/ragabyoushkv-cpu/Youssef-Raga/releases/download/';
 
-  /* tag كل مادة */
-  var TAG = { physics: 'videos-physics', chem: 'videos-chem', math: 'videos-puremath' };
-
-  /* اللي ليه فيديو فعلًا: لكل tag، رقم أقصى درس في كل باب.
-     اللينك بيتولّد من (tag المادة + id الدرس) — مفيش فهرس أسماء.
-     لو رفعت باب جديد أو دروس زيادة، زوّد السطر هنا وبس. */
-  var HAVE = {
-    'videos-physics': { c1: 3, c2: 3, c3: 3, c4: 3, c5: 4, c6: 4, _no: ['c5l1'] },
-    'videos-chem': { cb1: 4, cb2: 5, cb3: 8 },
-    'videos-puremath': { pm1: 5, pm2: 3, pm10: 2 }
+  /* tag كل مادة (١٦ مادة) */
+  var TAG = {
+    physics: 'videos-physics',
+    chem: 'videos-chem',
+    math: 'videos-puremath',
+    applied: 'videos-appliedmath',
+    nahw: 'videos-nahw',
+    sarf: 'videos-sarf',
+    mutalaa: 'videos-mutalaa',
+    quran: 'videos-quran',
+    history: 'videos-history',
+    english: 'videos-english',
+    balagha: 'videos-blagha',
+    adab: 'videos-adab',
+    hadith: 'videos-hadith',
+    tawhid: 'videos-tawhid',
+    tafsir: 'videos-tafsir',
+    fiqh: 'videos-fiqh'
   };
 
-  function chapterOf(lid) {
-    var m = /^([a-z]+\d+)l(\d+)/.exec(lid || '');
-    return m ? { ch: m[1], n: parseInt(m[2], 10) } : null;
-  }
+  /* اللي ليه فيديو فعلًا: لكل tag، id الدرس ← عدد الأجزاء (١ عادي، ٢ = الدرس مقسوم جزئين
+     والملفات اسمها <id>_p1.mp4 و<id>_p2.mp4).
+     اللينك بيتولّد من (tag المادة + id الدرس) — مفيش فهرس أسماء ملفات.
+     رفعت درس جديد؟ ضيف سطره هنا وبس: `ad1l17: 1` أو `ad1l18: 2` للجزئين.
+     الحساب الحالي: 16 مادة · 228 درس · 231 ملف. */
+  var HAVE = {
+    'videos-physics': {
+      c1l1:1, c1l2:1, c1l3:1, c2l1:1, c2l2:1, c2l3:1, c3l1:1, c3l2:1, c3l3:1, c4l1:1,
+      c4l2:1, c4l3:1, c5l2:1, c5l3:1, c5l4:1, c6l1:1, c6l2:1, c6l3:1, c6l4:1
+    },
+    'videos-chem': {
+      cb1l1:1, cb1l2:1, cb1l3:1, cb1l4:1, cb2l1:1, cb2l2:1, cb2l3:1, cb2l4:1, cb2l5:1, cb3l1:1,
+      cb3l2:1, cb3l3:1, cb3l4:1, cb3l5:1, cb3l6:1, cb3l7:1, cb3l8:1
+    },
+    'videos-puremath': {
+      pm1l1:1, pm1l2:1, pm1l3:1, pm1l4:1, pm1l5:1, pm2l1:1, pm2l2:1, pm2l3:1, pm2l4:1, pm2l5:1,
+      pm3l1:1, pm3l2:1, pm3l3:1, pm3l4:1, pm4l1:1, pm4l2:1, pm4l3:1, pm4l4:1, pm4l5:1, pm4l6:1,
+      pm4l7:1, pm4l8:1, pm4l9:1, pm5l1:1, pm5l2:1, pm5l3:1, pm5l4:1, pm6l1:1, pm6l2:1, pm6l3:1,
+      pm7l1:1, pm8l1:1, pm9l1:1, pm10l1:1, pm10l2:1
+    },
+    'videos-appliedmath': {
+      ap1l3:1, ap1l4:1, ap1l5:1, ap1l6:1, ap2l1:1, ap2l2:1, ap2l3:1, ap2l4:1, ap2l5:1
+    },
+    'videos-nahw': {
+      nh1l1:1, nh2l9:1
+    },
+    'videos-sarf': {
+      sf1l1:1, sf1l2:1, sf1l3:1, sf2l1:1, sf3l5:1
+    },
+    'videos-mutalaa': {
+      mt3l1:1, mt4l1:1, mt5l1:1, mt6l1:1
+    },
+    'videos-quran': {
+      qr1l1:1, qr1l2:1, qr1l3:1, qr1l4:1
+    },
+    'videos-history': {
+      hi1l1:1, hi1l2:1, hi1l3:1, hi1l4:1, hi2l1:1, hi2l2:1, hi2l3:1, hi2l4:1
+    },
+    'videos-english': {
+      en1l1:1, en1l2:1, en1l3:2, en2l1:1, en2l2:1, en2l3:1, en2l4:1, en2l5:1, en2l6:1, en2l7:1,
+      en3l1:1, en3l2:1
+    },
+    'videos-blagha': {
+      bl1l1:1, bl1l2:1, bl2l1:1, bl2l2:1, bl2l3:1, bl2l4:1, bl2l5:1, bl2l6:1, bl3l1:1, bl3l2:1,
+      bl3l3:1
+    },
+    'videos-adab': {
+      ad1l1:1, ad1l10:2, ad1l11:1, ad1l12:2, ad1l13:1, ad1l14:1, ad1l15:1, ad1l16:1
+    },
+    'videos-hadith': {
+      hd1l1:1, hd2l1:1, hd3l1:1, hd4l1:1, hd5l1:1, hd6l1:1, hd7l1:1, hd8l1:1, hd9l1:1, hd10l1:1,
+      hd11l1:1, hd12l1:1, hd13l1:1, hd14l1:1, hd14l2:1
+    },
+    'videos-tawhid': {
+      tw1l1:1, tw2l1:1, tw3l1:1, tw4l1:1, tw5l1:1, tw6l1:1, tw6l2:1, tw7l1:1, tw7l2:1, tw8l1:1,
+      tw8l2:1, tw9l1:1, tw9l2:1, tw9l3:1, tw9l4:1, tw10l1:1
+    },
+    'videos-tafsir': {
+      tf1l1:1, tf1l3:1, tf1l4:1, tf1l5:1, tf1l6:1, tf1l7:1, tf1l8:1, tf2l1:1, tf2l2:1, tf2l3:1,
+      tf2l4:1, tf2l5:1, tf2l6:1, tf2l7:1, tf2l8:1, tf3l1:1, tf3l2:1, tf3l3:1, tf3l4:1, tf3l5:1,
+      tf4l1:1, tf4l2:1, tf4l3:1, tf4l4:1, tf4l5:1, tf5l1:1, tf5l2:1, tf5l3:1, tf5l4:1, tf5l5:1
+    },
+    'videos-fiqh': {
+      fq1l1:1, fq1l2:1, fq1l3:1, fq2l1:1, fq2l2:1, fq3l1:1, fq3l2:1, fq3l3:1, fq4l1:1, fq4l2:1,
+      fq5l1:1, fq6l1:1, fq6l2:1, fq6l3:1, fq7l1:1, fq8l1:1, fq8l2:1, fq8l4:1, fq8l5:1, fq9l1:1,
+      fq10l1:1, fq10l2:1, fq10l3:1, fq11l1:1, fq11l2:1, fq12l1:1, fq12l2:1, fq13l1:1, fq13l2:1, fq14l1:1,
+      fq14l2:1, fq15l1:1, fq15l2:1
+    }
+  };
+
   function subjectOf(lid) {
     var cs = window.CHAPTERS || [];
     for (var i = 0; i < cs.length; i++) {
@@ -42387,22 +42462,33 @@ var TSAY = {
     }
     return '';
   }
-  function urlFor(lid, subject) {
-    if (!lid) return '';
+
+  /* بيرجّع مصفوفة لينكات (جزء واحد أو جزئين) — فاضية لو مفيش فيديو */
+  function urlsFor(lid, subject) {
+    var out = [];
+    if (!lid) return out;
     var sub = subject || subjectOf(lid);
     var tag = TAG[sub];
-    if (!tag) return '';
+    if (!tag) return out;
     var rule = HAVE[tag];
-    if (!rule) return '';
-    if ((rule._no || []).indexOf(lid) >= 0) return '';
-    var p = chapterOf(lid);
-    if (!p || !rule[p.ch]) return '';
-    if (p.n > rule[p.ch]) return '';
-    return BASE + tag + '/' + lid + '.mp4';
+    if (!rule) return out;
+    var n = rule[lid];
+    if (!n) return out;
+    if (n === 1) { out.push(BASE + tag + '/' + lid + '.mp4'); return out; }
+    for (var k = 1; k <= n; k++) out.push(BASE + tag + '/' + lid + '_p' + k + '.mp4');
+    return out;
   }
+
+  /* متوافق مع الكود القديم: أول لينك بس */
+  function urlFor(lid, subject) {
+    var a = urlsFor(lid, subject);
+    return a.length ? a[0] : '';
+  }
+
   window.VIDEO_TAG = TAG;
   window.VIDEO_HAVE = HAVE;
   window.videoFor = urlFor;
+  window.videoUrls = urlsFor;
 })();
 
 /* ==== blocks.js ==== */
@@ -42477,8 +42563,10 @@ var TSAY = {
     if (!l) return [];
     var b = [];
     if (l.xl) b.push({ t: 'note', k: 'info', x: l.xl });
-    var vu = (window.videoFor ? videoFor(lid) : '');
-    if (vu) b.push({ t: 'video', src: vu, cap: 'فيديو الدرس — أونلاين' });
+    var vus = (window.videoUrls ? videoUrls(lid) : []);
+    vus.forEach(function (u, i) {
+      b.push({ t: 'video', src: u, cap: 'فيديو الدرس — أونلاين' + (vus.length > 1 ? ' (الجزء ' + (i + 1) + ' من ' + vus.length + ')' : '') });
+    });
     (l.explain || []).forEach(function (p) {
       b.push({ t: 'h3', x: p.h + (p.f ? ' — ص ' + p.f : '') });
       b.push({ t: 'p', x: p.p });
@@ -42592,9 +42680,9 @@ var TSAY = {
     var bl = blocksOf(lid);
     var nb = neighbours(lid);
     var h = '<div class="wrap"><a class="back" href="#/lesson/' + esc(lid) + '">‹ رجوع للدرس</a>';
-    var _vu = (window.videoFor ? videoFor(lid) : '');
+    var _vu = (window.videoUrls ? videoUrls(lid) : []);
     h += '<div class="row between"><span class="tiny" style="color:var(--gold)">درس منسّق</span><span class="row" style="gap:10px">' +
-      (_vu ? '<a class="tiny lb-edit" href="#/lesson/' + esc(lid) + '/video">' + IC.video + 'الفيديو</a>' : '') +
+      (_vu.length ? '<a class="tiny lb-edit" href="#/lesson/' + esc(lid) + '/video">' + IC.video + 'الفيديو</a>' : '') +
       '<a class="tiny lb-edit" href="#/lesson/' + esc(lid) + '/editor">' + IC.edit + 'تعديل</a></span></div>';
     h += '<h1 class="lb-title">' + esc(l.title) + '</h1>';
     h += '<div class="tiny" style="opacity:.8">ص ' + esc(l.pages) + '</div>';
@@ -42648,7 +42736,7 @@ var TSAY = {
           '<label class="eb-pick"><input type="file" accept="' + (b.t === 'img' ? 'image/*' : 'application/pdf') + '" data-lb-file="' + i + '">' +
           '<span class="btn sm ghost">اختار ملف</span></label></div>';
       } else {
-        h += '<div class="tiny" style="opacity:.75">الفيديو بيتحط في مجلد <b>assets/videos/</b> جوه الريبو ويكتب مساره هنا.</div>';
+        h += '<div class="tiny" style="opacity:.75">الفيديوهات على <b>GitHub Releases</b> — والصق لينك mp4 مباشر هنا (أو مسار ملف جوّه التطبيق).</div>';
       }
     }
     else if (b.t === 'qa') {
@@ -43316,16 +43404,23 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
 
   function viewVideo(lid) {
     var l = LS_[lid] || {};
-    var u = (window.videoFor ? videoFor(lid, l.subject) : '');
+    var us = (window.videoUrls ? videoUrls(lid, l.subject) : []);
     var h = '<div class="wrap"><a class="back" href="#/lesson/' + esc(lid) + '">‹ رجوع للدرس</a>';
     h += '<div class="sec-title"><h2>' + esc(l.title || 'فيديو الدرس') + '</h2></div>';
-    if (!u) {
+    if (!us.length) {
       h += '<div class="empty"><span class="ic">!</span>مفيش فيديو للدرس ده لسه.</div></div>';
       return { html: h, active: 'chapters' };
     }
-    h += '<figure class="lb-fig vfig"><video controls playsinline preload="metadata" src="' + esc(u) + '"></video></figure>';
-    h += '<div class="tiny vnote">الفيديو أونلاين — محتاج اتصال بالنت. تقدر توقف وتكمّل من نفس اللحظة، أو تسحب الشريط.</div>';
-    h += '<a class="btn ghost" href="' + esc(u) + '" target="_blank" rel="noopener">افتح الفيديو في تاب جديد</a>';
+    var many = us.length > 1;
+    us.forEach(function (u, i) {
+      if (many) h += '<div class="tiny vpart">' + (i === 0 ? 'الجزء الأول' : (i === 1 ? 'الجزء الثاني' : 'الجزء ' + iso(i + 1))) + ' من ' + iso(us.length) + '</div>';
+      h += '<figure class="lb-fig vfig"><video controls playsinline preload="metadata" src="' + esc(u) + '"></video></figure>';
+    });
+    h += '<div class="tiny vnote">' + (many ? 'الجزئين متتاليين لنفس الدرس — اتفرّج على الأول وبعدين التاني. ' : '') +
+      'الفيديو أونلاين — محتاج اتصال بالنت. تقدر توقف وتكمّل من نفس اللحظة، أو تسحب الشريط.</div>';
+    us.forEach(function (u, i) {
+      h += '<a class="btn ghost" href="' + esc(u) + '" target="_blank" rel="noopener">افتح ' + (many ? (i === 0 ? 'الجزء الأول' : (i === 1 ? 'الجزء الثاني' : 'الجزء ' + iso(i + 1))) + ' ' : 'الفيديو ') + 'في تاب جديد</a>';
+    });
     h += '<a class="btn" href="#/lesson/' + esc(lid) + '">رجوع للدرس</a>';
     h += '</div>';
     return { html: h, active: 'chapters' };
@@ -43353,8 +43448,8 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
     h += '</div>';
     if (exm.length) h += '<a class="btn" href="#/lesson/' + lid + '/exam">امتحان الدرس (' + (exm.length === 1 ? 'سؤال واحد' : iso(exm.length) + ' أسئلة') + ')</a>';
     if (sumOf(l).length) h += '<a class="btn ghost" href="#/lesson/' + lid + '/summary">ملخص الدرس (' + iso(sumOf(l).length) + ' نقاط)</a>';
-    var _vu = (window.videoFor ? videoFor(lid, l.subject) : '');
-    if (_vu) h += '<a class="btn" href="#/lesson/' + lid + '/video">' + SVG.play + 'شوف الفيديو</a>';
+    var _vu = (window.videoUrls ? videoUrls(lid, l.subject) : []);
+    if (_vu.length) h += '<a class="btn" href="#/lesson/' + lid + '/video">' + SVG.play + 'شوف الفيديو' + (_vu.length > 1 ? ' (جزئين)' : '') + '</a>';
     h += '<a class="btn" href="#/lesson/' + lid + '/blocks">' + SVG.rows + 'الدرس المنسّق</a>';
     if (ex.length) h += '<a class="btn ghost" href="#/lesson/' + lid + '/teacher">' + SVG.play + 'مساعدك الذكي</a>';
     var _nb = (window.LB ? LB.neighbours(lid) : { prev: null, next: null });
