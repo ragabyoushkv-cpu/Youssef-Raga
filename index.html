@@ -65,6 +65,13 @@ a{color:var(--gold2);text-decoration:none}
 .brand b{font-size:19px;color:var(--gold2);letter-spacing:.5px;font-weight:700}
 .brand span{font-size:11px;color:var(--muted);letter-spacing:.2px}
 .topbar .spacer{flex:1}
+.updbtn{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:11px;background:rgba(217,180,91,.12);border:1px solid rgba(217,180,91,.34);color:var(--gold2);font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;flex:0 0 auto}
+.updbtn svg{width:15px;height:15px}
+.updbtn:active{transform:scale(.97)}
+.updbtn:disabled{opacity:.55}
+.updtoast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(6px);z-index:70;max-width:calc(100% - 40px);padding:10px 14px;border-radius:12px;background:rgba(8,32,26,.96);border:1px solid var(--line2);color:var(--text);font-size:12.5px;line-height:1.7;text-align:center;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.updtoast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.updtoast.bad{border-color:rgba(226,104,95,.55);color:#f3bcb7}
 .chip{
   font-size:11px;color:var(--gold2);border:1px solid var(--line2);
   border-radius:999px;padding:4px 10px;background:rgba(217,180,91,.08)
@@ -42390,21 +42397,21 @@ var TSAY = {
      والملفات اسمها <id>_p1.mp4 و<id>_p2.mp4).
      اللينك بيتولّد من (tag المادة + id الدرس) — مفيش فهرس أسماء ملفات.
      رفعت درس جديد؟ ضيف سطره هنا وبس: `ad1l17: 1` أو `ad1l18: 2` للجزئين.
-     الحساب الحالي: 16 مادة · 238 درس · 241 ملف. */
+     الحساب الحالي: 16 مادة · 301 درس · 301 ملف. */
   var HAVE = {
     'videos-physics': {
       c1l1:1, c1l2:1, c1l3:1, c2l1:1, c2l2:1, c2l3:1, c3l1:1, c3l2:1, c3l3:1, c4l1:1,
-      c4l2:1, c4l3:1, c5l2:1, c5l3:1, c5l4:1, c6l1:1, c6l2:1, c6l3:1, c6l4:1
+      c4l2:1, c4l3:1, c5l1:1, c5l2:1, c5l3:1, c5l4:1, c6l1:1, c6l2:1, c6l3:1, c6l4:1
     },
     'videos-chem': {
       cb1l1:1, cb1l2:1, cb1l3:1, cb1l4:1, cb2l1:1, cb2l2:1, cb2l3:1, cb2l4:1, cb2l5:1, cb3l1:1,
       cb3l2:1, cb3l3:1, cb3l4:1, cb3l5:1, cb3l6:1, cb3l7:1, cb3l8:1
     },
     'videos-puremath': {
-      pm1l1:1, pm1l2:1, pm1l3:1, pm1l4:1, pm1l5:1, pm2l1:1, pm2l2:1, pm2l3:1, pm2l4:1, pm2l5:1,
-      pm3l1:1, pm3l2:1, pm3l3:1, pm3l4:1, pm4l1:1, pm4l2:1, pm4l3:1, pm4l4:1, pm4l5:1, pm4l6:1,
-      pm4l7:1, pm4l8:1, pm4l9:1, pm5l1:1, pm5l2:1, pm5l3:1, pm5l4:1, pm6l1:1, pm6l2:1, pm6l3:1,
-      pm7l1:1, pm8l1:1, pm9l1:1, pm10l1:1, pm10l2:1
+      pm1l1:1, pm1l2:1, pm1l3:1, pm1l4:1, pm1l5:1, pm10l1:1, pm10l2:1, pm2l1:1, pm2l2:1, pm2l3:1,
+      pm2l4:1, pm2l5:1, pm3l1:1, pm3l2:1, pm3l3:1, pm3l4:1, pm4l1:1, pm4l2:1, pm4l3:1, pm4l4:1,
+      pm4l5:1, pm4l6:1, pm4l7:1, pm4l8:1, pm4l9:1, pm5l1:1, pm5l2:1, pm5l3:1, pm5l4:1, pm6l1:1,
+      pm6l2:1, pm6l3:1, pm7l1:1, pm8l1:1, pm9l1:1
     },
     'videos-appliedmath': {
       ap1l3:1, ap1l4:1, ap1l5:1, ap1l6:1, ap2l1:1, ap2l2:1, ap2l3:1, ap2l4:1, ap2l5:1
@@ -42414,10 +42421,14 @@ var TSAY = {
       nh2l8:1, nh2l9:1
     },
     'videos-sarf': {
-      sf1l1:1, sf1l2:1, sf1l3:1, sf2l1:1, sf3l5:1
+      sf1l1:1, sf1l2:1, sf1l3:1, sf2l1:1, sf3l1:1, sf3l2:1, sf3l3:1, sf3l4:1, sf3l5:1, sf3l6:1,
+      sf4l1:1, sf4l2:1, sf4l3:1, sf4l3b:1, sf4l4:1, sf4l4b:1, sf4l5:1, sf4l5b:1, sf4l6:1, sf4l6b:1,
+      sf4l7:1
     },
     'videos-mutalaa': {
-      mt3l1:1, mt4l1:1, mt5l1:1, mt6l1:1
+      mt1l1:1, mt10l1:1, mt11l1:1, mt12l1:1, mt13l1:1, mt14l1:1, mt15l1:1, mt15l2:1, mt16l1:1, mt16l2:1,
+      mt16l3:1, mt17l1:1, mt17l2:1, mt17l3:1, mt18l1:1, mt19l1:1, mt19l2:1, mt2l1:1, mt3l1:1, mt4l1:1,
+      mt5l1:1, mt6l1:1, mt7l1:1, mt8l1:1, mt9l1:1
     },
     'videos-quran': {
       qr1l1:1, qr1l2:1, qr1l3:1, qr1l4:1
@@ -42426,34 +42437,37 @@ var TSAY = {
       hi1l1:1, hi1l2:1, hi1l3:1, hi1l4:1, hi2l1:1, hi2l2:1, hi2l3:1, hi2l4:1
     },
     'videos-english': {
-      en1l1:1, en1l2:1, en1l3:2, en2l1:1, en2l2:1, en2l3:1, en2l4:1, en2l5:1, en2l6:1, en2l7:1,
+      en1l1:1, en1l2:1, en1l3:1, en2l1:1, en2l2:1, en2l3:1, en2l4:1, en2l5:1, en2l6:1, en2l7:1,
       en3l1:1, en3l2:1
     },
     'videos-blagha': {
       bl1l1:1, bl1l2:1, bl2l1:1, bl2l2:1, bl2l3:1, bl2l4:1, bl2l5:1, bl2l6:1, bl3l1:1, bl3l2:1,
-      bl3l3:1
+      bl3l3:1, bl4l1:1, bl4l2:1, bl4l3:1, bl5l1:1, bl5l2:1, bl5l3:1, bl5l4:1, bl5l5:1, bl5l6:1
     },
     'videos-adab': {
-      ad1l1:1, ad1l10:2, ad1l11:1, ad1l12:2, ad1l13:1, ad1l14:1, ad1l15:1, ad1l16:1
+      ad1l1:1, ad1l10:1, ad1l11:1, ad1l12:1, ad1l13:1, ad1l14:1, ad1l15:1, ad1l16:1, ad1l17:1, ad1l18:1,
+      ad1l19:1, ad1l2:1, ad1l20:1, ad1l21:1, ad1l22:1, ad1l3:1, ad1l4:1, ad1l5:1, ad1l6:1, ad1l7:1,
+      ad1l8:1, ad1l9:1
     },
     'videos-hadith': {
-      hd1l1:1, hd2l1:1, hd3l1:1, hd4l1:1, hd5l1:1, hd6l1:1, hd7l1:1, hd8l1:1, hd9l1:1, hd10l1:1,
-      hd11l1:1, hd12l1:1, hd13l1:1, hd14l1:1, hd14l2:1
+      hd1l1:1, hd10l1:1, hd11l1:1, hd12l1:1, hd13l1:1, hd14l1:1, hd14l2:1, hd2l1:1, hd3l1:1, hd4l1:1,
+      hd5l1:1, hd6l1:1, hd7l1:1, hd8l1:1, hd9l1:1
     },
     'videos-tawhid': {
-      tw1l1:1, tw2l1:1, tw3l1:1, tw4l1:1, tw5l1:1, tw6l1:1, tw6l2:1, tw7l1:1, tw7l2:1, tw8l1:1,
-      tw8l2:1, tw9l1:1, tw9l2:1, tw9l3:1, tw9l4:1, tw10l1:1
+      tw1l1:1, tw10l1:1, tw2l1:1, tw3l1:1, tw4l1:1, tw5l1:1, tw6l1:1, tw6l2:1, tw7l1:1, tw7l2:1,
+      tw8l1:1, tw8l2:1, tw9l1:1, tw9l2:1, tw9l3:1, tw9l4:1
     },
     'videos-tafsir': {
-      tf1l1:1, tf1l3:1, tf1l4:1, tf1l5:1, tf1l6:1, tf1l7:1, tf1l8:1, tf2l1:1, tf2l2:1, tf2l3:1,
-      tf2l4:1, tf2l5:1, tf2l6:1, tf2l7:1, tf2l8:1, tf3l1:1, tf3l2:1, tf3l3:1, tf3l4:1, tf3l5:1,
-      tf4l1:1, tf4l2:1, tf4l3:1, tf4l4:1, tf4l5:1, tf5l1:1, tf5l2:1, tf5l3:1, tf5l4:1, tf5l5:1
+      tf1l1:1, tf1l2:1, tf1l3:1, tf1l4:1, tf1l5:1, tf1l6:1, tf1l7:1, tf1l8:1, tf2l1:1, tf2l2:1,
+      tf2l3:1, tf2l4:1, tf2l5:1, tf2l6:1, tf2l7:1, tf2l8:1, tf3l1:1, tf3l2:1, tf3l3:1, tf3l4:1,
+      tf3l5:1, tf4l1:1, tf4l2:1, tf4l3:1, tf4l4:1, tf4l5:1, tf5l1:1, tf5l2:1, tf5l3:1, tf5l4:1,
+      tf5l5:1
     },
     'videos-fiqh': {
-      fq1l1:1, fq1l2:1, fq1l3:1, fq2l1:1, fq2l2:1, fq3l1:1, fq3l2:1, fq3l3:1, fq4l1:1, fq4l2:1,
-      fq5l1:1, fq6l1:1, fq6l2:1, fq6l3:1, fq7l1:1, fq8l1:1, fq8l2:1, fq8l4:1, fq8l5:1, fq9l1:1,
-      fq10l1:1, fq10l2:1, fq10l3:1, fq11l1:1, fq11l2:1, fq12l1:1, fq12l2:1, fq13l1:1, fq13l2:1, fq14l1:1,
-      fq14l2:1, fq15l1:1, fq15l2:1
+      fq1l1:1, fq1l2:1, fq1l3:1, fq10l1:1, fq10l2:1, fq10l3:1, fq11l1:1, fq11l2:1, fq12l1:1, fq12l2:1,
+      fq13l1:1, fq13l2:1, fq14l1:1, fq14l2:1, fq15l1:1, fq15l2:1, fq2l1:1, fq2l2:1, fq3l1:1, fq3l2:1,
+      fq3l3:1, fq4l1:1, fq4l2:1, fq5l1:1, fq6l1:1, fq6l2:1, fq6l3:1, fq7l1:1, fq8l1:1, fq8l2:1,
+      fq8l3:1, fq8l4:1, fq8l5:1, fq9l1:1
     }
   };
 
@@ -43214,7 +43228,65 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
     return '<header class="topbar">' +
       '<div class="brand"><span class="blogo">' + LOGO_MARK + '</span>' +
         '<span class="btxt"><b>' + APPNAME + '</b><span>الصف الثاني الثانوي الأزهري · ترم أول</span></span></div>' +
+      '<span class="spacer"></span>' +
+      '<button class="updbtn" type="button" data-update="1" aria-label="تحديث التطبيق">' + SVG.refresh + 'تحديث</button>' +
       '</header>';
+  }
+
+  /* ---------- تحديث فوري من جوّه التطبيق ---------- */
+  function updToast(t, cls) {
+    var el = document.getElementById('updtoast');
+    if (!el) { el = document.createElement('div'); el.id = 'updtoast'; el.className = 'updtoast'; document.body.appendChild(el); }
+    el.textContent = t;
+    el.className = 'updtoast show' + (cls ? ' ' + cls : '');
+    if (el._t) clearTimeout(el._t);
+    el._t = setTimeout(function () { el.className = 'updtoast'; }, 5000);
+  }
+  /* بيجيب أحدث نسخة من السيرفر، يمسح الكاش القديم، ويعيد تحميل الصفحة —
+     عشان المستخدم ميبقاش محتاج يقفل التطبيق ويفتحه مرتين عشان يشوف التحديث. */
+  function doUpdate(btn) {
+    if (btn) btn.disabled = true;
+    if (navigator.onLine === false) {
+      updToast('مفيش اتصال بالنت — جرّب لما النت يرجع', 'bad');
+      if (btn) btn.disabled = false;
+      return;
+    }
+    var t0 = Date.now();
+    updToast('بحدّث…');
+    var regP = (navigator.serviceWorker && navigator.serviceWorker.getRegistration)
+      ? navigator.serviceWorker.getRegistration().catch(function () { return null; })
+      : Promise.resolve(null);
+    regP.then(function (r) {
+      if (!r) return null;
+      var wait = new Promise(function (res) {
+        var done = false;
+        function fin() { if (!done) { done = true; res(); } }
+        function watch(sw) {
+          if (!sw) return;
+          if (sw.state === 'installed' || sw.state === 'activated') return fin();
+          sw.addEventListener('statechange', function () {
+            if (sw.state === 'installed' || sw.state === 'activated') fin();
+          });
+        }
+        var w = r.waiting || r.installing;
+        if (w) watch(w);
+        else r.addEventListener('updatefound', function () { watch(r.installing); });
+        setTimeout(fin, 6000); /* ما نعلّقش المستخدم لو السيرفر بطيء */
+      });
+      return Promise.resolve(r.update().catch(function () {})).then(function () { return wait; });
+    }).catch(function () {}).then(function () {
+      if (typeof caches === 'undefined' || !caches.keys) return null;
+      return caches.keys().then(function (ks) {
+        return Promise.all(ks.map(function (k) { return caches.delete(k); }));
+      }).catch(function () {});
+    }).then(function () {
+      updToast('خلص — بنفتح النسخة الجديدة…');
+      var left = Math.max(0, 900 - (Date.now() - t0));
+      setTimeout(function () { location.reload(); }, left + 350);
+    }).catch(function () {
+      updToast('حصلت مشكلة في التحديث — جرّب تاني', 'bad');
+      if (btn) btn.disabled = false;
+    });
   }
   /* ---------- شريط تثبيت التطبيق ---------- */
   var INSTALL_EVT = null, INSTALL_OFF = false;
@@ -43235,6 +43307,7 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
     star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"/></svg>',
     book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.4 5.2 8.3 4.6 5 4.6v13.2c3.3 0 5.4.6 7 1.9 1.6-1.3 3.7-1.9 7-1.9V4.6c-3.3 0-5.4.6-7 1.9z"/><path d="M12 6.5v13.2"/></svg>',
     play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.6l6 3.4-6 3.4z"/></svg>',
+    refresh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4.4h-4.4"/></svg>',
     rows: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h13"/></svg>'
   };
   function nav(active) {
@@ -44030,6 +44103,9 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
   function viewAbout() {
     var h = '<div class="wrap"><a class="back" href="#/">‹ رجوع</a>';
     h += '<div class="sec-title"><h2>المصادر والمنهج</h2><span>v1 · فيزياء</span></div>';
+    h += '<div class="card"><b style="color:var(--gold2);font-size:14px">نسخة التطبيق</b>' +
+      '<p class="muted" style="margin:6px 0 10px">لو نزّلنا نسخة جديدة، اضغط الزرار ده — بيجيب آخر نسخة من السيرفر ويفتحها على طول، مش محتاج تقفل التطبيق وتفتحه.</p>' +
+      '<button class="btn" type="button" data-update="1">تحديث التطبيق دلوقتي</button></div>';
     h += '<div class="card"><b style="color:var(--gold2);font-size:14px">المقرر</b>' +
       '<p class="muted" style="margin:6px 0 0">الفيزياء — الصف الثاني الثانوي الأزهري، القسم العلمي، الفصل الدراسي الأول ٢٠٢٦/٢٠٢٧. ستة فصول في أربع وحدات: القياس الفيزيائي · الحركة في خط مستقيم · القوة والحركة · خواص الموائع المتحركة · خواص الموائع الساكنة · قوانين الغازات.</p>' +
       '<div class="hr"></div><div class="tiny" style="line-height:2">' +
@@ -44518,6 +44594,9 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
       var ev = INSTALL_EVT; INSTALL_EVT = null; INSTALL_OFF = true;
       if (ev) { try { ev.prompt(); } catch (err) {} }
       render();
+    });
+    Array.prototype.forEach.call(app.querySelectorAll('[data-update]'), function (b) {
+      b.addEventListener('click', function () { doUpdate(b); });
     });
     var ibx = app.querySelector('[data-install-close]');
     if (ibx) ibx.addEventListener('click', function () { INSTALL_OFF = true; render(); });
