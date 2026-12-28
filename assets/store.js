@@ -1,3 +1,6 @@
+/* GA4: loaded here so every store page reports. store.html carries the inline snippet, so skip when gtag already exists. */
+if(!window.gtag){window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-M7H7TGEB1Q');var _gs=document.createElement('script');_gs.async=1;_gs.src='https://www.googletagmanager.com/gtag/js?id=G-M7H7TGEB1Q';document.head.appendChild(_gs);}
+
 /* ==========================================================================
    store.js — سلوك الموقع في المتصفح
    الصفحات كلها بتشتغل من غير جافاسكريبت. الملف ده بيزوّد: البحث والتصفية،
