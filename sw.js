@@ -1,5 +1,5 @@
 /* المعلّم — service worker: يخلي التطبيق يفتح أوفلاين، وأي نسخة جديدة توصل في الفتحة اللي بعدها */
-const BUILD = 'd6309341e5';
+const BUILD = '05a56b43ef';
 const CACHE = 'almoallem-' + BUILD;
 const SHELL = ['./', './index.html', './game.html', './manifest.webmanifest'];
 const ICONS = ['./icon-192.png', './icon-512.png', './icon-maskable-512.png', './icon.svg', './favicon-32.png', './favicon-48.png', './apple-touch-icon.png'];
@@ -22,11 +22,83 @@ self.addEventListener('activate', (e) => {
   })());
 });
 
+
+/* ==== فيديوهات الدروس أوفلاين ====
+   روابط الفيديو على GitHub Releases ومش باعتة CORS، فالصفحة نفسها مش قادرة تقرا البايتات.
+   الحل: الـservice worker بينزّل الملف بنفسه بطلب no-cors ويخزّنه في Cache Storage
+   (الرد يبقى opaque، وده مسموح يتخزن). بعد كده أي طلب للفيديو يترد من الكاش، فيشتغل بلا نت. */
+const VIDCACHE = 'almoallem-vid-v1';
+const VID_MAX = 500 * 1024 * 1024;   /* سقف ٥٠٠ ميجا، والأقدم بيتمسح الأول */
+const VID_BUSY = new Set();
+
+function isVid(url) { return /\.mp4$/i.test(url.pathname); }
+
+async function vidTrim() {
+  try {
+    const est = await navigator.storage.estimate();
+    let used = est.usage || 0;
+    if (used <= VID_MAX) return 0;
+    const c = await caches.open(VIDCACHE);
+    const keys = await c.keys();          /* مرتبة بترتيب الإضافة: الأقدم الأول */
+    let n = 0;
+    for (const k of keys) {
+      if (used <= VID_MAX * 0.9) break;
+      await c.delete(k); n++;
+      const e2 = await navigator.storage.estimate();
+      used = e2.usage || 0;
+    }
+    return n;
+  } catch (err) { return 0; }
+}
+
+async function vidStore(u) {
+  if (VID_BUSY.has(u)) return false;
+  VID_BUSY.add(u);
+  try {
+    const c = await caches.open(VIDCACHE);
+    if (await c.match(u, { ignoreVary: true })) return true;
+    const res = await fetch(u, { mode: 'no-cors', credentials: 'omit' });
+    if (!res) return false;
+    try { await c.put(u, res.clone()); } catch (err) { return false; }
+    await vidTrim();
+    const cs = await self.clients.matchAll({ includeUncontrolled: true });
+    cs.forEach(function (cl) { try { cl.postMessage({ type: 'vid-saved', url: u }); } catch (e) {} });
+    return true;
+  } catch (err) {
+    return false;
+  } finally {
+    VID_BUSY.delete(u);
+  }
+}
+
+self.addEventListener('message', (e) => {
+  const d = e.data || {};
+  if (d.type === 'vid-save' && typeof d.url === 'string' && /^https?:/.test(d.url)) {
+    e.waitUntil(vidStore(d.url));
+  }
+});
+
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   let url;
   try { url = new URL(req.url); } catch (err) { return; }
+  /* الفيديو: الكاش الأول، وبعدها الشبكة مع تخزين النسخة الكاملة في الخلفية */
+  if (isVid(url)) {
+    e.respondWith((async () => {
+      const c = await caches.open(VIDCACHE);
+      const hit = await c.match(req.url, { ignoreVary: true });
+      if (hit) return hit;
+      e.waitUntil(vidStore(req.url));
+      try {
+        return await fetch(req);
+      } catch (err) {
+        return new Response('', { status: 504, statusText: 'offline' });
+      }
+    })());
+    return;
+  }
+
   if (url.origin !== location.origin) return;
 
   const isDoc = req.mode === 'navigate' || /(^|\/)(index|game)\.html$/.test(url.pathname) || url.pathname.endsWith('/');

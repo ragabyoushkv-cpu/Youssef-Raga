@@ -499,6 +499,14 @@ sup{font-size:.8em;vertical-align:super;line-height:0;padding:0 1.5px;letter-spa
 .instbar .ibx{flex:0 0 auto;background:none;border:0;color:var(--muted);padding:4px;cursor:pointer;line-height:0}
 @media(max-width:360px){.instbar .ibtxt span{display:none}}
 
+/* علامة «متاح أوفلاين» على مشغّل الفيديو */
+.voffchip{display:inline-flex;align-items:center;gap:6px;margin:0 0 8px;padding:5px 10px;border-radius:999px;
+  font-size:12px;font-weight:700;color:#04140f;background:linear-gradient(180deg,#7fe0b0,#3fbf86);border:1px solid #2ea873}
+.voffchip[hidden]{display:none}
+.voffchip svg{width:14px;height:14px;flex:none}
+.voffmini{display:inline-block;margin-inline-start:8px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;
+  color:#04140f;background:linear-gradient(180deg,#7fe0b0,#3fbf86)}
+
 </style>
 </head>
 <body>
@@ -45309,6 +45317,22 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
     return { html: h, active: 'chapters' };
   }
 
+  /* ==== فيديو أوفلاين: التخزين بيحصل في الـservice worker (الروابط مش CORS)، والفحص هنا ==== */
+  var VIDCACHE = 'almoallem-vid-v1';
+  function vidKey(u) { return String(u || '').split('#')[0]; }
+  function vidCached(u) {
+    if (!window.caches || !window.fetch) return Promise.resolve(false);
+    return caches.open(VIDCACHE).then(function (c) { return c.match(vidKey(u), { ignoreVary: true }); })
+      .then(function (r) { return !!r; }).catch(function () { return false; });
+  }
+  function vidSave(u) {
+    try {
+      if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+        navigator.serviceWorker.controller.postMessage({ type: 'vid-save', url: vidKey(u) });
+      }
+    } catch (e) {}
+  }
+
   function viewVideo(lid) {
     var l = LS_[lid] || {};
     var us = (window.videoUrls ? videoUrls(lid, l.subject) : []);
@@ -45323,10 +45347,12 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
       if (many) h += '<div class="tiny vpart">' + (i === 0 ? 'الجزء الأول' : (i === 1 ? 'الجزء الثاني' : 'الجزء ' + iso(i + 1))) + ' من ' + iso(us.length) + '</div>';
       h += '<div class="vwrap">' +
         '<button class="fsbtn" type="button" data-fs="1" aria-label="تكبير الفيديو">' + SVG.expand + 'تكبير</button>' +
-        '<figure class="lb-fig vfig"><video controls playsinline preload="metadata" src="' + esc(u) + '"></video></figure></div>';
+        '<span class="voffchip" data-voff hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>متاح أوفلاين</span>' +
+        '<figure class="lb-fig vfig"><video controls playsinline preload="metadata" data-vid="' + esc(u) + '" src="' + esc(u) + '"></video></figure></div>';
     });
     h += '<div class="tiny vnote">' + (many ? 'الجزئين متتاليين لنفس الدرس — اتفرّج على الأول وبعدين التاني. ' : '') +
-      'الفيديو أونلاين — محتاج اتصال بالنت. تقدر توقف وتكمّل من نفس اللحظة، أو تسحب الشريط.</div>';
+      'أول ما الفيديو يشتغل بيتخزّن على الجهاز، وبعد كده يشتغل من غير نت (لمّا تشوف علامة «متاح أوفلاين»). ' +
+      'تقدر توقف وتكمّل من نفس اللحظة، أو تسحب الشريط.</div>';
     us.forEach(function (u, i) {
       h += '<a class="btn ghost" href="' + esc(u) + '" target="_blank" rel="noopener">افتح ' + (many ? (i === 0 ? 'الجزء الأول' : (i === 1 ? 'الجزء الثاني' : 'الجزء ' + iso(i + 1))) + ' ' : 'الفيديو ') + 'في تاب جديد</a>';
     });
@@ -45358,7 +45384,7 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
     if (exm.length) h += '<a class="btn" href="#/lesson/' + lid + '/exam">امتحان الدرس (' + (exm.length === 1 ? 'سؤال واحد' : iso(exm.length) + ' أسئلة') + ')</a>';
     if (sumOf(l).length) h += '<a class="btn ghost" href="#/lesson/' + lid + '/summary">ملخص الدرس (' + iso(sumOf(l).length) + ' نقاط)</a>';
     var _vu = (window.videoUrls ? videoUrls(lid, l.subject) : []);
-    if (_vu.length) h += '<a class="btn" href="#/lesson/' + lid + '/video">' + SVG.play + 'شوف الفيديو' + (_vu.length > 1 ? ' (جزئين)' : '') + '</a>';
+    if (_vu.length) h += '<a class="btn" href="#/lesson/' + lid + '/video" data-vlink="' + esc(_vu[0]) + '">' + SVG.play + 'شوف الفيديو' + (_vu.length > 1 ? ' (جزئين)' : '') + '</a>';
     h += '<a class="btn" href="#/lesson/' + lid + '/blocks">' + SVG.rows + 'الدرس المنسّق</a>';
     if (ex.length) h += '<a class="btn ghost" href="#/lesson/' + lid + '/teacher">' + SVG.play + 'مساعدك الذكي</a>';
     var _nb = (window.LB ? LB.neighbours(lid) : { prev: null, next: null });
@@ -46428,6 +46454,35 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
         } catch (e) { try { window.open(v.currentSrc || v.src, '_blank', 'noopener'); } catch (e2) {} }
       });
     });
+    Array.prototype.forEach.call(app.querySelectorAll('video[data-vid]'), function (v) {
+      var u = v.getAttribute('data-vid');
+      var box = (v.closest ? (v.closest('.vwrap') || v.parentNode) : v.parentNode);
+      var chip = box && box.querySelector('[data-voff]');
+      var mark = function (on) { if (chip) chip.hidden = !on; };
+      vidCached(u).then(mark);
+      var once = function () { vidSave(u); setTimeout(function () { vidCached(u).then(mark); }, 4000); };
+      v.addEventListener('play', once, { once: true });
+      v.addEventListener('loadeddata', once, { once: true });
+      vidCached(u).then(function (on) { if (!on) vidSave(u); });   /* الفتح لوحده يبدأ التخزين */
+    });
+    Array.prototype.forEach.call(app.querySelectorAll('a[data-vlink]'), function (a) {
+      vidCached(a.getAttribute('data-vlink')).then(function (on) {
+        if (on && !a.querySelector('.voffmini')) a.insertAdjacentHTML('beforeend', '<span class="voffmini">متاح أوفلاين</span>');
+      });
+    });
+    if (navigator.serviceWorker) {
+      navigator.serviceWorker.addEventListener('message', function (ev) {
+        var d = ev.data || {};
+        if (d.type === 'vid-saved') {
+          Array.prototype.forEach.call(app.querySelectorAll('video[data-vid]'), function (v) {
+            if (vidKey(v.getAttribute('data-vid')) === vidKey(d.url)) {
+              var c2 = v.parentNode && v.parentNode.querySelector('[data-voff]');
+              if (c2) c2.hidden = false;
+            }
+          });
+        }
+      });
+    }
     Array.prototype.forEach.call(app.querySelectorAll('[data-update]'), function (b) {
       b.addEventListener('click', function () { doUpdate(b); });
     });
