@@ -46506,6 +46506,15 @@ var TSAY = {
     }
   };
 
+  /* دروس أجزاؤها بأسماء مختلفة (حرف بعد رقم الدرس) — الاسم النهائي للملف */
+  var FILES = {
+    'videos-history': {
+      hi1l2: ['hi1l2a', 'hi1l2b', 'hi1l2c'],
+      hi1l3: ['hi1l3a', 'hi1l3b'],
+      hi1l4: ['hi1l4a', 'hi1l4b']
+    }
+  };
+
   function subjectOf(lid) {
     var cs = window.CHAPTERS || [];
     for (var i = 0; i < cs.length; i++) {
@@ -46524,6 +46533,8 @@ var TSAY = {
     if (!tag) return out;
     var rule = HAVE[tag];
     if (!rule) return out;
+    var fm = FILES[tag] && FILES[tag][lid];
+    if (fm) { for (var q = 0; q < fm.length; q++) out.push(BASE + tag + '/' + fm[q] + '.mp4'); return out; }
     var n = rule[lid];
     if (!n) return out;
     if (n === 1) { out.push(BASE + tag + '/' + lid + '.mp4'); return out; }
