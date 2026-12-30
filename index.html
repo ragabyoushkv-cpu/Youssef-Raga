@@ -47638,7 +47638,7 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
         '<span class="voffchip" data-voff hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>متاح أوفلاين</span>' +
         '<figure class="lb-fig vfig"><video controls playsinline preload="metadata" data-vid="' + esc(u) + '" src="' + esc(u) + '"></video></figure></div>';
     });
-    h += '<div class="tiny vnote">' + (many ? 'الجزئين متتاليين لنفس الدرس — اتفرّج على الأول وبعدين التاني. ' : '') +
+    h += '<div class="tiny vnote">' + (many ? 'الأجزاء متتالية لنفس الدرس — اتفرّج على الأول وبعدين اللي بعده. ' : '') +
       'أول ما الفيديو يشتغل بياخد الشاشة كلها زي ما هو (من غير لفّ). ' +
       'وأول مرة بيتخزّن على الجهاز، وبعد كده يشتغل من غير نت (لمّا تشوف علامة «متاح أوفلاين»). ' +
       'تقدر توقف وتكمّل من نفس اللحظة، أو تسحب الشريط.</div>';
@@ -47673,7 +47673,7 @@ var LOGO_MARK = '<svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="
     if (exm.length) h += '<a class="btn" href="#/lesson/' + lid + '/exam">امتحان الدرس (' + (exm.length === 1 ? 'سؤال واحد' : iso(exm.length) + ' أسئلة') + ')</a>';
     if (sumOf(l).length) h += '<a class="btn ghost" href="#/lesson/' + lid + '/summary">ملخص الدرس (' + iso(sumOf(l).length) + ' نقاط)</a>';
     var _vu = (window.videoUrls ? videoUrls(lid, l.subject) : []);
-    if (_vu.length) h += '<a class="btn" href="#/lesson/' + lid + '/video" data-vlink="' + esc(_vu[0]) + '">' + SVG.play + 'شوف الفيديو' + (_vu.length > 1 ? ' (جزئين)' : '') + '</a>';
+    if (_vu.length) h += '<a class="btn" href="#/lesson/' + lid + '/video" data-vlink="' + esc(_vu[0]) + '">' + SVG.play + 'شوف الفيديو' + (_vu.length > 1 ? ' (' + ar(_vu.length) + ' أجزاء)' : '') + '</a>';
     h += '<a class="btn" href="#/lesson/' + lid + '/blocks">' + SVG.rows + 'الدرس المنسّق</a>';
     if (ex.length) h += '<a class="btn ghost" href="#/lesson/' + lid + '/teacher">' + SVG.play + 'مساعدك الذكي</a>';
     var _nb = (window.LB ? LB.neighbours(lid) : { prev: null, next: null });
